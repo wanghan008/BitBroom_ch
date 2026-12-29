@@ -7,15 +7,15 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto" anim:Anim.SmoothScroll="True">
     <StackPanel Margin="28,20,28,28" MaxWidth="1100" HorizontalAlignment="Stretch">
 
-      <TextBlock Text="Dashboard" Style="{StaticResource Text.Title}"/>
+      <TextBlock Text="仪表盘" Style="{StaticResource Text.Title}"/>
       <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,6,0,0"
-                 Text="A quick look at your drives and what BitBroom has reclaimed so far."/>
+                 Text="查看磁盘使用情况，以及 BitBroom 至今释放的空间。"/>
 
       <!-- Stats row -->
       <UniformGrid Columns="3" Margin="0,20,0,0">
         <ui:Card Margin="0,0,8,0" VerticalContentAlignment="Stretch">
           <StackPanel>
-            <TextBlock Text="LIFETIME SPACE FREED" Style="{StaticResource Text.Section}"/>
+            <TextBlock Text="累计释放空间" Style="{StaticResource Text.Section}"/>
             <TextBlock Text="{Binding LifetimeFreedText}" FontSize="30" FontWeight="SemiBold"
                        FontFamily="{StaticResource Font.Display}"
                        Foreground="{StaticResource Brush.Success}" Margin="0,8,0,0"/>
@@ -23,7 +23,7 @@
         </ui:Card>
         <ui:Card Margin="4,0" VerticalContentAlignment="Stretch">
           <StackPanel>
-            <TextBlock Text="ITEMS CLEANED" Style="{StaticResource Text.Section}"/>
+            <TextBlock Text="已清理项目数" Style="{StaticResource Text.Section}"/>
             <TextBlock Text="{Binding LifetimeItemsText}" FontSize="30" FontWeight="SemiBold"
                        FontFamily="{StaticResource Font.Display}"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,8,0,0"/>
@@ -31,7 +31,7 @@
         </ui:Card>
         <ui:Card Margin="8,0,0,0" VerticalContentAlignment="Stretch">
           <StackPanel>
-            <TextBlock Text="LAST CLEAN" Style="{StaticResource Text.Section}"/>
+            <TextBlock Text="上次清理时间" Style="{StaticResource Text.Section}"/>
             <TextBlock Text="{Binding LastCleanText}" FontSize="22" FontWeight="SemiBold"
                        FontFamily="{StaticResource Font.Display}"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,12,0,0"/>
@@ -40,7 +40,7 @@
       </UniformGrid>
 
       <!-- Drives -->
-      <TextBlock Text="DRIVES" Style="{StaticResource Text.Section}" Margin="0,26,0,10"/>
+      <TextBlock Text="磁盘" Style="{StaticResource Text.Section}" Margin="0,26,0,10"/>
       <ItemsControl ItemsSource="{Binding Drives}" anim:Anim.StaggerChildren="True">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
@@ -66,7 +66,7 @@
                 <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="18,0,0,0">
                   <TextBlock Text="{Binding UsageText}" FontSize="12.5"
                              Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right"/>
-                  <TextBlock Text="Low space" FontSize="11" Foreground="{StaticResource Brush.Danger}" HorizontalAlignment="Right"
+                  <TextBlock Text="剩余空间不足" FontSize="11" Foreground="{StaticResource Brush.Danger}" HorizontalAlignment="Right"
                              Visibility="{Binding IsLow, Converter={StaticResource BoolToVis}}"/>
                 </StackPanel>
               </Grid>
@@ -83,12 +83,12 @@
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
           <StackPanel>
-            <TextBlock Text="Reclaim disk space now" FontSize="16" FontWeight="SemiBold"
+            <TextBlock Text="立即释放磁盘空间" FontSize="16" FontWeight="SemiBold"
                        Foreground="{StaticResource Brush.Text}"/>
             <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,4,0,0"
-                       Text="Run a scan to measure caches, dumps, logs and leftovers. Scanning is read-only — you review everything before a single file is deleted."/>
+                       Text="扫描缓存、转储文件、日志和残留文件，查看各项占用空间。扫描过程只读取信息；删除任何文件前，你都可以先检查并确认。"/>
           </StackPanel>
-          <ui:Button Grid.Column="1" Content="Go to Clean" Appearance="Primary"
+          <ui:Button Grid.Column="1" Content="前往清理" Appearance="Primary"
                      VerticalAlignment="Center" Command="{Binding NavigateToCleanCommand}">
             <ui:Button.Icon>
               <ui:SymbolIcon Symbol="Broom24"/>
@@ -100,10 +100,10 @@
       <!-- Safety promise -->
       <ui:Card Margin="0,10,0,0">
         <StackPanel>
-          <TextBlock Text="THE BITBROOM SAFETY MODEL" Style="{StaticResource Text.Section}"/>
+          <TextBlock Text="BitBroom 安全机制" Style="{StaticResource Text.Section}"/>
           <TextBlock Style="{StaticResource Text.Body}" Margin="0,8,0,0"
                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                     Text="• Never touches Documents, Desktop, Pictures, Downloads or any user content folder — enforced by a path guard, not by convention.&#x0a;• Never follows junctions or symlinks, and never deletes OneDrive cloud placeholders.&#x0a;• Files modified in the last 24 hours are kept (configurable), so running apps and installers are undisturbed.&#x0a;• No registry cleaning — it's risk without benefit. No telemetry, ever; the only network call is the optional update check (Settings).&#x0a;• Every deletion lands in a plain-text audit log you can open from the status bar."/>
+                     Text="• 不会触碰文档、桌面、图片、下载或任何用户内容目录；通过路径保护机制强制执行。&#x0a;• 不跟随目录联接或符号链接，也不会删除 OneDrive 云端占位文件。&#x0a;• 默认保留过去 24 小时内修改的文件（可在设置中调整），避免影响正在运行的应用和安装程序。&#x0a;• 不清理注册表，避免无收益的风险；不收集遥测数据。唯一的网络请求是可选的更新检查（可在设置中控制）。&#x0a;• 每次删除都会写入纯文本审计日志，可从状态栏打开。"/>
         </StackPanel>
       </ui:Card>
 
