@@ -25,7 +25,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "user-temp",
-            Name = "User temporary files",
+            Name = "用户临时文件",
             Description = "Your account's %TEMP% folder. Applications drop scratch files here and rarely clean up. Files newer than the minimum age are kept so running installers are never disturbed.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -39,7 +39,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "windows-temp",
-            Name = "Windows temporary files",
+            Name = "Windows 临时文件",
             Description = @"The system-wide C:\Windows\Temp folder used by services and installers running as SYSTEM.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -54,7 +54,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "windows-update-cache",
-            Name = "Windows Update download cache",
+            Name = "Windows 更新下载缓存",
             Description = @"Downloaded update payloads in C:\Windows\SoftwareDistribution\Download. Safe once updates are installed; Windows re-downloads anything it still needs. Files in use by an active update are skipped automatically.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -71,7 +71,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "crash-dumps",
-            Name = "Crash dumps & kernel reports",
+            Name = "系统崩溃转储与内核报告",
             Description = @"Memory dumps from crashes and driver timeouts: %LocalAppData%\CrashDumps, C:\Windows\Minidump, C:\Windows\memory.dmp and C:\Windows\LiveKernelReports (WATCHDOG dumps here regularly reach many GB). Only needed if you are actively debugging a crash.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -89,7 +89,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "windows-error-reporting",
-            Name = "Windows Error Reporting",
+            Name = "Windows 错误报告",
             Description = @"Queued and archived crash reports (WER) under ProgramData and your profile. Diagnostic leftovers Microsoft has usually already received.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -109,7 +109,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "windows-logs",
-            Name = "Windows log files",
+            Name = "Windows 日志文件",
             Description = @"Setup, servicing and diagnostic logs: C:\Windows\Logs (CBS, DISM, MoSetup, waasmedic…), C:\Windows\Panther, C:\Windows\Debug and update-service logs. CBS logs alone can balloon to gigabytes. Logs from the last 7 days are kept.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -128,7 +128,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "defender-logs",
-            Name = "Microsoft Defender logs",
+            Name = "Microsoft Defender 日志",
             Description = @"Defender's plain-text diagnostic logs (MPLog etc.) in ProgramData\Microsoft\Windows Defender\Support — a well-known multi-GB offender. The active log is locked by the service and skipped automatically. Detection history and quarantine are NOT touched.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -143,7 +143,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "thumbnail-cache",
-            Name = "Thumbnail & icon caches",
+            Name = "缩略图与图标缓存",
             Description = @"Explorer's thumbcache/iconcache databases. Windows rebuilds them; the first folder views afterwards regenerate thumbnails. Files locked by Explorer are skipped (use Tools → Restart Explorer to release them).",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -157,7 +157,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "directx-shader-cache",
-            Name = "DirectX shader cache",
+            Name = "DirectX 着色器缓存",
             Description = @"Windows' own compiled-shader cache (%LocalAppData%\D3DSCache). Rebuilt automatically; clearing it is Microsoft's stock fix for post-driver-update stutter.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -171,7 +171,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "inet-cache",
-            Name = "Windows Internet cache (INetCache)",
+            Name = "Windows Internet 缓存（INetCache）",
             Description = @"The legacy WinINET cache still used by Office, Explorer and many desktop apps for downloads and web content.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -186,7 +186,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "store-apps-temp",
-            Name = "Store apps temporary files",
+            Name = "Microsoft Store 应用临时文件",
             Description = @"TempState folders of Microsoft Store / packaged apps. The platform contract lets Windows purge these at any time, so apps must tolerate it. App settings and data (LocalState) are NOT touched.",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
@@ -205,18 +205,18 @@ public static class CategoryCatalog
         // IndexedDB/site data are never touched (see docs/SAFETY.md).
         // =====================================================================
 
-        AddChromiumBrowser(categories, "chrome-cache", "Google Chrome cache", @"Google\Chrome\User Data");
-        AddChromiumBrowser(categories, "edge-cache", "Microsoft Edge cache", @"Microsoft\Edge\User Data");
-        AddChromiumBrowser(categories, "brave-cache", "Brave cache", @"BraveSoftware\Brave-Browser\User Data");
-        AddChromiumBrowser(categories, "vivaldi-cache", "Vivaldi cache", @"Vivaldi\User Data");
-        AddChromiumBrowser(categories, "opera-cache", "Opera cache", @"Opera Software\Opera Stable", profilesAreFlat: true);
-        AddChromiumBrowser(categories, "opera-gx-cache", "Opera GX cache", @"Opera Software\Opera GX Stable", profilesAreFlat: true);
-        AddChromiumBrowser(categories, "chromium-cache", "Chromium cache", @"Chromium\User Data");
+        AddChromiumBrowser(categories, "chrome-cache", "Google Chrome 缓存", @"Google\Chrome\User Data");
+        AddChromiumBrowser(categories, "edge-cache", "Microsoft Edge 缓存", @"Microsoft\Edge\User Data");
+        AddChromiumBrowser(categories, "brave-cache", "Brave 缓存", @"BraveSoftware\Brave-Browser\User Data");
+        AddChromiumBrowser(categories, "vivaldi-cache", "Vivaldi 缓存", @"Vivaldi\User Data");
+        AddChromiumBrowser(categories, "opera-cache", "Opera 缓存", @"Opera Software\Opera Stable", profilesAreFlat: true);
+        AddChromiumBrowser(categories, "opera-gx-cache", "Opera GX 缓存", @"Opera Software\Opera GX Stable", profilesAreFlat: true);
+        AddChromiumBrowser(categories, "chromium-cache", "Chromium 缓存", @"Chromium\User Data");
 
         categories.Add(new CleanCategory
         {
             Id = "firefox-cache",
-            Name = "Firefox cache",
+            Name = "Firefox 缓存",
             Description = "HTTP cache, startup cache and shader cache for all Firefox profiles. Bookmarks, history, cookies and sessions are untouched.",
             Group = CategoryGroup.Browsers,
             Risk = RiskLevel.Safe,
@@ -234,15 +234,15 @@ public static class CategoryCatalog
         // APPLICATIONS
         // =====================================================================
 
-        AddElectronApp(categories, "discord-cache", "Discord cache", KnownBase.RoamingAppData, "discord",
+        AddElectronApp(categories, "discord-cache", "Discord 缓存", KnownBase.RoamingAppData, "discord",
             "Media, code and GPU caches. Routinely 1–10 GB for active users. Login and servers unaffected.");
-        AddElectronApp(categories, "slack-cache", "Slack cache", KnownBase.RoamingAppData, "Slack",
+        AddElectronApp(categories, "slack-cache", "Slack 缓存", KnownBase.RoamingAppData, "Slack",
             "Slack's Electron caches. Workspaces and sign-in unaffected.");
 
         categories.Add(new CleanCategory
         {
             Id = "teams-cache",
-            Name = "Microsoft Teams cache",
+            Name = "Microsoft Teams 缓存",
             Description = "Cache folders of new Teams (packaged) and classic Teams. Chats re-sync from the cloud on next launch; sign-in is preserved.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -268,7 +268,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "spotify-cache",
-            Name = "Spotify cache",
+            Name = "Spotify 缓存",
             Description = "Spotify's streaming cache (grows ~10 GB every couple of weeks for heavy listeners). Downloaded/offline songs (LocalState\\Spotify\\Storage) and login are NOT touched.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -287,7 +287,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "adobe-media-cache",
-            Name = "Adobe media cache",
+            Name = "Adobe 媒体缓存",
             Description = "Premiere Pro / After Effects / Media Encoder conformed-audio and peak files (Media Cache, Media Cache Files, Peak Files). A notorious 10–100+ GB sink. Rebuilt on demand when projects reopen; close Adobe apps first for a full clean.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -303,7 +303,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "whatsapp-cache",
-            Name = "WhatsApp Desktop cache",
+            Name = "WhatsApp 桌面版缓存",
             Description = "Packaged WhatsApp temporary/cache data. Chats live on your phone/cloud and re-sync.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -317,7 +317,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "office-cache",
-            Name = "Office web & document caches",
+            Name = "Office 网页与文档缓存",
             Description = "Office's WEF (web add-in) caches and Outlook attachment temp. The Office Document Cache (unsynced cloud edits) is deliberately NOT touched.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -332,7 +332,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "zoom-logs",
-            Name = "Zoom logs",
+            Name = "Zoom 日志",
             Description = "Zoom's diagnostic log folder (%AppData%\\Zoom\\logs). Meetings, chat history and sign-in are unaffected.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -346,7 +346,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "apple-device-updates",
-            Name = "Apple device update installers (IPSW)",
+            Name = "Apple 设备更新安装包（IPSW）",
             Description = "iPhone/iPad firmware installers iTunes keeps after updating a device (%AppData%\\Apple Computer\\iTunes\\* Software Updates) — 5–10 GB each. Apple's guidance: safe to delete; iTunes re-downloads on demand. Device BACKUPS (MobileSync) are never touched.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -362,7 +362,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "onedrive-logs",
-            Name = "OneDrive logs",
+            Name = "OneDrive 日志",
             Description = "OneDrive's diagnostic logs (%LocalAppData%\\Microsoft\\OneDrive\\logs). Your synced files and sync state are NOT touched — this is the log folder only.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -376,7 +376,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "obs-logs",
-            Name = "OBS Studio logs & crash dumps",
+            Name = "OBS Studio 日志与崩溃转储",
             Description = "OBS's log and crash-report folders (%AppData%\\obs-studio\\logs, crashes). Scenes, profiles and recordings untouched.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -391,7 +391,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "docker-desktop-logs",
-            Name = "Docker Desktop logs",
+            Name = "Docker Desktop 日志",
             Description = "Docker Desktop's log folder (%LocalAppData%\\Docker\\log). Images, containers and volumes live in the WSL vhdx (see Space Hogs) and are NOT touched.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -405,7 +405,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "java-deployment-cache",
-            Name = "Java deployment cache",
+            Name = "Java 部署缓存",
             Description = "Legacy Java Web Start / applet cache (%LocalAppData%Low\\Sun\\Java\\Deployment\\cache). Obsolete tech; re-fetched in the unlikely case something still uses it.",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
@@ -423,7 +423,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "nvidia-caches",
-            Name = "NVIDIA shader & installer caches",
+            Name = "NVIDIA 着色器与安装程序缓存",
             Description = @"DXCache/GLCache/OptixCache/ComputeCache, NV_Cache, driver downloader cache and C:\NVIDIA installer extractions. NVIDIA's own guidance: safe to delete; drivers rebuild caches on next launch.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -443,7 +443,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "amd-caches",
-            Name = "AMD shader & installer caches",
+            Name = "AMD 着色器与安装程序缓存",
             Description = @"AMD's DxCache/DxcCache/GLCache/VkCache shader caches and C:\AMD installer leftovers.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -461,7 +461,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "intel-shader-cache",
-            Name = "Intel shader cache",
+            Name = "Intel 着色器缓存",
             Description = "Intel graphics shader cache folders.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -475,7 +475,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "steam-caches",
-            Name = "Steam caches",
+            Name = "Steam 缓存",
             Description = "Steam's per-game shader cache, aborted-download staging (steamapps\\downloading), temp and the client web cache. Installed games, saves and workshop content are NOT touched.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -508,7 +508,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "epic-cache",
-            Name = "Epic Games Launcher cache",
+            Name = "Epic Games Launcher 缓存",
             Description = "Epic launcher web cache and logs. Games and saves untouched.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -524,7 +524,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "battlenet-cache",
-            Name = "Battle.net cache & logs",
+            Name = "Battle.net 缓存与日志",
             Description = "Battle.net launcher cache and logs (%LocalAppData%\\Battle.net). Installed games, accounts and settings untouched; the launcher rebuilds its cache on next start.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -540,7 +540,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "ubisoft-cache",
-            Name = "Ubisoft Connect cache & logs",
+            Name = "Ubisoft Connect 缓存与日志",
             Description = "Ubisoft Connect's web cache, thumbnails and logs (%LocalAppData%\\Ubisoft Game Launcher). Game installs, saves and cloud sync untouched.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -555,7 +555,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "unity-caches",
-            Name = "Unity editor caches",
+            Name = "Unity 编辑器缓存",
             Description = "Unity's global GI/shader caches (%LocalAppData%\\Unity\\cache). Rebuilt per project on demand; projects and assets untouched.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -569,7 +569,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "unreal-ddc",
-            Name = "Unreal Engine DerivedDataCache",
+            Name = "Unreal Engine 派生数据缓存",
             Description = "Unreal's shared DerivedDataCache (%LocalAppData%\\UnrealEngine\\Common\\DerivedDataCache) — routinely tens of GB. Fully regenerable, but the first editor open per project recooks shaders (can take a long time on big projects).",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Moderate,
@@ -584,7 +584,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "ea-cache",
-            Name = "EA app cache",
+            Name = "EA app 缓存",
             Description = "EA Desktop app cache and logs.",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
@@ -603,7 +603,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "npm-yarn-cache",
-            Name = "npm / Yarn cache",
+            Name = "npm / Yarn 缓存",
             Description = "Package download caches (%LocalAppData%\\npm-cache, Yarn\\Cache). Re-downloaded on demand; node_modules folders in your projects are NOT touched.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -618,7 +618,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "pip-uv-cache",
-            Name = "pip / uv cache",
+            Name = "pip / uv 缓存",
             Description = "Python package caches (%LocalAppData%\\pip\\cache, %LocalAppData%\\uv\\cache). Installed environments are NOT touched.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -633,7 +633,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "nuget-http-cache",
-            Name = "NuGet HTTP & temp cache",
+            Name = "NuGet HTTP 与临时缓存",
             Description = "NuGet's HTTP response cache and plugin cache. The global-packages folder (restored packages) is a separate, off-by-default category.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -649,7 +649,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "nuget-global-packages",
-            Name = "NuGet global packages",
+            Name = "NuGet 全局包缓存",
             Description = "All restored NuGet packages (%UserProfile%\\.nuget\\packages). Safe but heavy: every project restores again on next build. Enable when you need serious space back.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
@@ -663,7 +663,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "cargo-cache",
-            Name = "Rust Cargo registry cache",
+            Name = "Rust Cargo 注册表缓存",
             Description = "Downloaded .crate archives and extracted sources (%UserProfile%\\.cargo\\registry\\cache, src) — the Rust project's guidance: safe to delete, re-downloaded on next build. Installed binaries (.cargo\\bin) untouched.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -678,7 +678,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "go-build-cache",
-            Name = "Go build cache",
+            Name = "Go 编译缓存",
             Description = "Go's compiled-object cache (%LocalAppData%\\go-build) — what 'go clean -cache' removes. The module download cache (~\\go\\pkg\\mod) is NOT touched.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -692,7 +692,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "vs-code-cache",
-            Name = "VS Code / Cursor caches",
+            Name = "VS Code / Cursor 缓存",
             Description = "Editor caches (Cache, CachedData, Code Cache, GPUCache) and old logs for VS Code, VS Code Insiders, Cursor and VSCodium. Settings and extensions untouched.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -703,7 +703,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "visual-studio-cache",
-            Name = "Visual Studio caches",
+            Name = "Visual Studio 缓存",
             Description = "ComponentModelCache (MEF cache — VS rebuilds it on start, the classic fix for VS weirdness) and stale WebsiteCache.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -718,7 +718,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "jetbrains-logs",
-            Name = "JetBrains IDE logs",
+            Name = "JetBrains IDE 日志",
             Description = "Log folders of IntelliJ-platform IDEs (%LocalAppData%\\JetBrains\\<product>\\log). IDE settings and caches for the current version are untouched.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -732,7 +732,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "gradle-cache",
-            Name = "Gradle caches",
+            Name = "Gradle 缓存",
             Description = "Gradle's dependency and build caches (%UserProfile%\\.gradle\\caches). Projects re-download dependencies on next build.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
@@ -746,7 +746,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "maven-repository",
-            Name = "Maven local repository",
+            Name = "Maven 本地仓库",
             Description = "The Maven artifact store (%UserProfile%\\.m2\\repository). Re-downloaded on demand; enable only when reclaiming serious space.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
@@ -760,7 +760,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "symbol-caches",
-            Name = "Debugger symbol caches",
+            Name = "调试器符号缓存",
             Description = "Downloaded PDB symbol stores (SymbolCache / SymCache). Re-fetched from symbol servers when debugging.",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
@@ -779,7 +779,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "store-apps-localcache",
-            Name = "Store apps LocalCache (aggressive)",
+            Name = "Store 应用 LocalCache（高级清理）",
             Description = "LocalCache folders of ALL packaged apps. Platform-purgeable by contract, but some apps keep session tokens here and will ask you to sign in again. Prefer the per-app categories above.",
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
@@ -794,7 +794,7 @@ public static class CategoryCatalog
         categories.Add(new CleanCategory
         {
             Id = "upgrade-leftovers",
-            Name = "Windows upgrade leftovers",
+            Name = "Windows 升级残留",
             Description = @"Staging folders from feature updates and resets: $Windows.~BT, $Windows.~WS, $GetCurrent, $SysReset and C:\ESD. Only present after upgrades; safe once you're not rolling back.",
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
