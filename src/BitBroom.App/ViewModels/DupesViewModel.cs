@@ -658,7 +658,7 @@ public sealed class DupesViewModel : ObservableObject
                 }
 
                 int total = selections.Sum(s => s.Item2.Count);
-                var progress = new Progress<int>(done => ProgressText = $"Recycled {done:N0} of {total:N0}…");
+                var progress = new Progress<int>(done => ProgressText = $"已处理 {done:N0}/{total:N0}…");
                 result = await Task.Run(() => deleter.RecycleSelected(selections, progress));
 
                 // Rebuild group list: drop recycled files, then drop groups that no longer have 2+ copies.
