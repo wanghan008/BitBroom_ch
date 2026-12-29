@@ -26,7 +26,7 @@ public static class CategoryCatalog
         {
             Id = "user-temp",
             Name = "用户临时文件",
-            Description = "Your account's %TEMP% folder. Applications drop scratch files here and rarely clean up. Files newer than the minimum age are kept so running installers are never disturbed.",
+            Description = "用户账户的 %TEMP% 文件夹。应用程序会在此存放临时文件，但通常不会主动清理。修改时间短于最低保留期限的文件会被保留，以免影响正在运行的安装程序。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -40,7 +40,7 @@ public static class CategoryCatalog
         {
             Id = "windows-temp",
             Name = "Windows 临时文件",
-            Description = @"The system-wide C:\Windows\Temp folder used by services and installers running as SYSTEM.",
+            Description = @"系统级 C:\\Windows\\Temp 文件夹，供以 SYSTEM 身份运行的服务和安装程序使用。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -55,7 +55,7 @@ public static class CategoryCatalog
         {
             Id = "windows-update-cache",
             Name = "Windows 更新下载缓存",
-            Description = @"Downloaded update payloads in C:\Windows\SoftwareDistribution\Download. Safe once updates are installed; Windows re-downloads anything it still needs. Files in use by an active update are skipped automatically.",
+            Description = @"C:\\Windows\\SoftwareDistribution\\Download 中已下载的更新文件。更新安装完成后通常可以安全清理；Windows 需要时会重新下载。正在被更新进程使用的文件会自动跳过。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -72,7 +72,7 @@ public static class CategoryCatalog
         {
             Id = "crash-dumps",
             Name = "系统崩溃转储与内核报告",
-            Description = @"Memory dumps from crashes and driver timeouts: %LocalAppData%\CrashDumps, C:\Windows\Minidump, C:\Windows\memory.dmp and C:\Windows\LiveKernelReports (WATCHDOG dumps here regularly reach many GB). Only needed if you are actively debugging a crash.",
+            Description = @"系统崩溃或驱动程序超时产生的内存转储文件，位置包括 %LocalAppData%\\CrashDumps、C:\\Windows\\Minidump、C:\\Windows\\memory.dmp 和 C:\\Windows\\LiveKernelReports（WATCHDOG 转储可能占用数 GB）。只有在排查崩溃问题时才需要保留。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -90,7 +90,7 @@ public static class CategoryCatalog
         {
             Id = "windows-error-reporting",
             Name = "Windows 错误报告",
-            Description = @"Queued and archived crash reports (WER) under ProgramData and your profile. Diagnostic leftovers Microsoft has usually already received.",
+            Description = @"ProgramData 和用户配置文件中的 Windows 错误报告（WER）队列及归档文件。这些诊断信息通常已发送给 Microsoft，属于遗留文件。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -110,7 +110,7 @@ public static class CategoryCatalog
         {
             Id = "windows-logs",
             Name = "Windows 日志文件",
-            Description = @"Setup, servicing and diagnostic logs: C:\Windows\Logs (CBS, DISM, MoSetup, waasmedic…), C:\Windows\Panther, C:\Windows\Debug and update-service logs. CBS logs alone can balloon to gigabytes. Logs from the last 7 days are kept.",
+            Description = @"安装、系统维护和诊断日志，包括 C:\\Windows\\Logs（CBS、DISM、MoSetup、waasmedic 等）、C:\\Windows\\Panther、C:\\Windows\\Debug 和更新服务日志。仅 CBS 日志就可能增长到数 GB。最近 7 天的日志会保留。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -129,7 +129,7 @@ public static class CategoryCatalog
         {
             Id = "defender-logs",
             Name = "Microsoft Defender 日志",
-            Description = @"Defender's plain-text diagnostic logs (MPLog etc.) in ProgramData\Microsoft\Windows Defender\Support — a well-known multi-GB offender. The active log is locked by the service and skipped automatically. Detection history and quarantine are NOT touched.",
+            Description = @"ProgramData\\Microsoft\\Windows Defender\\Support 中 Defender 的纯文本诊断日志（如 MPLog），有时会占用数 GB。服务正在使用的日志会自动跳过。不会触碰威胁检测历史记录或隔离区。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -144,7 +144,7 @@ public static class CategoryCatalog
         {
             Id = "thumbnail-cache",
             Name = "缩略图与图标缓存",
-            Description = @"Explorer's thumbcache/iconcache databases. Windows rebuilds them; the first folder views afterwards regenerate thumbnails. Files locked by Explorer are skipped (use Tools → Restart Explorer to release them).",
+            Description = @"资源管理器的缩略图和图标缓存数据库。Windows 会自动重建；清理后首次打开文件夹时会重新生成缩略图。被资源管理器占用的文件会跳过（可使用“工具 → 重启资源管理器”释放）。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -158,7 +158,7 @@ public static class CategoryCatalog
         {
             Id = "directx-shader-cache",
             Name = "DirectX 着色器缓存",
-            Description = @"Windows' own compiled-shader cache (%LocalAppData%\D3DSCache). Rebuilt automatically; clearing it is Microsoft's stock fix for post-driver-update stutter.",
+            Description = @"Windows 自带的编译着色器缓存（%LocalAppData%\\D3DSCache）。系统会自动重建；清理此缓存也是 Microsoft 针对驱动更新后卡顿问题提供的常见处理方法。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -172,7 +172,7 @@ public static class CategoryCatalog
         {
             Id = "inet-cache",
             Name = "Windows Internet 缓存（INetCache）",
-            Description = @"The legacy WinINET cache still used by Office, Explorer and many desktop apps for downloads and web content.",
+            Description = @"旧版 WinINET 缓存，Office、资源管理器和许多桌面应用仍会用它存放下载内容及网页数据。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -187,7 +187,7 @@ public static class CategoryCatalog
         {
             Id = "store-apps-temp",
             Name = "Microsoft Store 应用临时文件",
-            Description = @"TempState folders of Microsoft Store / packaged apps. The platform contract lets Windows purge these at any time, so apps must tolerate it. App settings and data (LocalState) are NOT touched.",
+            Description = @"Microsoft Store/UWP 应用的 TempState 临时目录。Windows 平台允许随时清理这些目录，因此应用必须能够应对。不会触碰应用设置和数据（LocalState）。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -217,7 +217,7 @@ public static class CategoryCatalog
         {
             Id = "firefox-cache",
             Name = "Firefox 缓存",
-            Description = "HTTP cache, startup cache and shader cache for all Firefox profiles. Bookmarks, history, cookies and sessions are untouched.",
+            Description = "所有 Firefox 配置文件的 HTTP 缓存、启动缓存和着色器缓存。不会触碰书签、历史记录、Cookie 或登录会话。",
             Group = CategoryGroup.Browsers,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -243,7 +243,7 @@ public static class CategoryCatalog
         {
             Id = "teams-cache",
             Name = "Microsoft Teams 缓存",
-            Description = "Cache folders of new Teams (packaged) and classic Teams. Chats re-sync from the cloud on next launch; sign-in is preserved.",
+            Description = "新版 Teams（打包应用）和经典版 Teams 的缓存目录。下次启动时聊天记录会从云端重新同步，登录状态会保留。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -269,7 +269,7 @@ public static class CategoryCatalog
         {
             Id = "spotify-cache",
             Name = "Spotify 缓存",
-            Description = "Spotify's streaming cache (grows ~10 GB every couple of weeks for heavy listeners). Downloaded/offline songs (LocalState\\Spotify\\Storage) and login are NOT touched.",
+            Description = "Spotify 的流媒体缓存（重度用户每隔几周可能增长约 10 GB）。不会触碰已下载/离线歌曲（LocalState\\\\Spotify\\\\Storage）或登录状态。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -288,7 +288,7 @@ public static class CategoryCatalog
         {
             Id = "adobe-media-cache",
             Name = "Adobe 媒体缓存",
-            Description = "Premiere Pro / After Effects / Media Encoder conformed-audio and peak files (Media Cache, Media Cache Files, Peak Files). A notorious 10–100+ GB sink. Rebuilt on demand when projects reopen; close Adobe apps first for a full clean.",
+            Description = "Premiere Pro、After Effects 和 Media Encoder 生成的音频匹配及峰值文件（Media Cache、Media Cache Files、Peak Files），可能占用 10–100 GB 甚至更多。重新打开项目时会按需生成；如需彻底清理，请先关闭 Adobe 应用。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -304,7 +304,7 @@ public static class CategoryCatalog
         {
             Id = "whatsapp-cache",
             Name = "WhatsApp 桌面版缓存",
-            Description = "Packaged WhatsApp temporary/cache data. Chats live on your phone/cloud and re-sync.",
+            Description = "打包版 WhatsApp 的临时数据和缓存。聊天记录保存在手机或云端，并会重新同步。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -318,7 +318,7 @@ public static class CategoryCatalog
         {
             Id = "office-cache",
             Name = "Office 网页与文档缓存",
-            Description = "Office's WEF (web add-in) caches and Outlook attachment temp. The Office Document Cache (unsynced cloud edits) is deliberately NOT touched.",
+            Description = "Office WEF（网页加载项）缓存和 Outlook 附件临时文件。不会触碰 Office 文档缓存，以免影响尚未同步的云端编辑内容。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -333,7 +333,7 @@ public static class CategoryCatalog
         {
             Id = "zoom-logs",
             Name = "Zoom 日志",
-            Description = "Zoom's diagnostic log folder (%AppData%\\Zoom\\logs). Meetings, chat history and sign-in are unaffected.",
+            Description = "Zoom 诊断日志目录（%AppData%\\\\Zoom\\\\logs）。不会影响会议、聊天记录或登录状态。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -347,7 +347,7 @@ public static class CategoryCatalog
         {
             Id = "apple-device-updates",
             Name = "Apple 设备更新安装包（IPSW）",
-            Description = "iPhone/iPad firmware installers iTunes keeps after updating a device (%AppData%\\Apple Computer\\iTunes\\* Software Updates) — 5–10 GB each. Apple's guidance: safe to delete; iTunes re-downloads on demand. Device BACKUPS (MobileSync) are never touched.",
+            Description = "iTunes 更新 iPhone/iPad 后保留的固件安装包（%AppData%\\\\Apple Computer\\\\iTunes\\\\* Software Updates），每个可能占用 5–10 GB。根据 Apple 的说明，这些文件可以安全删除，iTunes 需要时会重新下载。绝不会触碰设备备份（MobileSync）。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -363,7 +363,7 @@ public static class CategoryCatalog
         {
             Id = "onedrive-logs",
             Name = "OneDrive 日志",
-            Description = "OneDrive's diagnostic logs (%LocalAppData%\\Microsoft\\OneDrive\\logs). Your synced files and sync state are NOT touched — this is the log folder only.",
+            Description = "OneDrive 诊断日志（%LocalAppData%\\\\Microsoft\\\\OneDrive\\\\logs）。只清理日志目录，不会触碰已同步文件或同步状态。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -377,7 +377,7 @@ public static class CategoryCatalog
         {
             Id = "obs-logs",
             Name = "OBS Studio 日志与崩溃转储",
-            Description = "OBS's log and crash-report folders (%AppData%\\obs-studio\\logs, crashes). Scenes, profiles and recordings untouched.",
+            Description = "OBS 的日志和崩溃报告目录（%AppData%\\\\obs-studio\\\\logs、crashes）。不会触碰场景、配置文件或录制内容。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -392,7 +392,7 @@ public static class CategoryCatalog
         {
             Id = "docker-desktop-logs",
             Name = "Docker Desktop 日志",
-            Description = "Docker Desktop's log folder (%LocalAppData%\\Docker\\log). Images, containers and volumes live in the WSL vhdx (see Space Hogs) and are NOT touched.",
+            Description = "Docker Desktop 日志目录（%LocalAppData%\\\\Docker\\\\log）。镜像、容器和卷存储在 WSL vhdx 中（参见“空间占用”），不会触碰这些数据。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -406,7 +406,7 @@ public static class CategoryCatalog
         {
             Id = "java-deployment-cache",
             Name = "Java 部署缓存",
-            Description = "Legacy Java Web Start / applet cache (%LocalAppData%Low\\Sun\\Java\\Deployment\\cache). Obsolete tech; re-fetched in the unlikely case something still uses it.",
+            Description = "旧版 Java Web Start/小程序缓存（%LocalAppData%Low\\\\Sun\\\\Java\\\\Deployment\\\\cache）。该技术已过时；如果仍有程序使用，会在需要时重新获取。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -424,7 +424,7 @@ public static class CategoryCatalog
         {
             Id = "nvidia-caches",
             Name = "NVIDIA 着色器与安装程序缓存",
-            Description = @"DXCache/GLCache/OptixCache/ComputeCache, NV_Cache, driver downloader cache and C:\NVIDIA installer extractions. NVIDIA's own guidance: safe to delete; drivers rebuild caches on next launch.",
+            Description = @"DXCache、GLCache、OptixCache、ComputeCache、NV_Cache、驱动下载缓存及 C:\\NVIDIA 安装文件解压残留。根据 NVIDIA 自身说明，这些内容可以安全删除；驱动程序会在下次启动应用时重建缓存。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -444,7 +444,7 @@ public static class CategoryCatalog
         {
             Id = "amd-caches",
             Name = "AMD 着色器与安装程序缓存",
-            Description = @"AMD's DxCache/DxcCache/GLCache/VkCache shader caches and C:\AMD installer leftovers.",
+            Description = @"AMD 的 DxCache、DxcCache、GLCache、VkCache 着色器缓存，以及 C:\\AMD 安装文件残留。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -462,7 +462,7 @@ public static class CategoryCatalog
         {
             Id = "intel-shader-cache",
             Name = "Intel 着色器缓存",
-            Description = "Intel graphics shader cache folders.",
+            Description = "Intel 显卡着色器缓存目录。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -476,7 +476,7 @@ public static class CategoryCatalog
         {
             Id = "steam-caches",
             Name = "Steam 缓存",
-            Description = "Steam's per-game shader cache, aborted-download staging (steamapps\\downloading), temp and the client web cache. Installed games, saves and workshop content are NOT touched.",
+            Description = "Steam 各游戏的着色器缓存、中断下载的临时文件（steamapps\\\\downloading）、客户端临时文件和网页缓存。不会触碰已安装游戏、存档或创意工坊内容。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -509,7 +509,7 @@ public static class CategoryCatalog
         {
             Id = "epic-cache",
             Name = "Epic Games Launcher 缓存",
-            Description = "Epic launcher web cache and logs. Games and saves untouched.",
+            Description = "Epic Games Launcher 网页缓存和日志。不会触碰游戏或存档。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -525,7 +525,7 @@ public static class CategoryCatalog
         {
             Id = "battlenet-cache",
             Name = "Battle.net 缓存与日志",
-            Description = "Battle.net launcher cache and logs (%LocalAppData%\\Battle.net). Installed games, accounts and settings untouched; the launcher rebuilds its cache on next start.",
+            Description = "Battle.net 启动器缓存和日志（%LocalAppData%\\\\Battle.net）。不会触碰已安装游戏、账户或设置；启动器会在下次运行时重建缓存。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -541,7 +541,7 @@ public static class CategoryCatalog
         {
             Id = "ubisoft-cache",
             Name = "Ubisoft Connect 缓存与日志",
-            Description = "Ubisoft Connect's web cache, thumbnails and logs (%LocalAppData%\\Ubisoft Game Launcher). Game installs, saves and cloud sync untouched.",
+            Description = "Ubisoft Connect 网页缓存、缩略图和日志（%LocalAppData%\\\\Ubisoft Game Launcher）。不会触碰游戏安装文件、存档或云同步数据。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -556,7 +556,7 @@ public static class CategoryCatalog
         {
             Id = "unity-caches",
             Name = "Unity 编辑器缓存",
-            Description = "Unity's global GI/shader caches (%LocalAppData%\\Unity\\cache). Rebuilt per project on demand; projects and assets untouched.",
+            Description = "Unity 全局 GI/着色器缓存（%LocalAppData%\\\\Unity\\\\cache）。会在项目需要时重新生成，不会触碰项目或资源文件。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -570,7 +570,7 @@ public static class CategoryCatalog
         {
             Id = "unreal-ddc",
             Name = "Unreal Engine 派生数据缓存",
-            Description = "Unreal's shared DerivedDataCache (%LocalAppData%\\UnrealEngine\\Common\\DerivedDataCache) — routinely tens of GB. Fully regenerable, but the first editor open per project recooks shaders (can take a long time on big projects).",
+            Description = "Unreal 共用的 DerivedDataCache（%LocalAppData%\\\\UnrealEngine\\\\Common\\\\DerivedDataCache），通常可能占用数十 GB。内容可完全重新生成，但每个项目首次打开编辑器时都要重新编译着色器，大型项目可能耗时较长。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -604,7 +604,7 @@ public static class CategoryCatalog
         {
             Id = "npm-yarn-cache",
             Name = "npm / Yarn 缓存",
-            Description = "Package download caches (%LocalAppData%\\npm-cache, Yarn\\Cache). Re-downloaded on demand; node_modules folders in your projects are NOT touched.",
+            Description = "软件包下载缓存（%LocalAppData%\\\\npm-cache、Yarn\\\\Cache）。需要时会重新下载，不会触碰项目中的 node_modules 目录。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -619,7 +619,7 @@ public static class CategoryCatalog
         {
             Id = "pip-uv-cache",
             Name = "pip / uv 缓存",
-            Description = "Python package caches (%LocalAppData%\\pip\\cache, %LocalAppData%\\uv\\cache). Installed environments are NOT touched.",
+            Description = "Python 软件包缓存（%LocalAppData%\\\\pip\\\\cache、%LocalAppData%\\\\uv\\\\cache）。不会触碰已安装的 Python 环境。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -634,7 +634,7 @@ public static class CategoryCatalog
         {
             Id = "nuget-http-cache",
             Name = "NuGet HTTP 与临时缓存",
-            Description = "NuGet's HTTP response cache and plugin cache. The global-packages folder (restored packages) is a separate, off-by-default category.",
+            Description = "NuGet HTTP 响应缓存和插件缓存。全局软件包目录（已还原的软件包）属于单独分类，默认关闭。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -650,7 +650,7 @@ public static class CategoryCatalog
         {
             Id = "nuget-global-packages",
             Name = "NuGet 全局包缓存",
-            Description = "All restored NuGet packages (%UserProfile%\\.nuget\\packages). Safe but heavy: every project restores again on next build. Enable when you need serious space back.",
+            Description = "所有已还原的 NuGet 软件包（%UserProfile%\\\\.nuget\\\\packages）。清理通常安全，但占用较大；下次构建时项目需要重新还原依赖。需要释放大量空间时再启用。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -664,7 +664,7 @@ public static class CategoryCatalog
         {
             Id = "cargo-cache",
             Name = "Rust Cargo 注册表缓存",
-            Description = "Downloaded .crate archives and extracted sources (%UserProfile%\\.cargo\\registry\\cache, src) — the Rust project's guidance: safe to delete, re-downloaded on next build. Installed binaries (.cargo\\bin) untouched.",
+            Description = "下载的 .crate 压缩包和解压源码（%UserProfile%\\\\.cargo\\\\registry\\\\cache、src）。根据 Rust 项目说明，这些内容可以安全删除，并会在下次构建时重新下载。不会触碰已安装的二进制文件（.cargo\\\\bin）。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -679,7 +679,7 @@ public static class CategoryCatalog
         {
             Id = "go-build-cache",
             Name = "Go 编译缓存",
-            Description = "Go's compiled-object cache (%LocalAppData%\\go-build) — what 'go clean -cache' removes. The module download cache (~\\go\\pkg\\mod) is NOT touched.",
+            Description = "Go 编译对象缓存（%LocalAppData%\\\\go-build），相当于执行 go clean -cache。不会触碰模块下载缓存（~\\\\go\\\\pkg\\\\mod）。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -693,7 +693,7 @@ public static class CategoryCatalog
         {
             Id = "vs-code-cache",
             Name = "VS Code / Cursor 缓存",
-            Description = "Editor caches (Cache, CachedData, Code Cache, GPUCache) and old logs for VS Code, VS Code Insiders, Cursor and VSCodium. Settings and extensions untouched.",
+            Description = "VS Code、VS Code Insiders、Cursor 和 VSCodium 的编辑器缓存（Cache、CachedData、Code Cache、GPUCache）及旧日志。不会触碰设置或扩展。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -704,7 +704,7 @@ public static class CategoryCatalog
         {
             Id = "visual-studio-cache",
             Name = "Visual Studio 缓存",
-            Description = "ComponentModelCache (MEF cache — VS rebuilds it on start, the classic fix for VS weirdness) and stale WebsiteCache.",
+            Description = "ComponentModelCache（MEF 缓存，Visual Studio 启动时会重建，常用于解决 VS 异常问题）及过期的 WebsiteCache。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -719,7 +719,7 @@ public static class CategoryCatalog
         {
             Id = "jetbrains-logs",
             Name = "JetBrains IDE 日志",
-            Description = "Log folders of IntelliJ-platform IDEs (%LocalAppData%\\JetBrains\\<product>\\log). IDE settings and caches for the current version are untouched.",
+            Description = "基于 IntelliJ 平台的 IDE 日志目录（%LocalAppData%\\\\JetBrains\\\\<product>\\\\log）。不会触碰 IDE 设置或当前版本的缓存。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -733,7 +733,7 @@ public static class CategoryCatalog
         {
             Id = "gradle-cache",
             Name = "Gradle 缓存",
-            Description = "Gradle's dependency and build caches (%UserProfile%\\.gradle\\caches). Projects re-download dependencies on next build.",
+            Description = "Gradle 依赖和构建缓存（%UserProfile%\\\\.gradle\\\\caches）。项目下次构建时会重新下载依赖。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -747,7 +747,7 @@ public static class CategoryCatalog
         {
             Id = "maven-repository",
             Name = "Maven 本地仓库",
-            Description = "The Maven artifact store (%UserProfile%\\.m2\\repository). Re-downloaded on demand; enable only when reclaiming serious space.",
+            Description = "Maven 本地仓库（%UserProfile%\\\\.m2\\\\repository）。需要时会重新下载；只有在需要释放大量空间时才建议启用。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -761,7 +761,7 @@ public static class CategoryCatalog
         {
             Id = "symbol-caches",
             Name = "调试器符号缓存",
-            Description = "Downloaded PDB symbol stores (SymbolCache / SymCache). Re-fetched from symbol servers when debugging.",
+            Description = "下载的 PDB 符号缓存（SymbolCache/SymCache）。调试时会从符号服务器重新获取。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -780,7 +780,7 @@ public static class CategoryCatalog
         {
             Id = "store-apps-localcache",
             Name = "Store 应用 LocalCache（高级清理）",
-            Description = "LocalCache folders of ALL packaged apps. Platform-purgeable by contract, but some apps keep session tokens here and will ask you to sign in again. Prefer the per-app categories above.",
+            Description = "所有打包应用的 LocalCache 目录。根据平台约定，这些目录可被清理，但部分应用会在其中保存会话令牌，清理后可能需要重新登录。建议优先使用上方针对单个应用的分类。",
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -795,7 +795,7 @@ public static class CategoryCatalog
         {
             Id = "upgrade-leftovers",
             Name = "Windows 升级残留",
-            Description = @"Staging folders from feature updates and resets: $Windows.~BT, $Windows.~WS, $GetCurrent, $SysReset and C:\ESD. Only present after upgrades; safe once you're not rolling back.",
+            Description = @"功能更新和系统重置留下的暂存目录：$Windows.~BT、$Windows.~WS、$GetCurrent、$SysReset 和 C:\\ESD。通常只在升级后出现；确认不需要回退系统后即可清理。",
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
