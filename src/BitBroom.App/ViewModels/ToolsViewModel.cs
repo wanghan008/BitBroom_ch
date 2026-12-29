@@ -21,7 +21,7 @@ public sealed class ToolsViewModel : ObservableObject
     private readonly Action<string> _setStatus;
     private readonly StringBuilder _console = new();
     private bool _isBusy;
-    private string _consoleText = "Output of tools appears here.\n";
+    private string _consoleText = "工具执行输出将显示在这里。\n";
 
     public AsyncRelayCommand FlushDnsCommand { get; }
     public AsyncRelayCommand RestartExplorerCommand { get; }
@@ -42,73 +42,73 @@ public sealed class ToolsViewModel : ObservableObject
     {
         _setStatus = setStatus;
 
-        FlushDnsCommand = Make("Flush DNS cache", ct => SystemTools.FlushDnsAsync(AppendLine, ct), requiresAdmin: false);
-        RestartExplorerCommand = Make("Restart Explorer", ct => SystemTools.RestartExplorerAsync(AppendLine, ct), requiresAdmin: false,
-            confirm: "Restart Windows Explorer now? Open Explorer windows will close (apps keep running). This releases thumbnail cache locks.");
-        AnalyzeWinSxSCommand = Make("Analyze component store", ct => SystemTools.AnalyzeComponentStoreAsync(AppendLine, ct), requiresAdmin: true);
-        CleanWinSxSCommand = Make("Component store cleanup", ct => SystemTools.ComponentStoreCleanupAsync(AppendLine, ct), requiresAdmin: true,
-            confirm: "Run DISM /StartComponentCleanup? This is Microsoft's supported WinSxS cleanup and can take 10–30 minutes. " +
-                     "BitBroom intentionally does NOT use /ResetBase (which would permanently prevent uninstalling current updates).");
-        DisableHibernationCommand = Make("Disable hibernation", ct => SystemTools.DisableHibernationAsync(AppendLine, ct), requiresAdmin: true,
-            confirm: "Disable hibernation? This deletes hiberfil.sys (roughly 40% of your RAM in size) and also turns off Fast Startup. " +
-                     "Re-enable any time with the Enable button.");
-        ReduceHibernationCommand = Make("Reduce hiberfil (keep Fast Startup)", ct => SystemTools.ReduceHibernationFileAsync(AppendLine, ct), requiresAdmin: true,
-            confirm: "Shrink hiberfil.sys to ~20% of RAM? Fast Startup keeps working; the full Hibernate option disappears from the power menu.");
-        EnableHibernationCommand = Make("Enable hibernation", ct => SystemTools.EnableHibernationAsync(AppendLine, ct), requiresAdmin: true);
-        ListShadowStorageCommand = Make("Show System Restore usage", ct => SystemTools.ListShadowStorageAsync(AppendLine, ct), requiresAdmin: true);
-        CompactVirtualDisksCommand = Make("Compact WSL / Docker disks", ct => SystemTools.CompactVirtualDisksAsync(AppendLine, ct), requiresAdmin: true,
-            confirm: "Compact your WSL/Docker virtual disks to reclaim empty space?\n\nThis only removes already-free blocks — no container, image, or file is lost. " +
-                     "WSL will be shut down first. If Docker Desktop is running, its disks are locked and will be skipped — quit Docker Desktop first to compact those too. " +
-                     "It can take a few minutes per disk.");
-        FreeUpOneDriveCommand = Make("Free up OneDrive space", ct => SystemTools.FreeUpOneDriveSpaceAsync(AppendLine, ct), requiresAdmin: false,
-            confirm: "Make your OneDrive files online-only to reclaim local space?\n\nNothing is deleted — the cloud copy stays, and each file re-downloads automatically when you next open it. " +
-                     "This is the same as right-clicking a folder and choosing 'Free up space'.");
-        RemoveOldDriversCommand = Make("Remove old drivers", ct => SystemTools.RemoveOldDriversAsync(AppendLine, ct), requiresAdmin: true,
-            confirm: "Remove superseded driver versions from the DriverStore?\n\nBitBroom keeps the NEWEST version of every driver and removes only older duplicates. " +
-                     "Windows refuses to remove any driver still in use, so active hardware is safe. This can free several GB. Creating a restore point first is recommended.");
+        FlushDnsCommand = Make("刷新 DNS 缓存", ct => SystemTools.FlushDnsAsync(AppendLine, ct), requiresAdmin: false);
+        RestartExplorerCommand = Make("重启资源管理器", ct => SystemTools.RestartExplorerAsync(AppendLine, ct), requiresAdmin: false,
+            confirm: "现在重启 Windows 资源管理器吗？已打开的资源管理器窗口会关闭（其他应用继续运行）。此操作可以释放缩略图缓存占用。" );
+        AnalyzeWinSxSCommand = Make("分析组件存储", ct => SystemTools.AnalyzeComponentStoreAsync(AppendLine, ct), requiresAdmin: true);
+        CleanWinSxSCommand = Make("清理组件存储", ct => SystemTools.ComponentStoreCleanupAsync(AppendLine, ct), requiresAdmin: true,
+            confirm: "运行 DISM /StartComponentCleanup 吗？这是 Microsoft 支持的 WinSxS 清理方式，可能需要 10–30 分钟。 " +
+                     "BitBroom 不会使用 /ResetBase，因为这会永久阻止卸载当前更新。");
+        DisableHibernationCommand = Make("关闭休眠", ct => SystemTools.DisableHibernationAsync(AppendLine, ct), requiresAdmin: true,
+            confirm: "要关闭休眠吗？此操作会删除 hiberfil.sys（大小约为内存容量的 40%），并同时关闭快速启动。 " +
+                     "之后可以随时点击“启用休眠”恢复。");
+        ReduceHibernationCommand = Make("缩小休眠文件（保留快速启动）", ct => SystemTools.ReduceHibernationFileAsync(AppendLine, ct), requiresAdmin: true,
+            confirm: "将 hiberfil.sys 缩小到约为内存容量的 20% 吗？快速启动仍可使用，但电源菜单中的完整休眠选项将消失。");
+        EnableHibernationCommand = Make("启用休眠", ct => SystemTools.EnableHibernationAsync(AppendLine, ct), requiresAdmin: true);
+        ListShadowStorageCommand = Make("查看系统还原空间占用", ct => SystemTools.ListShadowStorageAsync(AppendLine, ct), requiresAdmin: true);
+        CompactVirtualDisksCommand = Make("压缩 WSL / Docker 虚拟磁盘", ct => SystemTools.CompactVirtualDisksAsync(AppendLine, ct), requiresAdmin: true,
+            confirm: "压缩 WSL/Docker 虚拟磁盘以回收空闲空间吗？\n\n此操作只回收已经空闲的磁盘块，不会删除容器、镜像或文件。 " +
+                     "首先会关闭 WSL。如果 Docker Desktop 正在运行，其虚拟磁盘会因被占用而跳过；请先退出 Docker Desktop，再执行压缩。 " +
+                     "每个虚拟磁盘可能需要几分钟。");
+        FreeUpOneDriveCommand = Make("释放 OneDrive 本地空间", ct => SystemTools.FreeUpOneDriveSpaceAsync(AppendLine, ct), requiresAdmin: false,
+            confirm: "将 OneDrive 文件设为仅联机以释放本地空间吗？\n\n不会删除文件，云端副本会保留；下次打开文件时会自动重新下载。 " +
+                     "这与右键点击文件夹并选择“释放空间”的效果相同。");
+        RemoveOldDriversCommand = Make("移除旧版驱动程序", ct => SystemTools.RemoveOldDriversAsync(AppendLine, ct), requiresAdmin: true,
+            confirm: "从 DriverStore 中移除已被替代的旧版驱动程序吗？\n\nBitBroom 会保留每个驱动系列的最新版本，只移除较旧的重复版本。 " +
+                     "Windows 会拒绝移除仍在使用的驱动程序，因此当前硬件不会受到影响。此操作可能释放数 GB 空间。建议先创建系统还原点。");
 
         Groups =
         [
-            new ToolGroup("Storage & disks",
+            new ToolGroup("存储与磁盘",
             [
-                new ToolInfo("Compact WSL / Docker disks",
-                    "WSL and Docker .vhdx virtual disks grow but never shrink on their own. Trims each distro, shuts WSL down, then compacts every disk — your files, images and containers are untouched. While Docker Desktop is running its disks are locked, so quit it first to include them.",
+                new ToolInfo("压缩 WSL / Docker 虚拟磁盘",
+                    "WSL 和 Docker 的 .vhdx 虚拟磁盘只会增长，不会自动缩小。此工具会整理各个发行版、关闭 WSL，再压缩虚拟磁盘；不会触碰文件、镜像或容器。Docker Desktop 运行时磁盘会被锁定，请先退出以便一并压缩。",
                     "Box24", true, CompactVirtualDisksCommand),
-                new ToolInfo("Free up OneDrive space",
-                    "Makes synced OneDrive files online-only so they stop using local disk. Nothing is deleted — the cloud copy stays and files re-download when you open them.",
+                new ToolInfo("释放 OneDrive 本地空间",
+                    "将已同步的 OneDrive 文件设为仅联机，减少本地磁盘占用。不会删除文件，云端副本会保留，并在打开时重新下载。",
                     "Cloud24", false, FreeUpOneDriveCommand),
-                new ToolInfo("Remove old drivers",
-                    "Windows keeps every driver version you have ever installed. Removes superseded versions via pnputil, always keeping the newest of each driver family; anything still in use is refused by Windows itself.",
+                new ToolInfo("移除旧版驱动程序",
+                    "Windows 会保留安装过的各个驱动版本。此工具通过 pnputil 移除已被替代的版本，并始终保留每个驱动系列的最新版本；仍在使用的驱动由 Windows 自动拒绝删除。",
                     "DeveloperBoard24", true, RemoveOldDriversCommand),
-                new ToolInfo("Analyze component store",
-                    "Asks DISM how large the WinSxS component store really is and how much of it is reclaimable. Read-only report — changes nothing.",
+                new ToolInfo("分析组件存储",
+                    "通过 DISM 检查 WinSxS 组件存储的实际大小和可回收空间。此操作仅生成报告，不会修改系统。",
                     "DocumentSearch24", true, AnalyzeWinSxSCommand),
-                new ToolInfo("Component store cleanup",
-                    "Runs DISM StartComponentCleanup — Microsoft's supported WinSxS cleanup. Can free several GB after big updates; typically takes 10–30 minutes.",
+                new ToolInfo("清理组件存储",
+                    "运行 DISM StartComponentCleanup，这是 Microsoft 支持的 WinSxS 清理方式。大型更新后可能释放数 GB，通常需要 10–30 分钟。",
                     "Broom24", true, CleanWinSxSCommand),
                 new ToolInfo("System Restore usage",
-                    "Shows how much disk space restore points are using on each drive. Read-only report — manage the space itself in System Protection.",
+                    "显示各磁盘上的系统还原点占用空间。此操作仅生成报告；空间管理请前往“系统保护”。",
                     "History24", true, ListShadowStorageCommand),
             ]),
-            new ToolGroup("Hibernation & power",
+            new ToolGroup("休眠与电源",
             [
-                new ToolInfo("Disable hibernation",
-                    "Deletes hiberfil.sys (roughly 40% of your RAM in size) and turns off Fast Startup. Frees the space instantly; re-enable any time.",
+                new ToolInfo("关闭休眠",
+                    "删除 hiberfil.sys（大小约为内存容量的 40%），并关闭快速启动。可立即释放空间，之后可以随时重新启用。",
                     "WeatherMoon24", true, DisableHibernationCommand),
                 new ToolInfo("Shrink hiberfil (keep Fast Startup)",
-                    "Caps hiberfil.sys at ~20% of RAM. Fast Startup keeps working; only the full Hibernate option disappears from the power menu.",
+                    "将 hiberfil.sys 限制在约为内存容量的 20%。快速启动仍可使用，但电源菜单中的完整休眠选项将消失。",
                     "ArrowMinimize24", true, ReduceHibernationCommand),
-                new ToolInfo("Enable hibernation",
-                    "Restores full hibernation and Fast Startup (recreates hiberfil.sys at its default size).",
+                new ToolInfo("启用休眠",
+                    "恢复完整休眠和快速启动（以默认大小重新创建 hiberfil.sys）。",
                     "Flash24", true, EnableHibernationCommand),
             ]),
-            new ToolGroup("Quick fixes",
+            new ToolGroup("快速修复",
             [
-                new ToolInfo("Flush DNS cache",
-                    "Clears stale name-resolution entries — the classic fix when a site loads on your phone but not on this PC. Takes a second.",
+                new ToolInfo("刷新 DNS 缓存",
+                    "清除过期的域名解析记录。当网站能在手机打开、却无法在此电脑打开时，这是一种常见的修复方法，通常瞬间完成。",
                     "Globe24", false, FlushDnsCommand),
-                new ToolInfo("Restart Explorer",
-                    "Restarts the desktop shell to release thumbnail-cache locks and un-stick taskbar or File Explorer glitches. Open Explorer windows close; apps keep running.",
+                new ToolInfo("重启资源管理器",
+                    "重新启动桌面外壳，以释放缩略图缓存占用，并修复任务栏或文件资源管理器卡顿。已打开的资源管理器窗口会关闭，其他应用继续运行。",
                     "ArrowClockwise24", false, RestartExplorerCommand),
             ]),
         ];
@@ -150,7 +150,7 @@ public sealed class ToolsViewModel : ObservableObject
         {
             if (requiresAdmin && !ElevationInfo.IsElevated)
             {
-                AppendLine($"'{title}' needs administrator rights — use “Restart as administrator” in the banner.");
+                AppendLine($"“{title}”需要管理员权限 — 请点击顶部提示中的“以管理员身份重新启动”。");
                 return;
             }
 
@@ -175,8 +175,8 @@ public sealed class ToolsViewModel : ObservableObject
                     AppendLine(processResult.Error.Trim());
                 }
 
-                AppendLine(processResult.Success ? "Done." : $"Exited with code {processResult.ExitCode}.");
-                _setStatus(processResult.Success ? $"{title}: done" : $"{title}: failed ({processResult.ExitCode})");
+                AppendLine(processResult.Success ? "已完成。" : $"进程已退出，退出代码：{processResult.ExitCode}。");
+                _setStatus(processResult.Success ? $"{title}：已完成" : $"{title}：执行失败（退出代码 {processResult.ExitCode}）");
             }
             finally
             {
