@@ -1,0 +1,81 @@
+name: Sync upstream updates
+
+on:
+  schedule:
+    # 每天 UTC 02:00（日本时间 11:00）检查原作者更新
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Check and prepare upstream update PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Chinese branch
+        uses: actions/checkout@v5
+        with:
+          ref: feature/simplified-chinese
+          fetch-depth: 0
+
+      - name: Add upstream and fetch latest source
+        run: |
+          git remote add upstream https://github.com/pwnapplehat/BitBroom.git
+          git fetch upstream main
+          git fetch origin feature/simplified-chinese
+
+      - name: Merge upstream changes safely
+        id: merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync/upstream-main origin/feature/simplified-chinese
+
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "up_to_date=true" >> "$GITHUB_OUTPUT"
+            echo "原作者 main 没有尚未同步的提交。"
+            exit 0
+          fi
+
+          if ! git merge --no-ff --no-edit upstream/main; then
+            echo "检测到合并冲突，未推送同步分支，也不会覆盖汉化代码。"
+            git diff --name-only --diff-filter=U | tee conflicts.txt
+            {
+              echo "## 上游同步遇到冲突"
+              echo "自动同步已安全停止，以下文件需要人工检查："
+              cat conflicts.txt
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "up_to_date=false" >> "$GITHUB_OUTPUT"
+
+      - name: Push update branch
+        if: steps.merge.outputs.up_to_date != 'true'
+        run: git push --force origin HEAD:refs/heads/sync/upstream-main
+
+      - name: Create or update pull request
+        if: steps.merge.outputs.up_to_date != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing_pr="$(gh pr list --state open --base feature/simplified-chinese --head sync/upstream-main --json number --jq '.[0].number')"
+          if [ -z "$existing_pr" ]; then
+            gh pr create \
+              --base feature/simplified-chinese \
+              --head sync/upstream-main \
+              --title "同步原作者 BitBroom 更新" \
+              --body "此 PR 由自动同步工作流创建。内容来自 pwnapplehat/BitBroom 的 main 分支。请检查代码差异、处理中文界面文本，并确认 Windows x64 编译、测试和 Portable ZIP 工作流通过后再合并。若存在冲突，自动同步会停止，不会覆盖汉化内容。"
+          else
+            echo "已更新现有同步 PR #$existing_pr"
+          fi
