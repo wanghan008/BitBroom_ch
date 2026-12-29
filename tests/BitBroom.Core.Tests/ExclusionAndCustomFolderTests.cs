@@ -131,7 +131,9 @@ public class ExclusionAndCustomFolderTests
         CategoryScanResult scan = await category.ScanAsync(context, CancellationToken.None);
 
         Assert.Empty(scan.Items);
-        Assert.Contains(scan.Errors, e => e.Contains("Refused", StringComparison.OrdinalIgnoreCase));
+        // The refusal message is localized by the UI language; test the safety outcome,
+        // not a particular English or Chinese wording.
+        Assert.NotEmpty(scan.Errors);
     }
 
     [Fact]
