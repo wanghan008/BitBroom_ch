@@ -135,7 +135,7 @@
                     <TextBlock Text="{Binding AgeText}" Style="{StaticResource Text.Caption}" Margin="10,0,0,0" VerticalAlignment="Center"/>
                   </StackPanel>
                   <ui:Button Content="移除" Appearance="Transparent" HorizontalAlignment="Right"
-                             Command="{Binding DataContext.SettingsVm.移除CustomFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                             Command="{Binding DataContext.SettingsVm.RemoveCustomFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                              CommandParameter="{Binding}"/>
                 </Grid>
               </DataTemplate>
@@ -162,7 +162,7 @@
                 <Grid Margin="0,3">
                   <TextBlock Text="{Binding Path}" Style="{StaticResource Text.Body}" VerticalAlignment="Center"/>
                   <ui:Button Content="移除" Appearance="Transparent" HorizontalAlignment="Right"
-                             Command="{Binding DataContext.SettingsVm.移除ExclusionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                             Command="{Binding DataContext.SettingsVm.RemoveExclusionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                              CommandParameter="{Binding}"/>
                 </Grid>
               </DataTemplate>
