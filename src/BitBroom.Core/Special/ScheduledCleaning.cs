@@ -138,7 +138,7 @@ public static class ScheduledCleaning
             <?xml version="1.0" encoding="UTF-16"?>
             <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
               <RegistrationInfo>
-                <Description>BitBroom automatic clean of the safe default category set.</Description>
+                <Description>BitBroom 自动清理默认安全分类。</Description>
                 <URI>\{TaskName}</URI>
               </RegistrationInfo>
               <Triggers>
@@ -243,7 +243,18 @@ public static class ScheduledCleaning
         };
     }
 
-    private static string DayName(DayOfWeek day) => day switch\n    {\n        DayOfWeek.Monday => "一",\n        DayOfWeek.Tuesday => "二",\n        DayOfWeek.Wednesday => "三",\n        DayOfWeek.Thursday => "四",\n        DayOfWeek.Friday => "五",\n        DayOfWeek.Saturday => "六",\n        _ => "日",\n    };\n\n    private static string FirstLine(params string[] candidates)
+    private static string DayName(DayOfWeek day) => day switch
+    {
+        DayOfWeek.Monday => "一",
+        DayOfWeek.Tuesday => "二",
+        DayOfWeek.Wednesday => "三",
+        DayOfWeek.Thursday => "四",
+        DayOfWeek.Friday => "五",
+        DayOfWeek.Saturday => "六",
+        _ => "日",
+    };
+
+    private static string FirstLine(params string[] candidates)
     {
         foreach (string candidate in candidates)
         {
