@@ -56,7 +56,7 @@ public sealed class DupeGroupViewModel
     public required DupesViewModel Owner { get; init; }
     public List<DupeFileViewModel> Files { get; } = [];
 
-    public string HeaderText => $"{Files.Count} copies · {ByteFormatter.Format(Group.FileSizeBytes)} each · {ByteFormatter.Format(Group.WastedBytes)} reclaimable";
+    public string HeaderText => $"{Files.Count} 个副本 · 每个 {ByteFormatter.Format(Group.FileSizeBytes)} · 可回收 {ByteFormatter.Format(Group.WastedBytes)}";
     public int SelectedCount => Files.Count(f => f.IsSelected);
 }
 
@@ -303,10 +303,10 @@ public sealed class DupesViewModel : ObservableObject
     public string ModeHint => _mode switch
     {
         DupesScanMode.EmptyFolders =>
-            "Folders with no files anywhere inside (nested empty folders count). Junction holders are never listed.",
+            "文件夹内及其所有子目录均不包含文件（嵌套的空文件夹也会计入）。不会列出目录联接。",
         DupesScanMode.DevJunk =>
-            "Regenerable developer folders — node_modules, target, .venv, dist, .next and friends. Only flagged next to a real project manifest; the next build/install recreates them.",
-        _ => "Files with byte-identical content (verified by full hash). One copy of every group always survives.",
+            "可重新生成的开发目录 — node_modules、target、.venv、dist、.next 等。只有在检测到真实项目清单文件时才会标记；下次构建或安装时会重新生成。",
+        _ => "内容完全相同的文件（通过完整哈希校验）。每组重复文件始终至少保留一个副本。",
     };
 
     public string TargetPath
@@ -344,9 +344,9 @@ public sealed class DupesViewModel : ObservableObject
 
     public string SelectedText => _mode switch
     {
-        DupesScanMode.EmptyFolders => $"{_selectedCount:N0} folders selected",
-        DupesScanMode.DevJunk => $"{_selectedCount:N0} folders · {ByteFormatter.Format(_selectedBytes)} selected",
-        _ => $"{_selectedCount:N0} files · {ByteFormatter.Format(_selectedBytes)} selected",
+        DupesScanMode.EmptyFolders => $"已选择 {_selectedCount:N0} 个文件夹",
+        DupesScanMode.DevJunk => $"已选择 {_selectedCount:N0} 个文件夹 · {ByteFormatter.Format(_selectedBytes)}",
+        _ => $"已选择 {_selectedCount:N0} 个文件 · {ByteFormatter.Format(_selectedBytes)}",
     };
 
     public bool ConfirmVisible
@@ -399,13 +399,13 @@ public sealed class DupesViewModel : ObservableObject
     }
 
     internal void NotifyKeepOneBlocked()
-        => _setStatus("At least one copy of every duplicate group must be kept.");
+        => _setStatus("每组重复文件至少必须保留一个副本。");
 
     private void Browse()
     {
         var dialog = new Microsoft.Win32.OpenFolderDialog
         {
-            Title = "Choose the folder to scan",
+            Title = "请选择要扫描的文件夹",
             InitialDirectory = Directory.Exists(TargetPath) ? TargetPath : null,
         };
 
@@ -419,7 +419,7 @@ public sealed class DupesViewModel : ObservableObject
     {
         if (!Directory.Exists(TargetPath))
         {
-            _setStatus($"Folder not found: {TargetPath}");
+            _setStatus($"找不到文件夹：{TargetPath}");
             return;
         }
 
@@ -438,11 +438,11 @@ public sealed class DupesViewModel : ObservableObject
 
             if (DevJunkMode)
             {
-                _setStatus("Scanning for developer build folders…");
-                ProgressText = "Scanning…";
+                _setStatus("正在扫描开发构建目录…");
+                ProgressText = "正在扫描…";
                 var finder = new DevArtifactFinder(exclusions);
                 var progress = new Progress<DevArtifactProgress>(p =>
-                    ProgressText = $"{p.DirectoriesScanned:N0} folders scanned — {p.Found:N0} found");
+                    ProgressText = $"已扫描 {p.DirectoriesScanned:N0} 个文件夹 — 发现 {p.Found:N0} 个");
 
                 DevArtifactScanResult result = await finder.ScanAsync(TargetPath, progress, cts.Token);
 
@@ -454,14 +454,14 @@ public sealed class DupesViewModel : ObservableObject
                     }
                 }
 
-                SummaryText = $"{DevArtifacts.Count:N0} regenerable dev folders · {ByteFormatter.Format(result.TotalBytes)} reclaimable " +
-                              $"({result.DirectoriesScanned:N0} folders scanned · {result.Duration.TotalSeconds:0.0}s)";
-                _setStatus($"Dev junk scan complete — {ByteFormatter.Format(result.TotalBytes)} reclaimable");
+                SummaryText = $"发现 {DevArtifacts.Count:N0} 个可重新生成的开发目录 · 可回收 {ByteFormatter.Format(result.TotalBytes)} " +
+                              $"（已扫描 {result.DirectoriesScanned:N0} 个文件夹 · 耗时 {result.Duration.TotalSeconds:0.0} 秒）";
+                _setStatus($"开发缓存扫描完成 — 可回收 {ByteFormatter.Format(result.TotalBytes)}");
             }
             else if (EmptyFoldersMode)
             {
-                _setStatus("Scanning for empty folders…");
-                ProgressText = "Scanning…";
+                _setStatus("正在扫描空文件夹…");
+                ProgressText = "正在扫描…";
                 var finder = new EmptyFolderFinder(exclusions);
                 EmptyFolderScanResult result = await finder.ScanAsync(TargetPath, cts.Token);
 
@@ -473,16 +473,16 @@ public sealed class DupesViewModel : ObservableObject
                     }
                 }
 
-                SummaryText = $"{EmptyFolders.Count:N0} empty folders in {result.FoldersScanned:N0} scanned " +
-                              $"({result.Duration.TotalSeconds:0.0}s · {result.SkippedReparsePoints} junctions treated as content)";
-                _setStatus($"Empty folder scan complete — {EmptyFolders.Count:N0} found");
+                SummaryText = $"已扫描 {result.FoldersScanned:N0} 个文件夹，发现 {EmptyFolders.Count:N0} 个空文件夹 " +
+                              $"（耗时 {result.Duration.TotalSeconds:0.0} 秒 · 将 {result.SkippedReparsePoints} 个目录联接视为有效内容）";
+                _setStatus($"空文件夹扫描完成 — 发现 {EmptyFolders.Count:N0} 个");
             }
             else
             {
-                _setStatus("Scanning for duplicate files…");
+                _setStatus("正在扫描重复文件…");
                 var finder = new DuplicateFinder(exclusions);
                 var progress = new Progress<DuplicateScanProgress>(p =>
-                    ProgressText = $"{p.Phase} — {p.FilesSeen:N0} files, {ByteFormatter.Format(p.BytesHashed)} hashed");
+                    ProgressText = $"{p.Phase} — 已检查 {p.FilesSeen:N0} 个文件，已计算 {ByteFormatter.Format(p.BytesHashed)} 哈希数据");
 
                 DuplicateScanResult result = await finder.ScanAsync(TargetPath, MinSizeBytes, progress, cts.Token);
 
@@ -497,22 +497,22 @@ public sealed class DupesViewModel : ObservableObject
                     Groups.Add(groupVm);
                 }
 
-                SummaryText = $"{Groups.Count:N0} duplicate groups · {ByteFormatter.Format(result.TotalWastedBytes)} reclaimable " +
-                              $"({result.FilesConsidered:N0} files considered · {ByteFormatter.Format(result.BytesHashed)} hashed · {result.Duration.TotalSeconds:0.0}s)";
-                _setStatus($"Duplicate scan complete — {ByteFormatter.Format(result.TotalWastedBytes)} reclaimable");
+                SummaryText = $"发现 {Groups.Count:N0} 组重复文件 · 可回收 {ByteFormatter.Format(result.TotalWastedBytes)} " +
+                              $"（检查 {result.FilesConsidered:N0} 个文件 · 已计算 {ByteFormatter.Format(result.BytesHashed)} 哈希数据 · 耗时 {result.Duration.TotalSeconds:0.0} 秒）";
+                _setStatus($"重复文件扫描完成 — 可回收 {ByteFormatter.Format(result.TotalWastedBytes)}");
             }
 
             _hasRun = true;
         }
         catch (OperationCanceledException)
         {
-            SummaryText = "Scan cancelled.";
-            _setStatus("Scan cancelled");
+            SummaryText = "扫描已取消。";
+            _setStatus("扫描已取消");
         }
         catch (Exception ex)
         {
-            SummaryText = $"Scan failed: {ex.Message}";
-            _setStatus($"Scan failed: {ex.Message}");
+            SummaryText = $"扫描失败：{ex.Message}";
+            _setStatus($"扫描失败：{ex.Message}");
         }
         finally
         {
@@ -574,11 +574,11 @@ public sealed class DupesViewModel : ObservableObject
         ConfirmText = _mode switch
         {
             DupesScanMode.EmptyFolders =>
-                $"Send {_selectedCount:N0} empty folders to the Recycle Bin?\n\nEach folder is re-verified as file-free immediately before it is recycled. You can restore everything from the bin.",
+                $"要将 {_selectedCount:N0} 个空文件夹移入回收站吗？\n\n每个文件夹都会在移入回收站前再次验证，确保其中没有文件。之后可以从回收站还原。",
             DupesScanMode.DevJunk =>
-                $"Send {_selectedCount:N0} dev folders ({ByteFormatter.Format(_selectedBytes)}) to the Recycle Bin?\n\nThese are regenerable build/dependency folders — the next 'npm install' / 'cargo build' recreates them. Each is re-verified as a dev artifact immediately before recycling, everything is restorable from the bin, and it all lands in the audit log.",
+                $"要将 {_selectedCount:N0} 个开发目录（{ByteFormatter.Format(_selectedBytes)}）移入回收站吗？\n\n这些是可重新生成的构建/依赖目录，下次运行 npm install 或 cargo build 时会重新创建。移入回收站前会逐一再次验证；所有项目均可从回收站还原，并会记录在审计日志中。",
             _ =>
-                $"Send {_selectedCount:N0} duplicate files ({ByteFormatter.Format(_selectedBytes)}) to the Recycle Bin?\n\nOne copy of every group is kept — that's enforced by the engine, not just this dialog. Everything is restorable from the bin and recorded in the audit log.",
+                $"要将 {_selectedCount:N0} 个重复文件（{ByteFormatter.Format(_selectedBytes)}）移入回收站吗？\n\n每组文件都会由清理引擎强制保留一个副本，而不只是依靠此对话框限制。所有文件均可从回收站还原，并会记录在审计日志中。",
         };
         ConfirmVisible = true;
     }
@@ -591,8 +591,8 @@ public sealed class DupesViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            _setStatus($"Recycle failed: {ex.Message}");
-            System.Windows.MessageBox.Show($"Recycle failed: {ex.Message}", "BitBroom",
+            _setStatus($"移入回收站失败：{ex.Message}");
+            System.Windows.MessageBox.Show($"移入回收站失败：{ex.Message}", "BitBroom",
                 System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
         }
     }
@@ -600,7 +600,7 @@ public sealed class DupesViewModel : ObservableObject
     private async Task RecycleSelectedAsync()
     {
         IsBusy = true;
-        _setStatus("Sending to Recycle Bin…");
+        _setStatus("正在移入回收站…");
 
         try
         {
@@ -611,7 +611,7 @@ public sealed class DupesViewModel : ObservableObject
             if (DevJunkMode)
             {
                 List<DevArtifact> selected = [.. DevArtifacts.Where(a => a.IsSelected).Select(a => a.Artifact)];
-                var progress = new Progress<int>(done => ProgressText = $"Recycled {done:N0} of {selected.Count:N0}…");
+                var progress = new Progress<int>(done => ProgressText = $"已处理 {done:N0}/{selected.Count:N0}…");
                 result = await Task.Run(() => deleter.RecycleDevArtifacts(selected, progress));
 
                 for (int i = DevArtifacts.Count - 1; i >= 0; i--)
@@ -622,14 +622,14 @@ public sealed class DupesViewModel : ObservableObject
                     }
                 }
 
-                SummaryText = $"Recycled {result.Recycled:N0} dev folders · {ByteFormatter.Format(result.BytesRecycled)} reclaimable once the bin is emptied" +
-                              (result.Failed > 0 ? $" · {result.Failed} failed" : string.Empty) +
-                              (result.RefusedByGuard > 0 ? $" · {result.RefusedByGuard} refused" : string.Empty);
+                SummaryText = $"已将 {result.Recycled:N0} 个开发目录移入回收站 · 清空回收站后可释放 {ByteFormatter.Format(result.BytesRecycled)}" +
+                              (result.Failed > 0 ? $" · {result.Failed} 个失败" : string.Empty) +
+                              (result.RefusedByGuard > 0 ? $" · {result.RefusedByGuard} 个被安全保护机制拦截" : string.Empty);
             }
             else if (EmptyFoldersMode)
             {
                 List<string> selected = [.. EmptyFolders.Where(f => f.IsSelected).Select(f => f.Path)];
-                var progress = new Progress<int>(done => ProgressText = $"Recycled {done:N0} of {selected.Count:N0}…");
+                var progress = new Progress<int>(done => ProgressText = $"已处理 {done:N0}/{selected.Count:N0}…");
                 result = await Task.Run(() => deleter.RecycleEmptyFolders(selected, progress));
 
                 // Remove recycled folders (and any descendants that vanished with them).
@@ -641,9 +641,9 @@ public sealed class DupesViewModel : ObservableObject
                     }
                 }
 
-                SummaryText = $"Recycled {result.Recycled:N0} folders" +
-                              (result.Failed > 0 ? $" · {result.Failed} failed" : string.Empty) +
-                              (result.RefusedByGuard > 0 ? $" · {result.RefusedByGuard} refused" : string.Empty);
+                SummaryText = $"已将 {result.Recycled:N0} 个文件夹移入回收站" +
+                              (result.Failed > 0 ? $" · {result.Failed} 个失败" : string.Empty) +
+                              (result.RefusedByGuard > 0 ? $" · {result.RefusedByGuard} 个被安全保护机制拦截" : string.Empty);
             }
             else
             {
@@ -687,14 +687,14 @@ public sealed class DupesViewModel : ObservableObject
                     Groups.Add(group);
                 }
 
-                SummaryText = $"Recycled {result.Recycled:N0} files · {ByteFormatter.Format(result.BytesRecycled)} reclaimable once the bin is emptied" +
-                              (result.Failed > 0 ? $" · {result.Failed} failed" : string.Empty) +
-                              (result.GroupsRefusedKeepOne > 0 ? $" · {result.GroupsRefusedKeepOne} groups refused (keep-one)" : string.Empty);
+                SummaryText = $"已将 {result.Recycled:N0} 个文件移入回收站 · 清空回收站后可释放 {ByteFormatter.Format(result.BytesRecycled)}" +
+                              (result.Failed > 0 ? $" · {result.Failed} 个失败" : string.Empty) +
+                              (result.GroupsRefusedKeepOne > 0 ? $" · {result.GroupsRefusedKeepOne} 组因必须保留一个副本而被拦截" : string.Empty);
             }
 
             ResultLogPath = logger.LogFilePath;
             ClearSelection();
-            _setStatus(SummaryText ?? "Done");
+            _setStatus(SummaryText ?? "已完成");
         }
         finally
         {
