@@ -105,11 +105,11 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "hiberfil",
-            "Hibernation file (hiberfil.sys)",
+            "休眠文件（hiberfil.sys）",
             size,
-            "Stores RAM contents for Hibernate and Fast Startup. Sized at roughly 40% of installed RAM by default.",
-            "If you never use Hibernate: Tools → “Disable hibernation” (powercfg /h off) removes the file entirely. " +
-            "To keep Fast Startup with a smaller file: powercfg /h /type reduced.",
+            "用于保存休眠和快速启动所需的内存内容。默认大小约为已安装内存容量的 40%。",
+            "如果你从不使用休眠：可在“工具”中选择“关闭休眠”（powercfg /h off），彻底移除此文件。 " +
+            "如果希望保留快速启动并缩小文件：运行 powercfg /h /type reduced。",
             HogSeverity.Notable,
             Path.Combine(SystemDrive, "hiberfil.sys"));
     }
@@ -143,10 +143,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "pagefile",
-            "Page file & swap file",
+            "分页文件与交换文件",
             total,
-            $"Virtual-memory backing files ({string.Join(", ", paths)}). Windows manages their size automatically.",
-            "Leave system-managed unless you know better. Shrinking or disabling the page file can cause out-of-memory crashes; if space is critical, move it to another drive via System → Advanced system settings → Performance → Virtual memory.",
+            $"虚拟内存支持文件（{string.Join(", ", paths)}）。Windows 会自动管理其大小。",
+            "除非你明确了解影响，否则建议保持系统自动管理。缩小或禁用分页文件可能导致内存不足崩溃；如果磁盘空间非常紧张，可通过“系统 → 高级系统设置 → 性能 → 虚拟内存”将其移到其他磁盘。",
             HogSeverity.Info);
     }
 
@@ -182,10 +182,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "camsvc-wal",
-            "CapabilityAccessManager database (known Windows bug)",
+            "CapabilityAccessManager 数据库（已知 Windows 问题）",
             total,
-            "A Windows 11 24H2/25H2 bug lets CapabilityAccessManager.db-wal grow to hundreds of GB (Microsoft fixed it in KB5095093, June 2026).",
-            "Install the June 2026 optional update KB5095093 (or the July 2026 Patch Tuesday). If the drive is already full: boot to Safe Mode, stop the 'camsvc' service and delete only the .db-wal file — never the main .db. Turning off Settings → Privacy → Location also stops the runaway growth.",
+            "Windows 11 24H2/25H2 存在一个问题，可能导致 CapabilityAccessManager.db-wal 增长到数百 GB。Microsoft 已在 2026 年 6 月的 KB5095093 更新中修复此问题。",
+            "安装 2026 年 6 月可选更新 KB5095093（或 2026 年 7 月的常规累积更新）。如果磁盘已经被占满：进入安全模式，停止 camsvc 服务，并且只删除 .db-wal 文件，绝不要删除主 .db 文件。关闭“设置 → 隐私 → 位置”也可以阻止该文件继续异常增长。",
             HogSeverity.Critical,
             dir);
     }
@@ -223,10 +223,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "search-index",
-            "Windows Search index (Windows.db / Windows.edb)",
+            "Windows 搜索索引（Windows.db / Windows.edb）",
             total,
-            "The search index grows with indexed content — Outlook PST/OST indexing is the classic cause of multi-GB indexes.",
-            "Rebuild it: Settings → Privacy & security → Searching Windows → Advanced indexing options → Advanced → Rebuild. Exclude folders/Outlook there to keep it small.",
+            "搜索索引会随着被索引的内容增长。Outlook PST/OST 文件索引是导致索引膨胀到数 GB 的常见原因。",
+            "重建方法：打开“设置 → 隐私和安全性 → 搜索 Windows → 高级索引选项 → 高级 → 重建”。也可以在此排除部分文件夹或 Outlook 数据，以控制索引大小。",
             HogSeverity.Notable,
             dir);
     }
@@ -242,10 +242,10 @@ public sealed class SpaceHogInspector
         long size = DirectorySize(dir);
         return new HogItem(
             "winsxs",
-            "Windows component store (WinSxS)",
+            "Windows 组件存储（WinSxS）",
             size,
-            "Holds every Windows component plus superseded versions kept for update rollback. Apparent size overstates real usage — many files are hardlinks shared with System32.",
-            "Never delete files manually (it bricks servicing). Use Tools → “Component store cleanup” (DISM /StartComponentCleanup) — Microsoft's supported method. BitBroom deliberately does not run /ResetBase for you: it permanently removes update-uninstall ability.",
+            "存放 Windows 组件以及为更新回退而保留的旧版本。显示的大小可能高于实际占用，因为许多文件通过硬链接与 System32 共享。",
+            "切勿手动删除其中的文件，否则可能破坏 Windows 维护功能。请使用“工具 → 清理组件存储”（DISM /StartComponentCleanup），这是 Microsoft 支持的方法。BitBroom 不会替你运行 /ResetBase，因为该参数会永久移除卸载当前更新的能力。",
             HogSeverity.Info,
             dir);
     }
@@ -267,10 +267,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "driverstore",
-            "Driver store (FileRepository)",
+            "驱动程序存储（FileRepository）",
             size,
-            "Staged driver packages. GPU vendors leave 1 GB+ per driver update behind; Windows never prunes old versions.",
-            "BitBroom can clean this: Tools → 'Remove old drivers' deletes superseded versions via pnputil, keeping the newest of every driver family (admin required). Never delete files from the folder directly.",
+            "此处存放已暂存的驱动程序包。显卡厂商每次更新驱动都可能留下 1 GB 以上的旧文件，而 Windows 不会自动清理这些旧版本。",
+            "BitBroom 可以处理此项：“工具 → 移除旧版驱动程序”会通过 pnputil 删除已被替代的版本，并保留每个驱动系列的最新版本（需要管理员权限）。请勿直接删除此文件夹中的文件。",
             HogSeverity.Notable,
             dir);
     }
@@ -291,10 +291,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "msi-installer",
-            @"Windows Installer cache (C:\Windows\Installer)",
+            @"Windows Installer 缓存（C:\Windows\Installer）",
             size,
-            "Cached MSI/MSP packages required to repair, update and uninstall installed software.",
-            "Do NOT delete — apps become un-uninstallable (BitBroom refuses to touch it by design). Space here shrinks by uninstalling unused software.",
+            "此处缓存 MSI/MSP 安装包，已安装的软件在修复、更新和卸载时都可能需要它们。",
+            "绝对不要删除 — 否则应用程序可能无法卸载（BitBroom 从设计上就拒绝触碰此目录）。要减少此处占用，请卸载不再使用的软件。",
             HogSeverity.Info,
             dir);
     }
@@ -316,10 +316,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "event-log-store",
-            "Windows event log store",
+            "Windows 事件日志存储",
             size,
-            "Accumulated .evtx event logs.",
-            "The 'Windows Event Logs' category (Advanced) clears them if you don't need the diagnostic history.",
+            "此处累积保存 .evtx 事件日志文件。",
+            "如果不需要诊断历史记录，可使用“清理”页面中的“Windows 事件日志”（高级）分类进行清理。",
             HogSeverity.Info,
             dir);
     }
@@ -357,10 +357,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "outlook-ost",
-            "Outlook offline mailboxes (.ost)",
+            "Outlook 离线邮箱文件（.ost）",
             total,
-            "Locally cached copies of your mailboxes.",
-            "Never delete OST files by hand while Outlook is configured. Shrink instead: Outlook → Account Settings → change 'Mail to keep offline' to 3–12 months; the OST compacts over time.",
+            "邮箱内容在本地保存的缓存副本。",
+            "Outlook 仍在配置使用时，切勿手动删除 OST 文件。建议缩小缓存：打开 Outlook → 账户设置，将“脱机邮件保留时间”调整为 3–12 个月；OST 文件会逐渐缩小。",
             HogSeverity.Notable,
             dir);
     }
@@ -381,10 +381,10 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "downloads",
-            "Downloads folder",
+            "下载文件夹",
             size,
-            "Your Downloads folder — old installers, ISOs and archives pile up here. BitBroom never auto-cleans it: it is user content.",
-            "Review it yourself in the Analyzer tab (sorted by size), or let Storage Sense age files out: Settings → System → Storage → Storage Sense.",
+            "你的“下载”文件夹 — 旧安装程序、ISO 镜像和压缩包可能长期堆积。BitBroom 永远不会自动清理此目录，因为其中属于用户个人文件。",
+            "请在“磁盘分析”页面按大小排序后自行检查，或使用 Windows 存储感知按文件保留时间清理：设置 → 系统 → 存储 → 存储感知。",
             HogSeverity.Notable,
             downloads);
     }
@@ -443,13 +443,13 @@ public sealed class SpaceHogInspector
 
             return new HogItem(
                 "wsl-vhdx",
-                "WSL / Docker virtual disks (.vhdx)",
+                "WSL / Docker 虚拟磁盘（.vhdx）",
                 total,
-                $"Dynamically-growing virtual disks that never shrink on their own:\n{detail}",
-                "BitBroom can compact these: Tools → 'Compact WSL / Docker disks' runs the full recipe " +
-                "(fstrim inside each distro, wsl --shutdown, diskpart compact — admin required, quit Docker Desktop first). " +
-                "For the biggest wins clean inside first ('docker system prune -a' / delete files in the distro). " +
-                "Newer WSL also supports 'wsl --manage <distro> --set-sparse true' for automatic shrinking.",
+                $"动态扩展的虚拟磁盘不会自动缩小：\n{detail}",
+                "BitBroom 可以压缩这些磁盘：“工具 → 压缩 WSL / Docker 虚拟磁盘”会执行完整流程 " +
+                "（在各个发行版中运行 fstrim、执行 wsl --shutdown，再通过 diskpart compact 压缩 — 需要管理员权限，并请先退出 Docker Desktop）。 " +
+                "如需获得最大收益，建议先在虚拟磁盘内部清理（运行 docker system prune -a，或删除发行版中不需要的文件）。 " +
+                "较新版本的 WSL 还支持运行 wsl --manage <distro> --set-sparse true，以启用自动缩小。",
                 total > 20L * 1024 * 1024 * 1024 ? HogSeverity.Critical : HogSeverity.Notable);
         }, cancellationToken);
     }
@@ -460,11 +460,11 @@ public sealed class SpaceHogInspector
         {
             return new HogItem(
                 "restore-points",
-                "System Restore / shadow copies",
+                "系统还原点 / 卷影副本",
                 null,
-                "Restore points live in the hidden 'System Volume Information' folder and can quietly consume up to 10%+ of a drive.",
-                "Run BitBroom as administrator to see usage, or check with 'vssadmin list shadowstorage' in an elevated terminal. " +
-                "Cap usage in System Properties → System Protection → Configure.",
+                "系统还原点保存在隐藏的“System Volume Information”文件夹中，可能悄悄占用磁盘 10% 甚至更多的空间。",
+                "以管理员身份运行 BitBroom 查看占用，或在管理员终端中执行 vssadmin list shadowstorage。 " +
+                "可在“系统属性 → 系统保护 → 配置”中限制占用上限。",
                 HogSeverity.Info);
         }
 
@@ -495,11 +495,11 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "restore-points",
-            "System Restore / shadow copies",
+            "系统还原点 / 卷影副本",
             totalBytes,
-            "Space consumed by restore points and shadow copies (hidden inside System Volume Information).",
-            "Cap or clear via System Properties → System Protection → Configure (or 'vssadmin resize shadowstorage /for=C: /on=C: /maxsize=5%'). " +
-            "Deleting all restore points removes your rollback safety net — cap rather than disable.",
+            "系统还原点和卷影副本所占用的空间（隐藏在 System Volume Information 中）。",
+            "可通过“系统属性 → 系统保护 → 配置”限制或清理空间，也可执行 vssadmin resize shadowstorage /for=C: /on=C: /maxsize=5%。 " +
+            "删除所有系统还原点会失去系统回退保障 — 建议限制占用，而不是完全禁用。",
             HogSeverity.Notable);
     }
 

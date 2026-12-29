@@ -17,14 +17,14 @@
       <!-- Header -->
       <Grid Grid.Row="0">
         <StackPanel>
-          <TextBlock Text="Duplicates" Style="{StaticResource Text.Title}"/>
+          <TextBlock Text="重复文件" Style="{StaticResource Text.Title}"/>
           <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,6,0,0"
                      Text="{Binding ModeHint}"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-          <ui:Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0"
+          <ui:Button Content="取消" Command="{Binding CancelCommand}" Margin="0,0,8,0"
                      Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
-          <ui:Button Content="Scan" Appearance="Primary" Command="{Binding ScanCommand}" MinWidth="110">
+          <ui:Button Content="开始扫描" Appearance="Primary" Command="{Binding ScanCommand}" MinWidth="110">
             <ui:Button.Icon>
               <ui:SymbolIcon Symbol="DocumentMultiple24"/>
             </ui:Button.Icon>
@@ -36,21 +36,21 @@
       <StackPanel Grid.Row="1" Margin="0,14,0,10">
         <Grid>
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <RadioButton Content="Duplicate files" IsChecked="{Binding DupesMode}" GroupName="DupesMode"
+            <RadioButton Content="重复文件" IsChecked="{Binding DupesMode}" GroupName="DupesMode"
                          Margin="0,0,14,0"/>
-            <RadioButton Content="Empty folders" IsChecked="{Binding EmptyFoldersMode}" GroupName="DupesMode"
+            <RadioButton Content="空文件夹" IsChecked="{Binding EmptyFoldersMode}" GroupName="DupesMode"
                          Margin="0,0,14,0"/>
-            <RadioButton Content="Dev junk" IsChecked="{Binding DevJunkMode}" GroupName="DupesMode"
-                         ToolTip="node_modules, target, .venv, dist and other regenerable build folders"/>
+            <RadioButton Content="开发缓存" IsChecked="{Binding DevJunkMode}" GroupName="DupesMode"
+                         ToolTip="node_modules、target、.venv、dist 等可重新生成的构建目录"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
             <ComboBox ItemsSource="{Binding ScanRootChoices}" IsEditable="True"
                       Text="{Binding TargetPath, UpdateSourceTrigger=PropertyChanged}" MinWidth="260" Margin="0,0,8,0"/>
-            <ui:Button Content="Browse…" Command="{Binding BrowseCommand}" Margin="0,0,8,0"/>
+            <ui:Button Content="浏览…" Command="{Binding BrowseCommand}" Margin="0,0,8,0"/>
             <ComboBox SelectedIndex="{Binding MinSizeIndex}" MinWidth="130"
                       Visibility="{Binding DupesMode, Converter={StaticResource BoolToVis}}"
-                      ToolTip="Smallest file size worth comparing">
-              <ComboBoxItem Content="All sizes"/>
+                      ToolTip="参与比较的最小文件大小">
+              <ComboBoxItem Content="所有大小"/>
               <ComboBoxItem Content="≥ 1 MB"/>
               <ComboBoxItem Content="≥ 10 MB"/>
               <ComboBoxItem Content="≥ 100 MB"/>
@@ -65,7 +65,7 @@
         <Grid Margin="0,8,0,0" Visibility="{Binding SummaryText, Converter={StaticResource NullToVis}}">
           <TextBlock Text="{Binding SummaryText}" FontSize="12.5"
                      Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
-          <ui:Button Content="Open audit log" Appearance="Transparent" Command="{Binding OpenLogCommand}"
+          <ui:Button Content="打开操作日志" Appearance="Transparent" Command="{Binding OpenLogCommand}"
                      HorizontalAlignment="Right" VerticalAlignment="Center"
                      Visibility="{Binding ResultLogPath, Converter={StaticResource NullToVis}}"/>
         </Grid>
@@ -110,7 +110,7 @@
                             <TextBlock Grid.Column="2" Text="{Binding ModifiedText}" FontSize="11.5"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                        VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <ui:Button Grid.Column="3" Appearance="Transparent" Padding="6,4" ToolTip="Open in Explorer"
+                            <ui:Button Grid.Column="3" Appearance="Transparent" Padding="6,4" ToolTip="在资源管理器中打开"
                                        Command="{Binding DataContext.Dupes.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                        CommandParameter="{Binding}" Margin="0,0,6,0">
                               <ui:Button.Icon>
@@ -151,7 +151,7 @@
                     <TextBlock Text="{Binding Parent}" Style="{StaticResource Text.Caption}"
                                TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
                   </StackPanel>
-                  <ui:Button Grid.Column="2" Appearance="Transparent" Padding="6,4" ToolTip="Open in Explorer"
+                  <ui:Button Grid.Column="2" Appearance="Transparent" Padding="6,4" ToolTip="在资源管理器中打开"
                              Command="{Binding DataContext.Dupes.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                              CommandParameter="{Binding}">
                     <ui:Button.Icon>
@@ -195,7 +195,7 @@
                   </Border>
                   <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontSize="12.5" FontWeight="SemiBold"
                              Foreground="{StaticResource Brush.Accent}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                  <ui:Button Grid.Column="4" Appearance="Transparent" Padding="6,4" ToolTip="Open in Explorer"
+                  <ui:Button Grid.Column="4" Appearance="Transparent" Padding="6,4" ToolTip="在资源管理器中打开"
                              Command="{Binding DataContext.Dupes.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                              CommandParameter="{Binding}">
                     <ui:Button.Icon>
@@ -207,7 +207,7 @@
             </ListBox.ItemTemplate>
           </ListBox>
 
-          <TextBlock Text="Nothing found — scan a folder to see results here."
+          <TextBlock Text="未发现内容 — 扫描文件夹后，结果将在此处显示。"
                      Style="{StaticResource Text.Body}" Foreground="{StaticResource Brush.Success}"
                      HorizontalAlignment="Center" VerticalAlignment="Center"
                      Visibility="{Binding NothingFound, Converter={StaticResource BoolToVis}}"/>
@@ -220,19 +220,19 @@
           <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center">
             <Run Text="{Binding SelectedText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource Brush.Accent}"/>
           </TextBlock>
-          <ui:Button Content="Keep newest" Appearance="Transparent" Command="{Binding KeepNewestCommand}" Margin="16,0,0,0"
+          <ui:Button Content="保留最新文件" Appearance="Transparent" Command="{Binding KeepNewestCommand}" Margin="16,0,0,0"
                      Visibility="{Binding DupesMode, Converter={StaticResource BoolToVis}}"
-                     ToolTip="Select all copies except the most recently modified in every group"/>
-          <ui:Button Content="Keep oldest" Appearance="Transparent" Command="{Binding KeepOldestCommand}" Margin="6,0,0,0"
+                     ToolTip="每组保留最近修改的文件，选中其余副本"/>
+          <ui:Button Content="保留最旧文件" Appearance="Transparent" Command="{Binding KeepOldestCommand}" Margin="6,0,0,0"
                      Visibility="{Binding DupesMode, Converter={StaticResource BoolToVis}}"/>
-          <ui:Button Content="Select all" Appearance="Transparent" Command="{Binding SelectAllEmptyCommand}" Margin="16,0,0,0"
+          <ui:Button Content="全选" Appearance="Transparent" Command="{Binding SelectAllEmptyCommand}" Margin="16,0,0,0"
                      Visibility="{Binding EmptyFoldersMode, Converter={StaticResource BoolToVis}}"/>
-          <ui:Button Content="Select all" Appearance="Transparent" Command="{Binding SelectAllDevCommand}" Margin="16,0,0,0"
+          <ui:Button Content="全选" Appearance="Transparent" Command="{Binding SelectAllDevCommand}" Margin="16,0,0,0"
                      Visibility="{Binding DevJunkMode, Converter={StaticResource BoolToVis}}"/>
-          <ui:Button Content="Clear" Appearance="Transparent" Command="{Binding ClearSelectionCommand}" Margin="6,0,0,0"/>
+          <ui:Button Content="清空选择" Appearance="Transparent" Command="{Binding ClearSelectionCommand}" Margin="6,0,0,0"/>
         </StackPanel>
         <ui:Button HorizontalAlignment="Right" Appearance="Primary" MinWidth="180"
-                   Content="Send to Recycle Bin" Command="{Binding RecycleCommand}">
+                   Content="移入回收站" Command="{Binding RecycleCommand}">
           <ui:Button.Icon>
             <ui:SymbolIcon Symbol="Delete24"/>
           </ui:Button.Icon>
@@ -252,15 +252,15 @@
           <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Font.Icons}" FontSize="18"
                        Foreground="{StaticResource Brush.Warning}" VerticalAlignment="Center"/>
-            <TextBlock Text="Confirm" FontSize="17" FontWeight="SemiBold"
+            <TextBlock Text="确认" FontSize="17" FontWeight="SemiBold"
                        FontFamily="{StaticResource Font.Display}"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="10,0,0,0"/>
           </StackPanel>
           <TextBlock Text="{Binding ConfirmText}" Style="{StaticResource Text.Body}" Margin="0,14,0,0"
                      Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-            <ui:Button Content="Cancel" Command="{Binding CancelConfirmCommand}" MinWidth="90" Margin="0,0,8,0"/>
-            <ui:Button Content="Recycle now" Appearance="Primary" Command="{Binding ConfirmRecycleCommand}" MinWidth="120"/>
+            <ui:Button Content="取消" Command="{Binding CancelConfirmCommand}" MinWidth="90" Margin="0,0,8,0"/>
+            <ui:Button Content="立即移入回收站" Appearance="Primary" Command="{Binding ConfirmRecycleCommand}" MinWidth="120"/>
           </StackPanel>
         </StackPanel>
       </Border>

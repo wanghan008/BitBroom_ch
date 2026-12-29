@@ -24,7 +24,7 @@ public sealed class AnalyzerNodeViewModel : ObservableObject
     public string FullPath => _node.FullPath;
     public long SizeBytes => _node.SizeBytes;
     public string SizeText => ByteFormatter.Format(_node.SizeBytes);
-    public string FileCountText => $"{_node.FileCount:N0} files";
+    public string FileCountText => $"{_node.FileCount:N0} 个文件";
     public double Share => _grandTotal > 0 ? (double)_node.SizeBytes / _grandTotal : 0;
     public string ShareText => $"{Share * 100:0.0}%";
     public double BarWidth => Math.Max(Share * 120, _node.SizeBytes > 0 ? 2 : 0);
@@ -59,7 +59,7 @@ public sealed class FileTypeViewModel
 
     public string Extension => Stat.Extension;
     public string SizeText => ByteFormatter.Format(Stat.TotalBytes);
-    public string CountText => $"{Stat.FileCount:N0} files";
+    public string CountText => $"{Stat.FileCount:N0} 个文件";
     public double Share => GrandTotal > 0 ? (double)Stat.TotalBytes / GrandTotal : 0;
     public double BarWidth => Math.Max(Share * 90, Stat.TotalBytes > 0 ? 2 : 0);
 }
@@ -129,18 +129,18 @@ public sealed class AnalyzerViewModel : ObservableObject
             string? refusal = ManualDeleteGuard.Validate(path);
             if (refusal is not null)
             {
-                _setStatus($"Refused — {refusal}: {path}");
+                _setStatus($"已阻止操作 — {refusal}：{path}");
                 System.Windows.MessageBox.Show(
-                    $"BitBroom won't recycle this because {refusal}:\n\n{path}",
-                    "BitBroom — protected location",
+                    $"BitBroom 无法将此项目移入回收站，原因：{refusal}\n\n{path}",
+                    "BitBroom — 受保护的位置",
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Warning);
                 return;
             }
 
             var confirm = System.Windows.MessageBox.Show(
-                $"Send to Recycle Bin?\n\n{path}\n\nYou can restore it from the bin afterwards.",
-                "BitBroom — Analyzer",
+                $"要将以下项目移入回收站吗？\n\n{path}\n\n之后可以从回收站还原。",
+                "BitBroom — 磁盘分析",
                 System.Windows.MessageBoxButton.YesNo,
                 System.Windows.MessageBoxImage.Question);
             if (confirm != System.Windows.MessageBoxResult.Yes)
@@ -149,9 +149,9 @@ public sealed class AnalyzerViewModel : ObservableObject
             }
 
             // Run off the UI thread — recycling a large folder can take seconds.
-            _setStatus($"Sending to Recycle Bin: {path}…");
+            _setStatus($"正在移入回收站：{path}…");
             int hr = await Task.Run(() => NativeMethods.SendToRecycleBin(path));
-            _setStatus(hr == 0 ? $"Sent to Recycle Bin: {path}" : $"Could not recycle (error {hr}): {path}");
+            _setStatus(hr == 0 ? $"已移入回收站：{path}" : $"无法移入回收站（错误代码 {hr}）：{path}");
         });
         ExportCsvCommand = new RelayCommand(ExportCsv, () => LargestFiles.Count > 0 || FileTypes.Count > 0);
     }
@@ -161,9 +161,9 @@ public sealed class AnalyzerViewModel : ObservableObject
     {
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Export analysis as CSV",
+            Title = "将分析结果导出为 CSV",
             FileName = $"bitbroom-analysis-{DateTime.Now:yyyyMMdd-HHmmss}.csv",
-            Filter = "CSV files (*.csv)|*.csv",
+            Filter = "CSV 文件 (*.csv)|*.csv",
             DefaultExt = ".csv",
         };
 
@@ -179,11 +179,11 @@ public sealed class AnalyzerViewModel : ObservableObject
             string csv = AnalyzerCsv.Build(largest, types);
 
             File.WriteAllText(dialog.FileName, csv, System.Text.Encoding.UTF8);
-            _setStatus($"Exported analysis to {dialog.FileName}");
+            _setStatus($"分析结果已导出到 {dialog.FileName}");
         }
         catch (Exception ex)
         {
-            _setStatus($"Export failed: {ex.Message}");
+            _setStatus($"导出失败：{ex.Message}");
         }
     }
 
@@ -231,7 +231,7 @@ public sealed class AnalyzerViewModel : ObservableObject
         string target = TargetPath.Trim();
         if (!Directory.Exists(target))
         {
-            _setStatus($"Folder not found: {target}");
+            _setStatus($"找不到文件夹：{target}");
             return;
         }
 
@@ -241,13 +241,13 @@ public sealed class AnalyzerViewModel : ObservableObject
         LargestFiles.Clear();
         FileTypes.Clear();
         SummaryText = null;
-        _setStatus($"Analyzing {target}…");
+        _setStatus($"正在分析：{target}…");
 
         try
         {
             var analyzer = new DiskAnalyzer();
             var progress = new Progress<AnalyzerProgress>(p =>
-                ProgressText = $"{p.FilesScanned:N0} files · {ByteFormatter.Format(p.BytesSoFar)} · {Shorten(p.CurrentPath)}");
+                ProgressText = $"已扫描 {p.FilesScanned:N0} 个文件 · {ByteFormatter.Format(p.BytesSoFar)} · {Shorten(p.CurrentPath)}");
 
             AnalyzerResult result = await Task.Run(() => analyzer.AnalyzeAsync(target, progress, _cts.Token));
 
@@ -269,16 +269,16 @@ public sealed class AnalyzerViewModel : ObservableObject
 
             ExportCsvCommand.RaiseCanExecuteChanged();
 
-            SummaryText = $"{ByteFormatter.Format(result.TotalBytes)} in {result.TotalFiles:N0} files · " +
-                          $"{result.Duration.TotalSeconds:0.0}s · {result.SkippedReparsePoints} junctions skipped" +
-                          (result.InaccessibleDirectories > 0 ? $" · {result.InaccessibleDirectories} folders inaccessible" : string.Empty);
+            SummaryText = $"共 {ByteFormatter.Format(result.TotalBytes)}，{result.TotalFiles:N0} 个文件 · " +
+                          $"耗时 {result.Duration.TotalSeconds:0.0} 秒 · 跳过 {result.SkippedReparsePoints} 个目录联接" +
+                          (result.InaccessibleDirectories > 0 ? $" · {result.InaccessibleDirectories} 个文件夹无法访问" : string.Empty);
             ProgressText = string.Empty;
-            _setStatus("Analysis complete");
+            _setStatus("分析完成");
         }
         catch (OperationCanceledException)
         {
             ProgressText = string.Empty;
-            _setStatus("Analysis cancelled");
+            _setStatus("分析已取消");
         }
         finally
         {

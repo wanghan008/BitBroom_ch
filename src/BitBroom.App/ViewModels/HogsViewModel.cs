@@ -16,9 +16,9 @@ public sealed class HogItemViewModel
     public HogSeverity Severity => Item.Severity;
     public string SeverityLabel => Item.Severity switch
     {
-        HogSeverity.Critical => "CRITICAL",
-        HogSeverity.Notable => "NOTABLE",
-        _ => "INFO",
+        HogSeverity.Critical => "严重",
+        HogSeverity.Notable => "需注意",
+        _ => "提示",
     };
 
     public bool HasPath => !string.IsNullOrEmpty(Item.Path);
@@ -72,7 +72,7 @@ public sealed class HogsViewModel : ObservableObject
     private async Task InspectAsync()
     {
         IsBusy = true;
-        _setStatus("Inspecting hidden space hogs…");
+        _setStatus("正在检查隐藏的磁盘占用…");
         Hogs.Clear();
 
         try
@@ -86,7 +86,7 @@ public sealed class HogsViewModel : ObservableObject
 
             HasRun = true;
             OnPropertyChanged(nameof(NothingFound));
-            _setStatus($"Space hog inspection complete — {items.Count} findings");
+            _setStatus($"空间占用检查完成 — 发现 {items.Count} 项结果");
         }
         finally
         {

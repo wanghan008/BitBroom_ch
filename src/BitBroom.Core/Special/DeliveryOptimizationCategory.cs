@@ -15,8 +15,8 @@ public sealed class DeliveryOptimizationCategory : CleanCategory
     public static DeliveryOptimizationCategory Create() => new()
     {
         Id = CategoryId,
-        Name = "Delivery Optimization cache",
-        Description = "Windows Update peer-to-peer download cache. Windows trims it eventually, but it can sit at many gigabytes. Cleared via Microsoft's official cmdlet; content re-downloads if needed.",
+        Name = "传递优化缓存",
+        Description = "Windows 更新的点对点下载缓存。Windows 最终会自动清理，但此缓存可能长期占用数 GB。通过 Microsoft 官方命令清理；需要时会重新下载内容。",
         Group = CategoryGroup.System,
         Risk = RiskLevel.Safe,
         EnabledByDefault = true,
@@ -63,7 +63,7 @@ public sealed class DeliveryOptimizationCategory : CleanCategory
             }
             catch (Exception ex)
             {
-                result.Errors.Add($"Could not measure Delivery Optimization cache: {ex.Message}");
+                result.Errors.Add($"无法统计传递优化缓存：{ex.Message}");
                 result.Inaccessible++;
             }
 
@@ -95,7 +95,7 @@ public sealed class DeliveryOptimizationCategory : CleanCategory
 
         if (context.Simulate)
         {
-            context.Logger.Deleted("Delivery Optimization cache", scan.TotalBytes, simulated: true);
+            context.Logger.Deleted("传递优化缓存", scan.TotalBytes, simulated: true);
             result.Deleted = scan.Items.Count;
             result.BytesFreed = scan.TotalBytes;
             context.NoteGoalFreed(scan.TotalBytes);
@@ -114,13 +114,13 @@ public sealed class DeliveryOptimizationCategory : CleanCategory
             long after = MeasureRemaining();
             result.BytesFreed = Math.Max(0, scan.TotalBytes - after);
             result.Deleted = scan.Items.Count;
-            context.Logger.Deleted("Delivery Optimization cache", result.BytesFreed, simulated: false);
+            context.Logger.Deleted("传递优化缓存", result.BytesFreed, simulated: false);
             context.NoteGoalFreed(result.BytesFreed);
         }
         else
         {
-            result.Errors.Add($"Delete-DeliveryOptimizationCache failed: {run.Error.Trim()}");
-            context.Logger.Error($"Delete-DeliveryOptimizationCache failed: {run.Error.Trim()}");
+            result.Errors.Add($"清理传递优化缓存失败：{run.Error.Trim()}");
+            context.Logger.Error($"清理传递优化缓存失败：{run.Error.Trim()}");
         }
 
         result.Duration = stopwatch.Elapsed;

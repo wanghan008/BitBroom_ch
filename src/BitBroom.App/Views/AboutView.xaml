@@ -17,26 +17,26 @@
 
       <TextBlock Style="{StaticResource Text.Body}" Margin="0,18,0,0"
                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                 Text="A safety-first, open-source disk cleaner for Windows. BitBroom exists because 'my C: drive is full and I don't know why' shouldn't require a computer science degree — and because the tools that promise to fix it shouldn't be scarier than the problem."/>
+                 Text="一款以安全为先的 Windows 开源磁盘清理工具。BitBroom 希望让每个人都能弄清 C 盘为何被占满，而不必具备计算机专业知识；清理工具本身也不应比问题更令人担忧。"/>
 
-      <TextBlock Text="PRINCIPLES" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="设计原则" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <TextBlock Style="{StaticResource Text.Body}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                   Text="1. Safety beats free space — a guard validates every path twice, junctions are never followed, user content is untouchable by design.&#x0a;2. Honesty beats marketing — no registry cleaner, no 'RAM optimizer', no fake speed claims. When a fix belongs to Windows (DISM, powercfg), BitBroom runs the official tool and shows you its output.&#x0a;3. Transparency beats trust-me — open source, audit logs for every deletion, simulation mode, no telemetry (the only network touch is the optional update check in Settings)."/>
+                   Text="1. 安全优先于释放空间 — 每条路径都会经过两次验证；绝不跟随目录联接，并从设计上保护用户内容。&#x0a;2. 诚实优先于营销 — 不提供注册表清理、所谓“内存优化”或虚假的提速承诺。需要 Windows 处理的任务（如 DISM、powercfg），直接调用官方工具并展示输出。&#x0a;3. 透明优先于空口保证 — 开源代码、每次删除均有审计日志、支持模拟模式、不收集遥测数据（唯一可选网络请求是设置中的更新检查）。"/>
       </ui:Card>
 
-      <TextBlock Text="CREDITS" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="致谢" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="Made by" Style="{StaticResource Text.Body}"
+            <TextBlock Text="作者" Style="{StaticResource Text.Body}"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
             <TextBlock Text="iOS_hAT" FontFamily="{StaticResource Font.Display}" FontSize="15" FontWeight="SemiBold"
                        Foreground="{StaticResource Brush.Accent}" VerticalAlignment="Center" Margin="6,0,0,0"/>
           </StackPanel>
           <TextBlock Style="{StaticResource Text.Caption}" Margin="0,6,0,0"
                      Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                     Text="Open source and community-driven — contributions welcome on GitHub."/>
+                     Text="开源并由社区共同维护，欢迎通过 GitHub 参与贡献。"/>
           <TextBlock Margin="0,8,0,0" FontSize="13">
             <Hyperlink NavigateUri="https://bitbroom.app" RequestNavigate="OnLinkNavigate"
                        Foreground="{StaticResource Brush.Accent}">bitbroom.app</Hyperlink>
@@ -47,16 +47,16 @@
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="LICENSE" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="许可证" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <TextBlock Style="{StaticResource Text.Body}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                   Text="MIT License — free to use, study, modify and share. Built with .NET and WPF; the interface uses the MIT-licensed WPF UI (Fluent) library — the cleaning engine itself has zero third-party dependencies. Category research is grounded in Microsoft documentation, vendor guidance and years of community knowledge (Winapp2, BleachBit)."/>
+                   Text="MIT 许可证 — 可自由使用、研究、修改和分享。项目基于 .NET 和 WPF 构建；界面使用 MIT 许可的 WPF UI（Fluent）库，清理引擎本身不依赖任何第三方库。清理分类参考 Microsoft 文档、厂商指南以及 Winapp2、BleachBit 等社区长期积累的经验。"/>
       </ui:Card>
 
-      <TextBlock Text="DISCLAIMER" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="免责声明" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <TextBlock Style="{StaticResource Text.Body}" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                   Text="Provided 'as is', without warranty of any kind. BitBroom only deletes files that are regenerable by design, but disk cleaning is inherently destructive — read what a category does before enabling it, and keep backups of anything you cannot afford to lose (that advice applies to every tool, not just this one)."/>
+                   Text="本软件按“现状”提供，不作任何形式的保证。BitBroom 仅针对设计上可重新生成的文件，但磁盘清理本质上具有破坏性。启用分类前请先阅读其作用说明，并备份任何不能丢失的数据（这条建议适用于所有清理工具）。"/>
       </ui:Card>
     </StackPanel>
   </ScrollViewer>

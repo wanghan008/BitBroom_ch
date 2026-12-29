@@ -15,13 +15,13 @@ public sealed class RecycleBinCategory : CleanCategory
     public static RecycleBinCategory Create() => new()
     {
         Id = CategoryId,
-        Name = "Recycle Bin",
-        Description = "Permanently empties the Recycle Bin on all drives. Items in the bin can otherwise still be restored.",
+        Name = "回收站",
+        Description = "永久清空所有磁盘上的回收站。否则，回收站中的项目仍然可以还原。",
         Group = CategoryGroup.System,
         Risk = RiskLevel.Moderate,
         EnabledByDefault = false,
         RequiresAdmin = false,
-        Warning = "Emptying the Recycle Bin is permanent. Make sure nothing in it is still needed.",
+        Warning = "清空回收站后无法撤销。请确认其中没有仍需要保留的文件。",
     };
 
     public override Task<CategoryScanResult> ScanAsync(ScanContext context, CancellationToken cancellationToken)
@@ -44,15 +44,15 @@ public sealed class RecycleBinCategory : CleanCategory
                 result.TotalBytes = info.i64Size;
                 result.VirtualItemCount = (int)Math.Min(info.i64NumItems, int.MaxValue);
                 result.Items.Add(new ScanItem(
-                    "Recycle Bin",
+                    "回收站",
                     info.i64Size,
                     DateTime.UtcNow,
-                    "Recycle Bin",
+                    "回收站",
                     ScanItemFlags.Virtual));
             }
             else if (hr != 0)
             {
-                result.Errors.Add($"SHQueryRecycleBin failed (0x{hr:X8}).");
+                result.Errors.Add($"查询回收站失败（错误代码 0x{hr:X8}）。");
             }
 
             result.Duration = stopwatch.Elapsed;
@@ -85,7 +85,7 @@ public sealed class RecycleBinCategory : CleanCategory
 
             if (context.Simulate)
             {
-                context.Logger.Deleted("Recycle Bin (all drives)", scan.TotalBytes, simulated: true);
+                context.Logger.Deleted("回收站（所有磁盘）", scan.TotalBytes, simulated: true);
                 result.Deleted = scan.FileCount;
                 result.BytesFreed = scan.TotalBytes;
                 context.NoteGoalFreed(scan.TotalBytes);
@@ -100,15 +100,15 @@ public sealed class RecycleBinCategory : CleanCategory
 
             if (hr == 0)
             {
-                context.Logger.Deleted("Recycle Bin (all drives)", scan.TotalBytes, simulated: false);
+                context.Logger.Deleted("回收站（所有磁盘）", scan.TotalBytes, simulated: false);
                 result.Deleted = scan.FileCount;
                 result.BytesFreed = scan.TotalBytes;
                 context.NoteGoalFreed(scan.TotalBytes);
             }
             else
             {
-                result.Errors.Add($"SHEmptyRecycleBin failed (0x{hr:X8}).");
-                context.Logger.Error($"SHEmptyRecycleBin failed (0x{hr:X8}).");
+                result.Errors.Add($"清空回收站失败（错误代码 0x{hr:X8}）。");
+                context.Logger.Error($"清空回收站失败（错误代码 0x{hr:X8}）。");
             }
 
             result.Duration = stopwatch.Elapsed;

@@ -17,14 +17,14 @@ public sealed class WindowsOldCategory : CleanCategory
     public static WindowsOldCategory Create() => new()
     {
         Id = CategoryId,
-        Name = "Previous Windows installation (Windows.old)",
-        Description = "The complete previous Windows installation kept for rollback after an upgrade. Deleting it frees a lot of space but permanently removes the ability to go back to the previous version.",
+        Name = "以前的 Windows 安装（Windows.old）",
+        Description = "升级后为系统回退而保留的完整旧版 Windows 安装文件。删除它可以释放大量空间，但会永久失去回退到先前 Windows 版本的能力。",
         Group = CategoryGroup.Advanced,
         Risk = RiskLevel.Advanced,
         EnabledByDefault = false,
         RequiresAdmin = true,
-        Warning = "Deleting Windows.old cannot be undone and disables rollback to your previous Windows version. " +
-                  "It may also contain files from the old user profiles — check Windows.old\\Users for anything personal first.",
+        Warning = "删除 Windows.old 后无法撤销，并会禁用回退到先前 Windows 版本的功能。 " +
+                  "其中还可能包含旧用户配置文件中的个人文件 — 请先检查 Windows.old\\Users，确认没有需要保留的内容。",
     };
 
     private static string WindowsOldPath
@@ -71,7 +71,7 @@ public sealed class WindowsOldCategory : CleanCategory
             }
             catch (Exception ex)
             {
-                result.Errors.Add($"Partial measurement only: {ex.Message}");
+                result.Errors.Add($"仅完成部分统计：{ex.Message}");
             }
 
             result.TotalBytes = total;
@@ -117,19 +117,19 @@ public sealed class WindowsOldCategory : CleanCategory
         string? drive = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows));
         if (drive is null || !PathGuard.PathsEqual(dir, Path.Combine(drive, "Windows.old")))
         {
-            result.Errors.Add("Refused: unexpected Windows.old path.");
+            result.Errors.Add("已拒绝操作：Windows.old 路径与预期不符。");
             result.Duration = stopwatch.Elapsed;
             return result;
         }
 
-        context.Logger.Info("Taking ownership of Windows.old (takeown/icacls)…");
+        context.Logger.Info("正在获取 Windows.old 的所有权（takeown/icacls）… ");
         progress?.Report(new CleanProgress(Id, Name, 0, 3, 0));
 
         ProcessResult takeown = await ProcessRunner.RunAsync(
             "takeown.exe", $"/F \"{dir}\" /R /A /D Y", TimeSpan.FromMinutes(20), null, cancellationToken).ConfigureAwait(false);
         if (!takeown.Success)
         {
-            context.Logger.Warn($"takeown returned {takeown.ExitCode}; attempting deletion anyway.");
+            context.Logger.Warn($"takeown 返回退出代码 {takeown.ExitCode}；仍将尝试删除。");
         }
 
         progress?.Report(new CleanProgress(Id, Name, 1, 3, 0));
@@ -137,11 +137,11 @@ public sealed class WindowsOldCategory : CleanCategory
             "icacls.exe", $"\"{dir}\" /grant *S-1-5-32-544:F /T /C /Q", TimeSpan.FromMinutes(20), null, cancellationToken).ConfigureAwait(false);
         if (!icacls.Success)
         {
-            context.Logger.Warn($"icacls returned {icacls.ExitCode}; attempting deletion anyway.");
+            context.Logger.Warn($"icacls 返回退出代码 {icacls.ExitCode}；仍将尝试删除。");
         }
 
         progress?.Report(new CleanProgress(Id, Name, 2, 3, 0));
-        context.Logger.Info("Deleting Windows.old…");
+        context.Logger.Info("正在删除 Windows.old…");
 
         // cmd rd handles long paths and read-only flags better than Directory.Delete here.
         ProcessResult rd = await ProcessRunner.RunAsync(
@@ -149,7 +149,7 @@ public sealed class WindowsOldCategory : CleanCategory
 
         if (Directory.Exists(dir))
         {
-            result.Errors.Add($"Windows.old could not be fully removed (rd exit {rd.ExitCode}). Some files may be in use; try again after a reboot.");
+            result.Errors.Add($"未能完全删除 Windows.old（rd 退出代码 {rd.ExitCode}）。部分文件可能正在使用；请重启后重试。");
             long remaining = MeasureRemaining(dir);
             result.BytesFreed = Math.Max(0, scan.TotalBytes - remaining);
             result.Locked = 1;

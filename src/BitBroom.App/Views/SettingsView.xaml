@@ -7,24 +7,24 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding SettingsVm}"
                 anim:Anim.SmoothScroll="True">
     <StackPanel Margin="28,20,28,28" MaxWidth="820" HorizontalAlignment="Left">
-      <TextBlock Text="Settings" Style="{StaticResource Text.Title}"/>
+      <TextBlock Text="设置" Style="{StaticResource Text.Title}"/>
 
-      <TextBlock Text="CLEANING" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="清理设置" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Keep files newer than" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="保留最近修改的文件" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Rule-based categories never delete files younger than this. Protects installers mid-run and apps with fresh temp data. GPU/browser caches ignore this (they are always safe to clear)."/>
+                         Text="基于规则的分类不会删除修改时间短于此值的文件，以保护正在运行的安装程序和应用临时数据。GPU/浏览器缓存不受此限制（可随时安全清理）。"/>
             </StackPanel>
             <ComboBox HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="170"
                       SelectedIndex="{Binding MinAgeSelectedIndex}">
-              <ComboBoxItem Content="No age limit"/>
-              <ComboBoxItem Content="24 hours (default)"/>
-              <ComboBoxItem Content="48 hours"/>
-              <ComboBoxItem Content="7 days"/>
-              <ComboBoxItem Content="30 days"/>
+              <ComboBoxItem Content="不限制文件年龄"/>
+              <ComboBoxItem Content="24 小时（默认）"/>
+              <ComboBoxItem Content="48 小时"/>
+              <ComboBoxItem Content="7 天"/>
+              <ComboBoxItem Content="30 天"/>
             </ComboBox>
           </Grid>
 
@@ -32,9 +32,9 @@
 
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Simulation mode" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="模拟模式" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Cleans only write the audit log — nothing is deleted. Perfect for building trust with a new tool."/>
+                         Text="清理操作只写入审计日志，不会实际删除任何文件。适合首次使用时先检查清理结果。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding SimulateOnly}"/>
           </Grid>
@@ -43,9 +43,9 @@
 
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Confirm before cleaning" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="清理前确认" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Show a summary dialog before any deletion starts."/>
+                         Text="开始删除前显示汇总确认窗口。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding ConfirmBeforeClean}"/>
           </Grid>
@@ -54,9 +54,9 @@
 
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Send cleaned files to the Recycle Bin" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="将清理文件移入回收站" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="An undo window: everything a clean removes goes to the bin instead of being deleted permanently. Honest trade-off — space is only freed once you empty the bin, and big cleans are slower. Great while you're building trust."/>
+                         Text="提供撤销机会：清理的文件先移入回收站，而不是永久删除。注意：清空回收站后才会真正释放空间，大批量清理也会更慢。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding CleanToRecycleBin}"/>
           </Grid>
@@ -65,23 +65,23 @@
 
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Try to create a restore point before cleaning" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="清理前尝试创建系统还原点" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Honest note: restore points protect system files and the registry — not caches — so this adds little for BitBroom's categories. Off by default. Requires admin and System Protection enabled; Windows also rate-limits creation to one per 24h."/>
+                         Text="说明：系统还原点保护的是系统文件和注册表，而不是缓存，因此对 BitBroom 的清理分类帮助有限。默认关闭。需要管理员权限并启用系统保护；Windows 还会限制每 24 小时创建一次。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding CreateRestorePointBeforeClean}"/>
           </Grid>
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="SCHEDULED CLEANING" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="计划清理" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Clean automatically on a schedule" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="按计划自动清理" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Registers a Windows Task Scheduler task that runs the safe default set. BitBroom does NOT need to be open and adds no startup entry — Windows launches it at the scheduled time. Runs on battery and catches up if your PC was off; runs without admin (system categories are skipped) and writes an audit log."/>
+                         Text="在 Windows 任务计划程序中注册任务，按计划运行默认安全清理项目。无需保持 BitBroom 打开，也不会添加开机启动项。即使电脑关机错过计划时间，也会在下次合适时补执行。任务以普通权限运行（系统分类会跳过），并写入审计日志。"/>
               <TextBlock Text="{Binding ScheduleStatus}" Style="{StaticResource Text.Caption}" Margin="0,6,0,0"
                          Foreground="{StaticResource Brush.Accent}"/>
             </StackPanel>
@@ -93,37 +93,37 @@
           <StackPanel Orientation="Horizontal" Margin="0,12,0,0"
                       Visibility="{Binding ScheduledCleaningEnabled, Converter={StaticResource BoolToVis}}">
             <ComboBox SelectedIndex="{Binding ScheduleFrequencyIndex}" MinWidth="120" Margin="0,0,8,0">
-              <ComboBoxItem Content="Daily"/>
-              <ComboBoxItem Content="Weekly"/>
-              <ComboBoxItem Content="Monthly"/>
+              <ComboBoxItem Content="每天"/>
+              <ComboBoxItem Content="每周"/>
+              <ComboBoxItem Content="每月"/>
             </ComboBox>
             <ComboBox SelectedIndex="{Binding ScheduleDayIndex}" MinWidth="130" Margin="0,0,8,0"
                       Visibility="{Binding IsWeekly, Converter={StaticResource BoolToVis}}">
-              <ComboBoxItem Content="Sunday"/>
-              <ComboBoxItem Content="Monday"/>
-              <ComboBoxItem Content="Tuesday"/>
-              <ComboBoxItem Content="Wednesday"/>
-              <ComboBoxItem Content="Thursday"/>
-              <ComboBoxItem Content="Friday"/>
-              <ComboBoxItem Content="Saturday"/>
+              <ComboBoxItem Content="星期日"/>
+              <ComboBoxItem Content="星期一"/>
+              <ComboBoxItem Content="星期二"/>
+              <ComboBoxItem Content="星期三"/>
+              <ComboBoxItem Content="星期四"/>
+              <ComboBoxItem Content="星期五"/>
+              <ComboBoxItem Content="星期六"/>
             </ComboBox>
             <ComboBox SelectedIndex="{Binding ScheduleHourIndex}" MinWidth="100" Margin="0,0,8,0"
                       ItemsSource="{Binding HourChoices, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
-            <ui:Button Content="Apply schedule" Command="{Binding ApplyScheduleCommand}"/>
+            <ui:Button Content="应用计划" Command="{Binding ApplyScheduleCommand}"/>
           </StackPanel>
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="CUSTOM FOLDERS" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="自定义文件夹" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Your own folders to clean" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="添加要清理的文件夹" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Appear as the 'Custom folders' category in Clean (off by default, Moderate risk). Files older than 7 days are targeted. The safety guard still refuses protected locations — adding Documents here does nothing."/>
+                         Text="这些文件夹会作为“自定义文件夹”分类出现在清理页面（默认关闭，中等风险）。目标是超过 7 天的文件。安全保护仍会拒绝受保护的位置，因此即使在此添加“文档”目录也不会被清理。"/>
             </StackPanel>
-            <ui:Button Content="Add folder" HorizontalAlignment="Right" VerticalAlignment="Center"
+            <ui:Button Content="添加文件夹" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding AddCustomFolderCommand}"/>
           </Grid>
           <ItemsControl ItemsSource="{Binding CustomFolders}" Margin="0,8,0,0">
@@ -134,7 +134,7 @@
                     <TextBlock Text="{Binding Path}" Style="{StaticResource Text.Body}" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding AgeText}" Style="{StaticResource Text.Caption}" Margin="10,0,0,0" VerticalAlignment="Center"/>
                   </StackPanel>
-                  <ui:Button Content="Remove" Appearance="Transparent" HorizontalAlignment="Right"
+                  <ui:Button Content="移除" Appearance="Transparent" HorizontalAlignment="Right"
                              Command="{Binding DataContext.SettingsVm.RemoveCustomFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                              CommandParameter="{Binding}"/>
                 </Grid>
@@ -144,16 +144,16 @@
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="EXCLUSIONS" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="排除项" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Folders BitBroom must never touch" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="BitBroom 永远不得触碰的文件夹" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Excluded paths (and everything under them) are skipped by every scan, clean and duplicate search — enforced in the engine and re-checked at delete time."/>
+                         Text="排除的路径及其所有子目录都会在扫描、清理和重复文件搜索时跳过。引擎会强制执行此规则，并在删除前再次检查。"/>
             </StackPanel>
-            <ui:Button Content="Add folder" HorizontalAlignment="Right" VerticalAlignment="Center"
+            <ui:Button Content="添加文件夹" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding AddExclusionCommand}"/>
           </Grid>
           <ItemsControl ItemsSource="{Binding ExcludedPaths}" Margin="0,8,0,0">
@@ -161,7 +161,7 @@
               <DataTemplate>
                 <Grid Margin="0,3">
                   <TextBlock Text="{Binding Path}" Style="{StaticResource Text.Body}" VerticalAlignment="Center"/>
-                  <ui:Button Content="Remove" Appearance="Transparent" HorizontalAlignment="Right"
+                  <ui:Button Content="移除" Appearance="Transparent" HorizontalAlignment="Right"
                              Command="{Binding DataContext.SettingsVm.RemoveExclusionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                              CommandParameter="{Binding}"/>
                 </Grid>
@@ -171,26 +171,26 @@
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="APPEARANCE &amp; SOUND" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="外观与声音" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <Grid>
           <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-            <TextBlock Text="Startup sound" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+            <TextBlock Text="启动音效" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
             <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                       Text="Play the short broom-sweep chime with the startup animation."/>
+                       Text="播放启动动画时的扫帚提示音。"/>
           </StackPanel>
           <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding PlayStartupSound}"/>
         </Grid>
       </ui:Card>
 
-      <TextBlock Text="UPDATES" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="更新" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Check for updates at startup" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="启动时检查更新" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Asks the GitHub releases API once per launch whether a newer version exists. Nothing else is sent — no identifiers, no telemetry. Updates install only when you click Install."/>
+                         Text="每次启动时向 GitHub Releases API 查询一次是否有新版本。不会发送其他信息、标识符或遥测数据。只有点击安装后才会执行更新。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding CheckForUpdatesAtStartup}"/>
           </Grid>
@@ -199,26 +199,26 @@
 
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Check now" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="立即检查" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="One-off manual check. The result lands in the status bar; if an update exists, a banner appears at the top."/>
+                         Text="手动检查一次更新。结果会显示在状态栏；如果发现新版本，窗口顶部会出现更新提示。"/>
             </StackPanel>
-            <ui:Button Content="Check for updates" HorizontalAlignment="Right" VerticalAlignment="Center"
+            <ui:Button Content="检查更新" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding CheckUpdatesCommand}"/>
           </Grid>
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="LOGS &amp; DATA" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="日志与数据" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Audit logs" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="审计日志" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Every scan/clean writes a timestamped log with the full path and size of every file it deleted (or would delete)."/>
+                         Text="每次扫描或清理都会写入带时间戳的日志，记录每个已删除（或模拟删除）文件的完整路径和大小。"/>
             </StackPanel>
-            <ui:Button Content="Open logs folder" HorizontalAlignment="Right" VerticalAlignment="Center"
+            <ui:Button Content="打开日志文件夹" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding OpenLogsCommand}"/>
           </Grid>
 
@@ -226,20 +226,20 @@
 
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-              <TextBlock Text="Reset lifetime counters" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
+              <TextBlock Text="重置累计统计" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Clears the 'space freed' and 'items cleaned' statistics."/>
+                         Text="清除“已释放空间”和“已清理项目数”的累计统计。"/>
             </StackPanel>
-            <ui:Button Content="Reset" HorizontalAlignment="Right" VerticalAlignment="Center"
+            <ui:Button Content="重置" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding ResetCountersCommand}"/>
           </Grid>
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="PRIVACY" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="隐私" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <TextBlock Style="{StaticResource Text.Body}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                   Text="No telemetry, no crash reporting, no accounts — crash logs stay on your disk. The only network request BitBroom can make is the optional GitHub version check above (plus the installer download if you click Install); disable the toggle and it makes zero network requests. What happens on your machine stays on your machine."/>
+                   Text="不收集遥测数据、不上传崩溃报告，也不需要账户；崩溃日志只保存在本机。BitBroom 唯一可能发起的网络请求是上方可选的 GitHub 版本检查，以及你主动点击安装后下载更新程序。关闭更新检查后，软件不会主动发起网络请求。你的数据始终留在自己的设备上。"/>
       </ui:Card>
     </StackPanel>
   </ScrollViewer>

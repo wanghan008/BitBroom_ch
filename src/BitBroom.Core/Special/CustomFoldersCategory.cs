@@ -62,12 +62,12 @@ public static class CustomFoldersCategory
         return new CustomFoldersCleanCategory
         {
             Id = CategoryId,
-            Name = "Custom folders",
-            Description = "Your own folders (Settings → Custom folders), cleaned of files older than the per-folder age you chose. Protected locations (Documents, Desktop, system folders…) are refused by the safety guard even if added here.",
+            Name = "自定义文件夹",
+            Description = "清理你自行添加的文件夹中，超过各文件夹设定保留期限的文件。即使添加了文档、桌面或系统目录，安全保护机制仍会拒绝清理受保护的位置。",
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
-            Warning = "These are your folders, not app caches — double-check the folder list and age limits before cleaning.",
+            Warning = "这些是你自己的文件夹，而不是应用缓存 — 清理前请仔细检查文件夹列表和文件保留期限。",
             Rules = rules,
         };
     }
@@ -111,7 +111,7 @@ public static class CustomFoldersCategory
                 string? rejection = context.Resolver.Guard.ValidateRuleRoot(normalizedRoot, basePath, trustedCustomBase: false);
                 if (rejection is not null)
                 {
-                    result.Errors.Add($"Refused '{normalizedRoot}': {rejection}");
+                    result.Errors.Add($"已拒绝处理“{normalizedRoot}”：{rejection}");
                     continue;
                 }
 
@@ -132,7 +132,7 @@ public static class CustomFoldersCategory
                 }
                 catch (Exception ex)
                 {
-                    result.Errors.Add($"Walk failed under {root.Path}: {ex.Message}");
+                    result.Errors.Add($"遍历目录 {root.Path} 失败：{ex.Message}");
                 }
 
                 result.SkippedReparsePoints += stats.SkippedReparsePoints;

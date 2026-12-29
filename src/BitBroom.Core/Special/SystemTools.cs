@@ -207,11 +207,11 @@ public static class SystemTools
         List<string> disks = FindVirtualDisks();
         if (disks.Count == 0)
         {
-            onLine?.Invoke("No WSL or Docker virtual disks found — nothing to compact.");
+            onLine?.Invoke("未找到 WSL 或 Docker 虚拟磁盘，无需压缩。");
             return new ProcessResult(0, string.Empty, string.Empty);
         }
 
-        onLine?.Invoke($"Found {disks.Count} virtual disk(s).");
+        onLine?.Invoke($"找到 {disks.Count} 个虚拟磁盘。");
 
         // Docker Desktop re-attaches its disks seconds after a WSL shutdown — and with WSL
         // integration enabled it restarts integrated distros (e.g. Ubuntu) just as fast —
@@ -220,7 +220,7 @@ public static class SystemTools
         bool dockerRunning = IsDockerDesktopRunning();
         if (dockerRunning)
         {
-            onLine?.Invoke("Docker Desktop is running — it keeps its own disks (and any WSL-integrated distro) locked; locked disks will be skipped this run.");
+            onLine?.Invoke("Docker Desktop 正在运行 — 它会锁定自己的虚拟磁盘（以及集成到 Docker 的 WSL 发行版）；本次将跳过被锁定的磁盘。");
         }
 
         foreach (string distro in ListWslDistros())
@@ -232,20 +232,20 @@ public static class SystemTools
             // safely. Registered names are normally space-free; skip any exotic exception.
             if (distro.Any(char.IsWhiteSpace))
             {
-                onLine?.Invoke($"  '{distro}' trim skipped (name contains spaces).");
+                onLine?.Invoke($"  已跳过“{distro}”的空间整理（发行版名称包含空格）。");
                 continue;
             }
 
-            onLine?.Invoke($"Trimming free space inside '{distro}' (fstrim)…");
+            onLine?.Invoke($"正在整理“{distro}”内部的空闲空间（fstrim）…");
             ProcessResult trim = await ProcessRunner.RunAsync(
                 "wsl.exe", $"-d {distro} -u root fstrim -a", TimeSpan.FromMinutes(5), null, ct)
                 .ConfigureAwait(false);
             onLine?.Invoke(trim.Success
-                ? $"  '{distro}' trimmed."
-                : $"  '{distro}' trim skipped (not supported in this distro — compaction still works, just less thorough).");
+                ? $"  已整理“{distro}”。"
+                : $"  已跳过“{distro}”的空间整理（此发行版不支持该操作，但仍可继续压缩，只是效果可能稍弱）。");
         }
 
-        onLine?.Invoke("Shutting down WSL to release file locks…");
+        onLine?.Invoke("正在关闭 WSL 以释放文件锁…" );
         await ProcessRunner.RunAsync("wsl.exe", "--shutdown", TimeSpan.FromMinutes(1), onLine, ct).ConfigureAwait(false);
         await Task.Delay(5000, ct).ConfigureAwait(false); // WSL takes a moment to release the vhdx locks
 
@@ -259,7 +259,7 @@ public static class SystemTools
             if (dockerRunning && IsDockerDiskPath(disk))
             {
                 skipped++;
-                onLine?.Invoke($"\nSkipping {disk} — locked by Docker Desktop.");
+                onLine?.Invoke($"\n跳过 {disk} — 该磁盘被 Docker Desktop 锁定。");
                 continue;
             }
 
@@ -274,7 +274,7 @@ public static class SystemTools
                 // Docker Desktop's watchdog restarts WSL within seconds (locking even
                 // non-Docker distros), or a background wsl.exe session respawned. One
                 // fresh shutdown immediately before a retry usually wins the race.
-                onLine?.Invoke("  Disk was locked — shutting WSL down again for one retry…");
+                onLine?.Invoke("  磁盘仍被锁定 — 再次关闭 WSL 并重试一次…" );
                 await ProcessRunner.RunAsync("wsl.exe", "--shutdown", TimeSpan.FromMinutes(1), null, ct).ConfigureAwait(false);
                 await Task.Delay(3000, ct).ConfigureAwait(false);
                 (ok, after) = await CompactSingleVhdxAsync(disk, onLine, ct).ConfigureAwait(false);
@@ -289,36 +289,36 @@ public static class SystemTools
                 // Not a failure: Docker Desktop's watchdog re-locks WSL faster than we can
                 // compact. The user gets exact instructions; the run itself did all it could.
                 skipped++;
-                onLine?.Invoke("  Still locked — Docker Desktop restarts WSL as soon as it shuts down. Skipped.");
+                onLine?.Invoke("  仍被锁定 — Docker Desktop 会在 WSL 关闭后立即重新启动它。本次跳过该磁盘。");
             }
             else
             {
                 failures++;
-                onLine?.Invoke("  Still locked. Some other process is holding this disk — a reboot releases it.");
+                onLine?.Invoke("  仍被锁定。其他进程正在占用此磁盘 — 重启电脑可以释放锁定。");
             }
 
             totalAfter += after;
         }
 
         long reclaimed = Math.Max(0, totalBefore - totalAfter);
-        string summary = $"\nDone. Compacted {compacted} disk(s), reclaimed about {ByteFormatter.Format(reclaimed)}.";
+        string summary = $"\n完成。已压缩 {compacted} 个磁盘，预计回收 {ByteFormatter.Format(reclaimed)}。";
         if (skipped > 0)
         {
-            summary += $" Skipped {skipped} locked disk(s).";
+            summary += $" 已跳过 {skipped} 个被锁定的磁盘。";
         }
 
         if (failures > 0)
         {
-            summary += $" {failures} disk(s) failed.";
+            summary += $" {failures} 个磁盘处理失败。";
         }
 
         onLine?.Invoke(summary);
         if (skipped > 0)
         {
             onLine?.Invoke(
-                "To compact the skipped disks: quit Docker Desktop (tray whale icon → Quit Docker Desktop), " +
-                "then run this tool again. Tip: 'docker system prune' frees space inside Docker's disk; " +
-                "compaction shrinks the disk file itself.");
+                "如需压缩被跳过的磁盘：请退出 Docker Desktop（系统托盘中的鲸鱼图标 → 退出 Docker Desktop），" +
+                "然后再次运行此工具。提示：docker system prune 可释放 Docker 虚拟磁盘内部的空间；" +
+                "压缩操作则会缩小虚拟磁盘文件本身。");
         }
 
         // Intentional skips are not failures — the run did everything that was possible.
@@ -337,7 +337,7 @@ public static class SystemTools
         string diskPath, Action<string>? onLine, CancellationToken ct = default)
     {
         long before = SafeFileSize(diskPath);
-        onLine?.Invoke($"\nCompacting {diskPath} ({ByteFormatter.Format(before)})…");
+        onLine?.Invoke($"\n正在压缩 {diskPath}（{ByteFormatter.Format(before)}）…");
 
         // diskpart reads its commands from a script file (it has no inline-command switch).
         string script = Path.Combine(Path.GetTempPath(), $"bitbroom-compact-{Guid.NewGuid():N}.txt");
@@ -379,7 +379,7 @@ public static class SystemTools
         }
 
         long after = SafeFileSize(diskPath);
-        onLine?.Invoke($"  → now {ByteFormatter.Format(after)} (reclaimed {ByteFormatter.Format(Math.Max(0, before - after))})");
+        onLine?.Invoke($"  → 当前大小 {ByteFormatter.Format(after)}（回收 {ByteFormatter.Format(Math.Max(0, before - after))}）");
         return (success, after);
     }
 
@@ -417,7 +417,7 @@ public static class SystemTools
         List<string> roots = FindOneDriveFolders();
         if (roots.Count == 0)
         {
-            onLine?.Invoke("No OneDrive folder detected on this account.");
+            onLine?.Invoke("此账户未检测到 OneDrive 文件夹。");
             return new ProcessResult(0, string.Empty, string.Empty);
         }
 
@@ -425,7 +425,7 @@ public static class SystemTools
         foreach (string root in roots)
         {
             ct.ThrowIfCancellationRequested();
-            onLine?.Invoke($"Making files online-only under {root}…");
+            onLine?.Invoke($"正在将 {root} 下的文件设为仅联机…");
 
             // attrib +U -P /s /d : unpin (online-only) + clear always-available, recursively.
             ProcessResult r = await ProcessRunner.RunAsync(
@@ -437,7 +437,7 @@ public static class SystemTools
             }
         }
 
-        onLine?.Invoke("\nDone. Files are now online-only; they stay in the cloud and re-download when you open them.");
+        onLine?.Invoke("\n完成。文件现已设为仅联机，云端副本会保留，并在打开时重新下载。");
         return new ProcessResult(failures == 0 ? 0 : 2, string.Empty, string.Empty);
     }
 
@@ -470,15 +470,15 @@ public static class SystemTools
 
         if (superseded.Count == 0)
         {
-            onLine?.Invoke("No superseded driver versions found — nothing to remove.");
+            onLine?.Invoke("未发现已被替代的旧版驱动程序，无需移除。");
             return new ProcessResult(0, string.Empty, string.Empty);
         }
 
-        onLine?.Invoke($"\n{superseded.Count} superseded driver version(s) will be removed (newest of each kept):");
+        onLine?.Invoke($"\n将移除 {superseded.Count} 个已被替代的旧版驱动程序（每个系列均保留最新版本）：");
         foreach (SupersededDriver s in superseded)
         {
-            onLine?.Invoke($"  remove {s.Driver.PublishedName}  {s.Driver.Provider} {s.Driver.OriginalName} {s.Driver.Version}" +
-                           $"   (keeping {s.KeptInstead.Version})");
+            onLine?.Invoke($"  移除 {s.Driver.PublishedName}  {s.Driver.Provider} {s.Driver.OriginalName} {s.Driver.Version}" +
+                           $"   （保留 {s.KeptInstead.Version}）");
         }
 
         string repo = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "System32", "DriverStore", "FileRepository");
@@ -502,9 +502,9 @@ public static class SystemTools
         }
 
         long after = SafeDirectorySize(repo);
-        onLine?.Invoke($"\nDone. Removed {removed} old driver(s){(refused > 0 ? $", skipped {refused} still in use" : string.Empty)}. " +
-                       $"DriverStore: {ByteFormatter.Format(before)} → {ByteFormatter.Format(after)} " +
-                       $"(reclaimed {ByteFormatter.Format(Math.Max(0, before - after))}).");
+        onLine?.Invoke($"\n完成。已移除 {removed} 个旧版驱动程序{(refused > 0 ? $"，另有 {refused} 个因仍在使用而跳过" : string.Empty)}。 " +
+                       $"DriverStore：{ByteFormatter.Format(before)} → {ByteFormatter.Format(after)} " +
+                       $"（回收 {ByteFormatter.Format(Math.Max(0, before - after))}）。");
         return new ProcessResult(removed > 0 || refused == 0 ? 0 : 2, string.Empty, string.Empty);
     }
 
@@ -539,12 +539,12 @@ public static class SystemTools
     /// <summary>Restarts Explorer to release thumbnail/icon cache locks.</summary>
     public static async Task<ProcessResult> RestartExplorerAsync(Action<string>? onLine, CancellationToken ct = default)
     {
-        onLine?.Invoke("Stopping Explorer…");
+        onLine?.Invoke("正在停止资源管理器…");
         ProcessResult kill = await ProcessRunner.RunAsync("taskkill.exe", "/f /im explorer.exe", TimeSpan.FromSeconds(30), onLine, ct)
             .ConfigureAwait(false);
 
         await Task.Delay(500, ct).ConfigureAwait(false);
-        onLine?.Invoke("Starting Explorer…");
+        onLine?.Invoke("正在启动资源管理器…" );
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
@@ -555,10 +555,10 @@ public static class SystemTools
         }
         catch (Exception ex)
         {
-            return new ProcessResult(-1, kill.Output, $"Explorer restart failed: {ex.Message}");
+            return new ProcessResult(-1, kill.Output, $"重启资源管理器失败：{ex.Message}");
         }
 
-        onLine?.Invoke("Explorer restarted.");
+        onLine?.Invoke("资源管理器已重新启动。");
         return new ProcessResult(0, kill.Output, string.Empty);
     }
 
@@ -570,7 +570,7 @@ public static class SystemTools
     {
         if (!ElevationInfo.IsElevated)
         {
-            return (false, "Restore point skipped: administrator rights required.");
+            return (false, "已跳过创建还原点：需要管理员权限。");
         }
 
         ProcessResult result = await ProcessRunner.RunPowerShellAsync(
@@ -581,20 +581,20 @@ public static class SystemTools
 
         if (result.Success && string.IsNullOrWhiteSpace(result.Error))
         {
-            return (true, "Restore point created.");
+            return (true, "系统还原点已创建。");
         }
 
         string message = result.Error.Trim();
         if (message.Contains("1440", StringComparison.Ordinal) || message.Contains("frequently", StringComparison.OrdinalIgnoreCase))
         {
-            return (false, "Restore point skipped: Windows already created one in the last 24 hours.");
+            return (false, "已跳过创建还原点：Windows 在过去 24 小时内已经创建过还原点。");
         }
 
         if (message.Contains("disabled", StringComparison.OrdinalIgnoreCase))
         {
-            return (false, "Restore point skipped: System Protection is disabled on this PC.");
+            return (false, "已跳过创建还原点：此电脑未启用系统保护。");
         }
 
-        return (false, $"Restore point not created: {(message.Length > 0 ? message : "unknown error")}");
+        return (false, $"未能创建系统还原点：{(message.Length > 0 ? message : "未知错误")}");
     }
 }

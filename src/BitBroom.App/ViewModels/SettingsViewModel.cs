@@ -15,10 +15,10 @@ public sealed class CustomFolderViewModel
     public string Path => Model.Path;
     public string AgeText => Model.MinAgeHours switch
     {
-        0 => "no age limit",
-        < 48 => $"older than {Model.MinAgeHours} h",
-        < 24 * 14 => $"older than {Model.MinAgeHours / 24} days",
-        _ => $"older than {Model.MinAgeHours / 24 / 7} weeks",
+        0 => "不限制文件年龄",
+        < 48 => $"超过 {Model.MinAgeHours} 小时",
+        < 24 * 14 => $"超过 {Model.MinAgeHours / 24} 天",
+        _ => $"超过 {Model.MinAgeHours / 24 / 7} 周",
     };
 }
 
@@ -58,7 +58,7 @@ public sealed class SettingsViewModel : ObservableObject
             _settings.LifetimeBytesFreed = 0;
             _settings.LifetimeItemsDeleted = 0;
             _settings.Save();
-            _setStatus("Lifetime counters reset");
+            _setStatus("累计统计已重置");
         });
 
         CheckUpdatesCommand = new AsyncRelayCommand(() => CheckForUpdatesNow?.Invoke() ?? Task.CompletedTask);
@@ -71,7 +71,7 @@ public sealed class SettingsViewModel : ObservableObject
                 ExcludedPaths.Remove(entry);
                 _settings.ExcludedPaths.RemoveAll(p => string.Equals(p, entry.Path, StringComparison.OrdinalIgnoreCase));
                 _settings.Save();
-                _setStatus($"Exclusion removed: {entry.Path}");
+                _setStatus($"已移除排除项：{entry.Path}");
             }
         });
 
@@ -84,7 +84,7 @@ public sealed class SettingsViewModel : ObservableObject
                 _settings.CustomCleanFolders.Remove(entry.Model);
                 _settings.Save();
                 OnSettingsChanged?.Invoke();
-                _setStatus($"Custom folder removed: {entry.Path}");
+                _setStatus($"已移除自定义文件夹：{entry.Path}");
             }
         });
 
@@ -105,7 +105,7 @@ public sealed class SettingsViewModel : ObservableObject
     /// <summary>Invoked when a setting that other tabs mirror (e.g. SimulateOnly) changes.</summary>
     public Action? OnSettingsChanged { get; init; }
 
-    /// <summary>Wired by the shell to the update checker ("Check now" button).</summary>
+    /// <summary>Wired by the shell to the update checker ("立即检查" button).</summary>
     public Func<Task>? CheckForUpdatesNow { get; init; }
 
     // -------------------------------------------------------------------------
@@ -114,7 +114,7 @@ public sealed class SettingsViewModel : ObservableObject
 
     private void AddExclusion()
     {
-        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Choose a folder BitBroom must never touch" };
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "请选择 BitBroom 永远不得触碰的文件夹" };
         if (dialog.ShowDialog() != true)
         {
             return;
@@ -123,19 +123,19 @@ public sealed class SettingsViewModel : ObservableObject
         string path = dialog.FolderName;
         if (_settings.ExcludedPaths.Any(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase)))
         {
-            _setStatus("That folder is already excluded.");
+            _setStatus("该文件夹已经在排除列表中。");
             return;
         }
 
         _settings.ExcludedPaths.Add(path);
         _settings.Save();
         ExcludedPaths.Add(new ExcludedPathViewModel(path));
-        _setStatus($"Excluded from all scans and cleans: {path}");
+        _setStatus($"已从所有扫描和清理中排除：{path}");
     }
 
     private void AddCustomFolder()
     {
-        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Choose a folder to clean of old files" };
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "请选择要清理旧文件的文件夹" };
         if (dialog.ShowDialog() != true)
         {
             return;
@@ -144,7 +144,7 @@ public sealed class SettingsViewModel : ObservableObject
         string path = dialog.FolderName;
         if (_settings.CustomCleanFolders.Any(f => string.Equals(f.Path, path, StringComparison.OrdinalIgnoreCase)))
         {
-            _setStatus("That folder is already in the list.");
+            _setStatus("该文件夹已在列表中。");
             return;
         }
 
@@ -152,7 +152,7 @@ public sealed class SettingsViewModel : ObservableObject
         var probe = CustomFoldersCategory.Create([new CustomCleanFolder { Path = path, MinAgeHours = 0 }]);
         if (probe.Rules.Count == 0)
         {
-            _setStatus("That folder cannot be used (drive roots and malformed paths are refused).");
+            _setStatus("无法使用该文件夹（不允许选择磁盘根目录或格式无效的路径）。");
             return;
         }
 
@@ -161,7 +161,7 @@ public sealed class SettingsViewModel : ObservableObject
         _settings.Save();
         CustomFolders.Add(new CustomFolderViewModel { Model = folder });
         OnSettingsChanged?.Invoke();
-        _setStatus($"Custom folder added (files older than 7 days): {path}. Protected locations are refused at scan time.");
+        _setStatus($"已添加自定义文件夹（目标为超过 7 天的文件）：{path}。扫描时仍会拒绝受保护的位置。");
     }
 
     // -------------------------------------------------------------------------
@@ -259,8 +259,8 @@ public sealed class SettingsViewModel : ObservableObject
         {
             ScheduleState state = await ScheduledCleaning.QueryAsync();
             ScheduleStatus = state.Exists
-                ? $"Active — {ScheduledCleaning.Describe((ScheduleFrequency)_settings.ScheduleFrequency, (DayOfWeek)_settings.ScheduleDayOfWeek, _settings.ScheduleHour)}. {state.Summary}"
-                : "No scheduled clean registered.";
+                ? $"已启用 — {ScheduledCleaning.Describe((ScheduleFrequency)_settings.ScheduleFrequency, (DayOfWeek)_settings.ScheduleDayOfWeek, _settings.ScheduleHour)}。{state.Summary}"
+                : "尚未注册计划清理任务。";
 
             // Reconcile the toggle with reality (task deleted externally, etc.).
             if (_settings.ScheduledCleaningEnabled != state.Exists)
@@ -272,7 +272,7 @@ public sealed class SettingsViewModel : ObservableObject
         }
         catch (Exception)
         {
-            ScheduleStatus = "Task Scheduler state unavailable.";
+            ScheduleStatus = "无法获取任务计划程序状态。";
         }
     }
 
@@ -321,7 +321,7 @@ public sealed class SettingsViewModel : ObservableObject
             _settings.Save();
             OnPropertyChanged();
             OnSettingsChanged?.Invoke();
-            _setStatus(value ? "Simulation mode ON — cleans only log, never delete" : "Simulation mode off");
+            _setStatus(value ? "模拟模式已开启 — 仅记录清理日志，不会删除文件" : "模拟模式已关闭");
         }
     }
 
@@ -366,7 +366,7 @@ public sealed class SettingsViewModel : ObservableObject
             _settings.CheckForUpdatesAtStartup = value;
             _settings.Save();
             OnPropertyChanged();
-            _setStatus(value ? "Update check at startup enabled" : "Update check at startup disabled — BitBroom makes no network requests at all now");
+            _setStatus(value ? "已启用启动时检查更新" : "已关闭启动时检查更新 — BitBroom 不会再主动发起网络请求");
         }
     }
 
@@ -379,8 +379,8 @@ public sealed class SettingsViewModel : ObservableObject
             _settings.Save();
             OnPropertyChanged();
             _setStatus(value
-                ? "Cleans now send files to the Recycle Bin — space is freed when you empty it"
-                : "Cleans delete permanently again");
+                ? "清理文件现在会移入回收站 — 清空回收站后才会释放空间"
+                : "清理操作已恢复为永久删除");
         }
     }
 }

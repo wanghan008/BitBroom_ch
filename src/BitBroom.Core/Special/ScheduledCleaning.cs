@@ -53,7 +53,7 @@ public static class ScheduledCleaning
         string? cli = FindCliPath();
         if (cli is null)
         {
-            return (false, "bitbroom-cli.exe was not found next to the app — scheduling needs the full install (or portable folder).");
+            return (false, "未在程序所在目录找到 bitbroom-cli.exe — 计划清理需要完整安装包或便携版文件夹。");
         }
 
         hour = Math.Clamp(hour, 0, 23);
@@ -73,8 +73,8 @@ public static class ScheduledCleaning
                 .ConfigureAwait(false);
 
             return result.Success
-                ? (true, $"Scheduled: {Describe(frequency, weeklyDay, hour)}. Runs even if BitBroom is closed; no startup entry needed.")
-                : (false, $"Task Scheduler refused: {FirstLine(result.Error, result.Output)}");
+                ? (true, $"计划清理已启用：{Describe(frequency, weeklyDay, hour)}。即使 BitBroom 已关闭也会运行，无需添加开机启动项。")
+                : (false, $"任务计划程序拒绝了此操作：{FirstLine(result.Error, result.Output)}");
         }
         finally
         {
@@ -138,7 +138,7 @@ public static class ScheduledCleaning
             <?xml version="1.0" encoding="UTF-16"?>
             <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
               <RegistrationInfo>
-                <Description>BitBroom automatic clean of the safe default category set.</Description>
+                <Description>BitBroom 自动清理默认安全分类。</Description>
                 <URI>\{TaskName}</URI>
               </RegistrationInfo>
               <Triggers>
@@ -201,10 +201,10 @@ public static class ScheduledCleaning
         // "cannot find the file/task" means it is already gone — that is success for removal.
         if (result.Success || result.Error.Contains("cannot find", StringComparison.OrdinalIgnoreCase))
         {
-            return (true, "Scheduled cleaning removed.");
+            return (true, "计划清理任务已移除。");
         }
 
-        return (false, $"Task Scheduler refused: {FirstLine(result.Error, result.Output)}");
+        return (false, $"任务计划程序拒绝了此操作：{FirstLine(result.Error, result.Output)}");
     }
 
     public static async Task<ScheduleState> QueryAsync(CancellationToken ct = default)
@@ -228,7 +228,7 @@ public static class ScheduledCleaning
             }
         }
 
-        return new ScheduleState(true, "Task registered.");
+        return new ScheduleState(true, "计划任务已注册。");
     }
 
     public static string Describe(ScheduleFrequency frequency, DayOfWeek weeklyDay, int hour)
@@ -236,12 +236,23 @@ public static class ScheduledCleaning
         string time = $"{Math.Clamp(hour, 0, 23):00}:00";
         return frequency switch
         {
-            ScheduleFrequency.Daily => $"every day at {time}",
-            ScheduleFrequency.Weekly => $"every {weeklyDay} at {time}",
-            ScheduleFrequency.Monthly => $"on the 1st of every month at {time}",
+            ScheduleFrequency.Daily => $"每天 {time}",
+            ScheduleFrequency.Weekly => $"每周{DayName(weeklyDay)} {time}",
+            ScheduleFrequency.Monthly => $"每月 1 日 {time}",
             _ => time,
         };
     }
+
+    private static string DayName(DayOfWeek day) => day switch
+    {
+        DayOfWeek.Monday => "一",
+        DayOfWeek.Tuesday => "二",
+        DayOfWeek.Wednesday => "三",
+        DayOfWeek.Thursday => "四",
+        DayOfWeek.Friday => "五",
+        DayOfWeek.Saturday => "六",
+        _ => "日",
+    };
 
     private static string FirstLine(params string[] candidates)
     {
@@ -254,6 +265,6 @@ public static class ScheduledCleaning
             }
         }
 
-        return "unknown error";
+        return "未知错误";
     }
 }

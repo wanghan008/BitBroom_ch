@@ -16,16 +16,16 @@
       <!-- Header -->
       <Grid Grid.Row="0">
         <StackPanel>
-          <TextBlock Text="Clean" Style="{StaticResource Text.Title}"/>
+          <TextBlock Text="清理" Style="{StaticResource Text.Title}"/>
           <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,6,0,0"
-                     Text="Scan measures every category (read-only). Review sizes, then clean what you selected."/>
+                     Text="扫描会只读检查所有分类并统计占用空间。查看结果后，再清理你选中的项目。"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-          <ui:Button Content="Select defaults" Appearance="Transparent" Command="{Binding SelectDefaultsCommand}" Margin="0,0,6,0"/>
-          <ui:Button Content="Select none" Appearance="Transparent" Command="{Binding SelectNoneCommand}" Margin="0,0,12,0"/>
-          <ui:Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0"
+          <ui:Button Content="选择默认项目" Appearance="Transparent" Command="{Binding SelectDefaultsCommand}" Margin="0,0,6,0"/>
+          <ui:Button Content="全部取消" Appearance="Transparent" Command="{Binding SelectNoneCommand}" Margin="0,0,12,0"/>
+          <ui:Button Content="取消" Command="{Binding CancelCommand}" Margin="0,0,8,0"
                      Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
-          <ui:Button Content="Scan" Appearance="Primary" Command="{Binding ScanCommand}" MinWidth="110">
+          <ui:Button Content="开始扫描" Appearance="Primary" Command="{Binding ScanCommand}" MinWidth="110">
             <ui:Button.Icon>
               <ui:SymbolIcon Symbol="Search24"/>
             </ui:Button.Icon>
@@ -42,7 +42,7 @@
         <Grid Visibility="{Binding ResultSummary, Converter={StaticResource NullToVis}}">
           <ui:InfoBar Severity="Success" IsClosable="False" IsOpen="True"
                       Title="{Binding ResultSummary}"/>
-          <ui:Button Content="Open audit log" Appearance="Transparent" Command="{Binding OpenLogCommand}"
+          <ui:Button Content="打开清理日志" Appearance="Transparent" Command="{Binding OpenLogCommand}"
                      HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
                      Visibility="{Binding ResultLogPath, Converter={StaticResource NullToVis}}"/>
         </Grid>
@@ -118,7 +118,7 @@
                       <TextBlock Text="&#xE72E;" FontFamily="{StaticResource Font.Icons}" FontSize="11"
                                  Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="8,0,0,0" VerticalAlignment="Center"
                                  Visibility="{Binding AdminLocked, Converter={StaticResource BoolToVis}}"
-                                 ToolTip="Requires administrator — use the banner button to restart elevated."/>
+                                 ToolTip="需要管理员权限 — 点击顶部提示中的按钮，以管理员身份重新启动。"/>
                     </StackPanel>
                     <TextBlock Text="{Binding Description}" Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
                                TextTrimming="CharacterEllipsis" MaxHeight="32"/>
@@ -144,16 +144,16 @@
       <Grid Grid.Row="3" Margin="0,14,0,0">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center">
-            <Run Text="Selected:"/>
+            <Run Text="已选择：" />
             <Run Text="{Binding SelectedBytesText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource Brush.Accent}"/>
           </TextBlock>
           <Border Style="{StaticResource Badge}" Background="#26343F52" Margin="12,0,0,0"
                   Visibility="{Binding SimulateOnly, Converter={StaticResource BoolToVis}}">
-            <TextBlock Text="SIMULATION MODE" FontSize="10" Foreground="{StaticResource Brush.Warning}"/>
+            <TextBlock Text="模拟模式" FontSize="10" Foreground="{StaticResource Brush.Warning}"/>
           </Border>
         </StackPanel>
         <ui:Button HorizontalAlignment="Right" Appearance="Primary" MinWidth="150"
-                   Content="Clean selected" Command="{Binding CleanCommand}">
+                   Content="清理所选项目" Command="{Binding CleanCommand}">
           <ui:Button.Icon>
             <ui:SymbolIcon Symbol="Broom24"/>
           </ui:Button.Icon>
@@ -173,15 +173,15 @@
           <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Font.Icons}" FontSize="18"
                        Foreground="{StaticResource Brush.Warning}" VerticalAlignment="Center"/>
-            <TextBlock Text="Confirm clean" FontSize="17" FontWeight="SemiBold"
+            <TextBlock Text="确认清理" FontSize="17" FontWeight="SemiBold"
                        FontFamily="{StaticResource Font.Display}"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="10,0,0,0"/>
           </StackPanel>
           <TextBlock Text="{Binding ConfirmText}" Style="{StaticResource Text.Body}" Margin="0,14,0,0"
                      Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-            <ui:Button Content="Cancel" Command="{Binding CancelConfirmCommand}" MinWidth="90" Margin="0,0,8,0"/>
-            <ui:Button Content="Clean now" Appearance="Primary" Command="{Binding ConfirmCleanCommand}" MinWidth="110"/>
+            <ui:Button Content="取消" Command="{Binding CancelConfirmCommand}" MinWidth="90" Margin="0,0,8,0"/>
+            <ui:Button Content="立即清理" Appearance="Primary" Command="{Binding ConfirmCleanCommand}" MinWidth="110"/>
           </StackPanel>
         </StackPanel>
       </Border>

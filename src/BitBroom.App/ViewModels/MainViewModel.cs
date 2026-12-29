@@ -16,14 +16,14 @@ public sealed class DriveViewModel
 
     public long UsedBytes => TotalBytes - FreeBytes;
     public double UsedFraction => TotalBytes > 0 ? (double)UsedBytes / TotalBytes : 0;
-    public string UsageText => $"{ByteFormatter.Format(FreeBytes)} free of {ByteFormatter.Format(TotalBytes)}";
+    public string UsageText => $"剩余 {ByteFormatter.Format(FreeBytes)} / 共 {ByteFormatter.Format(TotalBytes)}";
     public bool IsLow => TotalBytes > 0 && FreeBytes < TotalBytes / 10;
 }
 
 public sealed class MainViewModel : ObservableObject
 {
     private readonly AppSettings _settings;
-    private string _statusText = "Ready";
+    private string _statusText = "就绪";
     private UpdateInfo? _availableUpdate;
     private bool _updateBannerVisible;
     private string _updateBannerText = string.Empty;
@@ -67,7 +67,7 @@ public sealed class MainViewModel : ObservableObject
 
         RestartAsAdminCommand = new RelayCommand(() =>
         {
-            string exe = Environment.ProcessPath ?? throw new InvalidOperationException("Cannot determine process path");
+            string exe = Environment.ProcessPath ?? throw new InvalidOperationException("无法确定当前程序路径。");
             if (ElevationInfo.RelaunchAsAdministrator(exe))
             {
                 System.Windows.Application.Current.Shutdown();
@@ -126,7 +126,7 @@ public sealed class MainViewModel : ObservableObject
         {
             if (manual)
             {
-                SetStatus("Checking for updates…");
+                SetStatus("正在检查更新…");
             }
 
             UpdateInfo? update = await UpdateService.CheckAsync().ConfigureAwait(false);
@@ -138,19 +138,19 @@ public sealed class MainViewModel : ObservableObject
                     UpdateBannerVisible = false;
                     if (manual)
                     {
-                        SetStatus($"You're up to date (v{UpdateService.CurrentVersion.ToString(3)} is the latest release).");
+                        SetStatus($"当前已是最新版本（v{UpdateService.CurrentVersion.ToString(3)}）。");
                     }
 
                     return;
                 }
 
                 _availableUpdate = update;
-                UpdateBannerText = $"BitBroom {update.TagName} is available (you have v{UpdateService.CurrentVersion.ToString(3)}).";
+                UpdateBannerText = $"BitBroom {update.TagName} 已发布（当前版本为 v{UpdateService.CurrentVersion.ToString(3)}）。";
                 OnPropertyChanged(nameof(UpdateCanAutoInstall));
                 UpdateBannerVisible = true;
                 if (manual)
                 {
-                    SetStatus($"Update available: {update.TagName}");
+                    SetStatus($"发现可用更新：{update.TagName}");
                 }
             });
         }
@@ -159,7 +159,7 @@ public sealed class MainViewModel : ObservableObject
             // Offline, rate-limited, GitHub down — all fine. Only a manual check reports it.
             if (manual)
             {
-                SetStatus($"Update check failed: {ex.Message}");
+                SetStatus($"检查更新失败：{ex.Message}");
             }
         }
     }
@@ -177,16 +177,16 @@ public sealed class MainViewModel : ObservableObject
         try
         {
             var progress = new Progress<double>(fraction =>
-                UpdateBannerText = $"Downloading {update.TagName}… {fraction:P0}");
+                UpdateBannerText = $"正在下载 {update.TagName}… {fraction:P0}");
 
             string installer = await UpdateService.DownloadVerifiedInstallerAsync(update, progress);
 
-            UpdateBannerText = "Verified. Launching the installer — it will show progress and restart BitBroom…";
+            UpdateBannerText = "验证完成，正在启动安装程序。安装程序将显示进度，并在完成后重新启动 BitBroom…";
 
             System.Diagnostics.Process? process = UpdateService.LaunchInstaller(installer);
             if (process is null)
             {
-                throw new InvalidOperationException("The installer could not be started.");
+                throw new InvalidOperationException("无法启动安装程序。");
             }
 
             // The installer's own progress window now takes over; the app must exit so it
@@ -198,8 +198,8 @@ public sealed class MainViewModel : ObservableObject
         {
             _updateInProgress = false;
             InstallUpdateCommand.RaiseCanExecuteChanged();
-            UpdateBannerText = $"Update failed: {ex.Message} — you can still install it manually from the release page (What's new).";
-            SetStatus("Update failed — nothing was changed, your current version is intact.");
+            UpdateBannerText = $"更新失败：{ex.Message} — 你仍可前往发布页面手动安装。";
+            SetStatus("更新失败 — 未更改任何内容，当前版本仍可正常使用。");
         }
     }
 
@@ -216,8 +216,8 @@ public sealed class MainViewModel : ObservableObject
     public string LifetimeItemsText => _settings.LifetimeItemsDeleted.ToString("N0");
 
     public string LastCleanText => _settings.LastCleanUtc is { } utc
-        ? utc.ToLocalTime().ToString("d MMM yyyy, HH:mm")
-        : "never";
+        ? utc.ToLocalTime().ToString("yyyy年M月d日 HH:mm")
+        : "从未清理";
 
     public string VersionText => $"v{typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}";
 
@@ -247,7 +247,7 @@ public sealed class MainViewModel : ObservableObject
                 Drives.Add(new DriveViewModel
                 {
                     Name = drive.Name.TrimEnd('\\'),
-                    Label = string.IsNullOrWhiteSpace(drive.VolumeLabel) ? "Local Disk" : drive.VolumeLabel,
+                    Label = string.IsNullOrWhiteSpace(drive.VolumeLabel) ? "本地磁盘" : drive.VolumeLabel,
                     TotalBytes = drive.TotalSize,
                     FreeBytes = drive.AvailableFreeSpace,
                 });
