@@ -25,20 +25,20 @@ public sealed class CategoryItemViewModel : ObservableObject
     public string Description => Category.Description;
     public string GroupName => Category.Group switch
     {
-        CategoryGroup.System => "System",
-        CategoryGroup.Browsers => "Browsers",
-        CategoryGroup.Applications => "Applications",
-        CategoryGroup.GamingAndGpu => "Gaming & GPU",
-        CategoryGroup.Development => "Development",
-        _ => "Advanced",
+        CategoryGroup.System => "系统",
+        CategoryGroup.Browsers => "浏览器",
+        CategoryGroup.Applications => "应用程序",
+        CategoryGroup.GamingAndGpu => "游戏与显卡",
+        CategoryGroup.Development => "开发工具",
+        _ => "高级项目",
     };
 
     public RiskLevel Risk => Category.Risk;
     public string RiskLabel => Category.Risk switch
     {
-        RiskLevel.Safe => "SAFE",
-        RiskLevel.Moderate => "MODERATE",
-        _ => "ADVANCED",
+        RiskLevel.Safe => "安全",
+        RiskLevel.Moderate => "中等风险",
+        _ => "高级风险",
     };
 
     public bool RequiresAdmin => Category.RequiresAdmin;
@@ -66,7 +66,7 @@ public sealed class CategoryItemViewModel : ObservableObject
     public string SizeText => !_scanned
         ? ""
         : _notDetected
-            ? AdminLocked ? "requires admin" : "not installed"
+            ? AdminLocked ? "需要管理员权限" : "未安装"
             : ByteFormatter.Format(Math.Max(0, _sizeBytes));
 
     public int FileCount
@@ -315,7 +315,7 @@ public sealed class CleanViewModel : ObservableObject
             ResultSummary = null;
         }
 
-        _setStatus("Scanning…");
+        _setStatus("正在扫描…");
 
         try
         {
@@ -328,7 +328,7 @@ public sealed class CleanViewModel : ObservableObject
 
             List<CleanCategory> toScan = [.. Categories.Select(c => c.Category)];
             var progress = new Progress<ScanProgress>(p =>
-                ProgressText = $"Scanned {p.CategoriesDone} of {p.CategoriesTotal} — {ByteFormatter.Format(p.BytesFoundSoFar)} found");
+                ProgressText = $"已扫描 {p.CategoriesDone}/{p.CategoriesTotal} 项 — 发现 {ByteFormatter.Format(p.BytesFoundSoFar)} 可清理空间");
 
             Dictionary<string, CategoryScanResult> scans = await _engine.ScanAsync(toScan, _settings, progress, cancellationToken: cts.Token);
             _lastScan = scans;
@@ -348,22 +348,22 @@ public sealed class CleanViewModel : ObservableObject
                 var notes = new List<string>();
                 if (scan.SkippedTooNew > 0)
                 {
-                    notes.Add($"{scan.SkippedTooNew:N0} recent files kept");
+                    notes.Add($"保留近期文件 {scan.SkippedTooNew:N0} 个");
                 }
 
                 if (scan.SkippedReparsePoints > 0)
                 {
-                    notes.Add($"{scan.SkippedReparsePoints} junctions skipped");
+                    notes.Add($"跳过目录联接/链接 {scan.SkippedReparsePoints} 个");
                 }
 
                 if (scan.SkippedExcluded > 0)
                 {
-                    notes.Add($"{scan.SkippedExcluded:N0} excluded by you");
+                    notes.Add($"按你的设置排除 {scan.SkippedExcluded:N0} 个");
                 }
 
                 if (scan.Inaccessible > 0)
                 {
-                    notes.Add($"{scan.Inaccessible} inaccessible");
+                    notes.Add($"无法访问 {scan.Inaccessible} 个");
                 }
 
                 item.ScanNote = notes.Count > 0 ? string.Join(" · ", notes) : null;
@@ -373,7 +373,7 @@ public sealed class CleanViewModel : ObservableObject
             RecomputeSelectedBytes();
             long total = scans.Values.Sum(s => s.TotalBytes);
             ProgressText = string.Empty;
-            _setStatus($"Scan complete — {ByteFormatter.Format(total)} reclaimable found");
+            _setStatus($"扫描完成 — 共发现 {ByteFormatter.Format(total)} 可清理空间");
         }
         catch (OperationCanceledException)
         {
@@ -381,7 +381,7 @@ public sealed class CleanViewModel : ObservableObject
             HasScanned = Categories.Any(c => c.Scanned && !c.NotDetected);
             RecomputeSelectedBytes();
             ProgressText = string.Empty;
-            _setStatus("Scan cancelled");
+            _setStatus("扫描已取消");
         }
         finally
         {
@@ -406,14 +406,14 @@ public sealed class CleanViewModel : ObservableObject
         var moderatePlus = selected.Where(c => c.Risk != RiskLevel.Safe).ToList();
         string warningBlock = moderatePlus.Count == 0
             ? string.Empty
-            : "\n\nHeads-up for:\n" + string.Join("\n", moderatePlus.Select(c => $"  • {c.Name}: {c.Warning ?? "regenerable, but with a cost"}"));
+            : "\n\n以下项目存在一定风险，请确认：\n" + string.Join("\n", moderatePlus.Select(c => $"  • {c.Name}：{c.Warning ?? "可重新生成，但可能需要重新下载或配置"}"));
 
         ConfirmText =
-            $"Delete {ByteFormatter.Format(SelectedBytes)} across {selected.Count} categories?" +
-            (_settings.SimulateOnly ? "\n\nSIMULATION MODE is on — BitBroom will only log what it would delete." : string.Empty) +
+            $"将清理 {selected.Count} 个分类，共 {ByteFormatter.Format(SelectedBytes)}。是否继续？" +
+            (_settings.SimulateOnly ? "\n\n当前已开启模拟模式 — BitBroom 只会记录模拟删除结果，不会实际删除文件。" : string.Empty) +
             warningBlock +
-            "\n\nEvery deleted file is recorded in an audit log. Files in use and anything younger than " +
-            $"{_settings.MinAgeHours}h (temp categories) are skipped automatically.";
+            "\n\n所有删除操作都会记录在审计日志中。正在使用的文件，以及修改时间不足 " +
+            $"{_settings.MinAgeHours} 小时的临时文件会自动跳过。";
 
         if (_settings.ConfirmBeforeClean)
         {
@@ -437,9 +437,9 @@ public sealed class CleanViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            _setStatus($"Clean failed: {ex.Message}");
+            _setStatus($"清理失败：{ex.Message}");
             System.Windows.MessageBox.Show(
-                $"Clean failed: {ex.Message}", "BitBroom",
+                $"清理失败：{ex.Message}", "BitBroom",
                 System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
         }
     }
@@ -454,7 +454,7 @@ public sealed class CleanViewModel : ObservableObject
         var cts = new CancellationTokenSource();
         _cts = cts;
         IsBusy = true;
-        _setStatus(_settings.SimulateOnly ? "Simulating clean…" : "Cleaning…");
+        _setStatus(_settings.SimulateOnly ? "正在模拟清理…" : "正在清理…");
 
         try
         {
@@ -464,14 +464,14 @@ public sealed class CleanViewModel : ObservableObject
 
             if (_settings.CreateRestorePointBeforeClean && !_settings.SimulateOnly)
             {
-                ProgressText = "Creating restore point…";
+                ProgressText = "正在创建系统还原点…";
                 (_, string message) = await SystemTools.TryCreateRestorePointAsync(cts.Token);
                 _setStatus(message);
             }
 
             using var logger = new RunLogger(AppSettings.LogsDirectory, _settings.SimulateOnly ? "dryrun" : "clean");
             var progress = new Progress<CleanProgress>(p =>
-                ProgressText = $"{p.CategoryName}: {p.ItemsDone:N0}/{p.ItemsTotal:N0} — {ByteFormatter.Format(p.BytesFreedSoFar)} freed");
+                ProgressText = $"{p.CategoryName}：{p.ItemsDone:N0}/{p.ItemsTotal:N0} — 已释放 {ByteFormatter.Format(p.BytesFreedSoFar)}");
 
             Dictionary<string, CategoryCleanResult> results = await _engine.CleanAsync(
                 selected, _lastScan, _settings, logger, progress, cancellationToken: cts.Token);
@@ -490,9 +490,9 @@ public sealed class CleanViewModel : ObservableObject
             }
 
             ResultSummary =
-                $"{(_settings.SimulateOnly ? "Would free" : "Freed")} {ByteFormatter.Format(freed)} · {deleted:N0} items" +
-                (locked > 0 ? $" · {locked:N0} in use (skipped)" : string.Empty) +
-                (denied > 0 ? $" · {denied:N0} access denied" : string.Empty);
+                $"{(_settings.SimulateOnly ? "预计可释放" : "已释放")} {ByteFormatter.Format(freed)} · {deleted:N0} 个项目" +
+                (locked > 0 ? $" · {locked:N0} 个正在使用（已跳过）" : string.Empty) +
+                (denied > 0 ? $" · {denied:N0} 个访问被拒绝" : string.Empty);
             ResultLogPath = logger.LogFilePath;
             ProgressText = string.Empty;
             _setStatus(ResultSummary);
@@ -507,7 +507,7 @@ public sealed class CleanViewModel : ObservableObject
         catch (OperationCanceledException)
         {
             ProgressText = string.Empty;
-            _setStatus("Clean cancelled");
+            _setStatus("清理已取消");
         }
         finally
         {
