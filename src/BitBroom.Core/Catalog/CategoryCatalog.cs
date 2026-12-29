@@ -40,7 +40,7 @@ public static class CategoryCatalog
         {
             Id = "windows-temp",
             Name = "Windows 临时文件",
-            Description = @"系统级 C:\\Windows\\Temp 文件夹，供以 SYSTEM 身份运行的服务和安装程序使用。",
+            Description = @"系统级 C:\Windows\Temp 文件夹，供以 SYSTEM 身份运行的服务和安装程序使用。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -55,7 +55,7 @@ public static class CategoryCatalog
         {
             Id = "windows-update-cache",
             Name = "Windows 更新下载缓存",
-            Description = @"C:\\Windows\\SoftwareDistribution\\Download 中已下载的更新文件。更新安装完成后通常可以安全清理；Windows 需要时会重新下载。正在被更新进程使用的文件会自动跳过。",
+            Description = @"C:\Windows\SoftwareDistribution\Download 中已下载的更新文件。更新安装完成后通常可以安全清理；Windows 需要时会重新下载。正在被更新进程使用的文件会自动跳过。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -72,7 +72,7 @@ public static class CategoryCatalog
         {
             Id = "crash-dumps",
             Name = "系统崩溃转储与内核报告",
-            Description = @"系统崩溃或驱动程序超时产生的内存转储文件，位置包括 %LocalAppData%\\CrashDumps、C:\\Windows\\Minidump、C:\\Windows\\memory.dmp 和 C:\\Windows\\LiveKernelReports（WATCHDOG 转储可能占用数 GB）。只有在排查崩溃问题时才需要保留。",
+            Description = @"系统崩溃或驱动程序超时产生的内存转储文件，位置包括 %LocalAppData%\CrashDumps、C:\Windows\Minidump、C:\Windows\memory.dmp 和 C:\Windows\LiveKernelReports（WATCHDOG 转储可能占用数 GB）。只有在排查崩溃问题时才需要保留。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -110,7 +110,7 @@ public static class CategoryCatalog
         {
             Id = "windows-logs",
             Name = "Windows 日志文件",
-            Description = @"安装、系统维护和诊断日志，包括 C:\\Windows\\Logs（CBS、DISM、MoSetup、waasmedic 等）、C:\\Windows\\Panther、C:\\Windows\\Debug 和更新服务日志。仅 CBS 日志就可能增长到数 GB。最近 7 天的日志会保留。",
+            Description = @"安装、系统维护和诊断日志，包括 C:\Windows\Logs（CBS、DISM、MoSetup、waasmedic 等）、C:\Windows\Panther、C:\Windows\Debug 和更新服务日志。仅 CBS 日志就可能增长到数 GB。最近 7 天的日志会保留。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -129,7 +129,7 @@ public static class CategoryCatalog
         {
             Id = "defender-logs",
             Name = "Microsoft Defender 日志",
-            Description = @"ProgramData\\Microsoft\\Windows Defender\\Support 中 Defender 的纯文本诊断日志（如 MPLog），有时会占用数 GB。服务正在使用的日志会自动跳过。不会触碰威胁检测历史记录或隔离区。",
+            Description = @"ProgramData\Microsoft\Windows Defender\Support 中 Defender 的纯文本诊断日志（如 MPLog），有时会占用数 GB。服务正在使用的日志会自动跳过。不会触碰威胁检测历史记录或隔离区。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -158,7 +158,7 @@ public static class CategoryCatalog
         {
             Id = "directx-shader-cache",
             Name = "DirectX 着色器缓存",
-            Description = @"Windows 自带的编译着色器缓存（%LocalAppData%\\D3DSCache）。系统会自动重建；清理此缓存也是 Microsoft 针对驱动更新后卡顿问题提供的常见处理方法。",
+            Description = @"Windows 自带的编译着色器缓存（%LocalAppData%\D3DSCache）。系统会自动重建；清理此缓存也是 Microsoft 针对驱动更新后卡顿问题提供的常见处理方法。",
             Group = CategoryGroup.System,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -424,7 +424,7 @@ public static class CategoryCatalog
         {
             Id = "nvidia-caches",
             Name = "NVIDIA 着色器与安装程序缓存",
-            Description = @"DXCache、GLCache、OptixCache、ComputeCache、NV_Cache、驱动下载缓存及 C:\\NVIDIA 安装文件解压残留。根据 NVIDIA 自身说明，这些内容可以安全删除；驱动程序会在下次启动应用时重建缓存。",
+            Description = @"DXCache、GLCache、OptixCache、ComputeCache、NV_Cache、驱动下载缓存及 C:\NVIDIA 安装文件解压残留。根据 NVIDIA 自身说明，这些内容可以安全删除；驱动程序会在下次启动应用时重建缓存。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -444,7 +444,7 @@ public static class CategoryCatalog
         {
             Id = "amd-caches",
             Name = "AMD 着色器与安装程序缓存",
-            Description = @"AMD 的 DxCache、DxcCache、GLCache、VkCache 着色器缓存，以及 C:\\AMD 安装文件残留。",
+            Description = @"AMD 的 DxCache、DxcCache、GLCache、VkCache 着色器缓存，以及 C:\AMD 安装文件残留。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -795,7 +795,7 @@ public static class CategoryCatalog
         {
             Id = "upgrade-leftovers",
             Name = "Windows 升级残留",
-            Description = @"功能更新和系统重置留下的暂存目录：$Windows.~BT、$Windows.~WS、$GetCurrent、$SysReset 和 C:\\ESD。通常只在升级后出现；确认不需要回退系统后即可清理。",
+            Description = @"功能更新和系统重置留下的暂存目录：$Windows.~BT、$Windows.~WS、$GetCurrent、$SysReset 和 C:\ESD。通常只在升级后出现；确认不需要回退系统后即可清理。",
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
