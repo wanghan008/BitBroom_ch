@@ -1,19 +1,19 @@
-<UserControl x:Class="BitBroom.App.Views.ToolsView"
+<UserControl x:Class="BitBroom.App.Views.工具View"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:anim="clr-namespace:BitBroom.App.Animations"
              anim:Anim.Transition="SlideFade">
-  <Grid Margin="28,20,28,20" DataContext="{Binding Tools}">
+  <Grid Margin="28,20,28,20" DataContext="{Binding 工具}">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
     </Grid.RowDefinitions>
 
     <StackPanel Grid.Row="0">
-      <TextBlock Text="Tools" Style="{StaticResource Text.Title}"/>
+      <TextBlock Text="工具" Style="{StaticResource Text.Title}"/>
       <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,6,0,0"
-                 Text="Supported, documented maintenance actions. Every tool explains what it does before you run it; each runs the official Windows mechanism (DISM, diskpart, pnputil, powercfg…) and streams its output on the right."/>
+                 Text="提供有文档依据的系统维护操作。运行前会说明工具用途；每项操作均调用 Windows 官方机制（DISM、diskpart、pnputil、powercfg 等），执行输出显示在右侧。"/>
     </StackPanel>
 
     <Grid Grid.Row="1" Margin="0,16,0,0">
@@ -22,7 +22,7 @@
         <ColumnDefinition Width="17*"/>
       </Grid.ColumnDefinitions>
 
-      <!-- Tool list: grouped rows with description + admin badge + Run -->
+      <!-- Tool list: grouped rows with description + admin badge + 运行 -->
       <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,14,0"
                     anim:Anim.SmoothScroll="True">
         <ItemsControl ItemsSource="{Binding Groups}">
@@ -32,7 +32,7 @@
                 <TextBlock Text="{Binding Header}" FontSize="11.5" FontWeight="SemiBold"
                            Foreground="{StaticResource Brush.Accent}" Margin="2,0,0,6"
                            Typography.Capitals="AllSmallCaps"/>
-                <ItemsControl ItemsSource="{Binding Tools}">
+                <ItemsControl ItemsSource="{Binding 工具}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
                       <ui:Card Padding="12,10" Margin="0,0,0,6" VerticalContentAlignment="Stretch">
@@ -50,9 +50,9 @@
                               <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold"
                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                               <Border Style="{StaticResource Badge}" Margin="8,0,0,0" VerticalAlignment="Center"
-                                      Visibility="{Binding RequiresAdmin, Converter={StaticResource BoolToVis}}"
-                                      ToolTip="Needs administrator rights — use “Restart as administrator” in the banner">
-                                <TextBlock Text="Admin" FontSize="10"
+                                      Visibility="{Binding Requires管理员, Converter={StaticResource BoolToVis}}"
+                                      ToolTip="需要管理员权限 — 请点击顶部提示中的“以管理员身份重新启动”">
+                                <TextBlock Text="管理员" FontSize="10"
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                               </Border>
                             </StackPanel>
@@ -60,7 +60,7 @@
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                        Margin="0,3,0,0" LineHeight="16"/>
                           </StackPanel>
-                          <ui:Button Grid.Column="2" Content="Run" MinWidth="64" VerticalAlignment="Center"
+                          <ui:Button Grid.Column="2" Content="运行" MinWidth="64" VerticalAlignment="Center"
                                      Command="{Binding Command}"
                                      AutomationProperties.Name="{Binding Title}"/>
                         </Grid>
@@ -81,7 +81,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
           </Grid.RowDefinitions>
-          <TextBlock Grid.Row="0" Text="OUTPUT" FontSize="10.5" FontWeight="SemiBold"
+          <TextBlock Grid.Row="0" Text="执行输出" FontSize="10.5" FontWeight="SemiBold"
                      Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="10,8,0,4"/>
           <ScrollViewer Grid.Row="1" x:Name="ConsoleScroll" VerticalScrollBarVisibility="Auto">
             <TextBox Text="{Binding ConsoleText, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
