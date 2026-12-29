@@ -235,7 +235,7 @@ public static class CategoryCatalog
         // =====================================================================
 
         AddElectronApp(categories, "discord-cache", "Discord 缓存", KnownBase.RoamingAppData, "discord",
-            "Media, code and GPU caches. Routinely 1–10 GB for active users. Login and servers unaffected.");
+            "媒体、代码和 GPU 缓存，活跃用户通常会积累 1–10 GB。不会影响登录状态或服务器列表。");
         AddElectronApp(categories, "slack-cache", "Slack 缓存", KnownBase.RoamingAppData, "Slack",
             "Slack 的 Electron 缓存。不会影响工作区和登录状态。");
 
