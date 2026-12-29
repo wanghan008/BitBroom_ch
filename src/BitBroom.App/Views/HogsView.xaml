@@ -13,11 +13,11 @@
 
     <Grid Grid.Row="0">
       <StackPanel>
-        <TextBlock Text="Space Hogs" Style="{StaticResource Text.Title}"/>
+        <TextBlock Text="空间占用" Style="{StaticResource Text.Title}"/>
         <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,6,0,0"
-                   Text="The hidden consumers behind “my C: drive filled up for no reason” — hibernation files, WSL/Docker disks, restore points, search indexes, known Windows bugs. Report-only: each finding explains the safe, supported fix."/>
+                   Text="查找导致“C 盘空间莫名减少”的隐藏占用：休眠文件、WSL/Docker 虚拟磁盘、系统还原点、搜索索引及已知 Windows 问题。本页仅提供检查报告，并说明安全且受支持的处理方法。"/>
       </StackPanel>
-      <ui:Button Content="Inspect" Appearance="Primary" Command="{Binding InspectCommand}" MinWidth="110"
+      <ui:Button Content="开始检查" Appearance="Primary" Command="{Binding InspectCommand}" MinWidth="110"
                  HorizontalAlignment="Right" VerticalAlignment="Top">
         <ui:Button.Icon>
           <ui:SymbolIcon Symbol="Search24"/>
@@ -30,7 +30,7 @@
       <StackPanel>
         <controls:ShimmerBar Margin="0,0,0,14"
                              Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
-        <TextBlock Text="Nothing notable found — no oversized hidden consumers detected."
+        <TextBlock Text="未发现明显问题，也没有检测到异常庞大的隐藏占用。"
                    Style="{StaticResource Text.Body}" Foreground="{StaticResource Brush.Success}"
                    Visibility="{Binding NothingFound, Converter={StaticResource BoolToVis}}"/>
         <ItemsControl ItemsSource="{Binding Hogs}" anim:Anim.StaggerChildren="True">
@@ -65,7 +65,7 @@
                     <TextBlock Text="{Binding SizeText}" FontSize="19" FontWeight="SemiBold"
                                FontFamily="{StaticResource Font.Display}"
                                Foreground="{DynamicResource TextFillColorPrimaryBrush}" HorizontalAlignment="Right"/>
-                    <ui:Button Content="Open location" Appearance="Transparent" Margin="0,8,0,0"
+                    <ui:Button Content="打开位置" Appearance="Transparent" Margin="0,8,0,0"
                                Visibility="{Binding HasPath, Converter={StaticResource BoolToVis}}"
                                Command="{Binding DataContext.Hogs.OpenPathCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                CommandParameter="{Binding}"/>
