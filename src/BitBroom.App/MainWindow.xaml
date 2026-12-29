@@ -12,7 +12,7 @@
         ExtendsContentIntoTitleBar="True"
         TextOptions.TextFormattingMode="Display"
         UseLayoutRounding="True"
-        FontFamily="Segoe UI Variable Text, Segoe UI">
+        FontFamily="Microsoft YaHei UI, Microsoft YaHei, Segoe UI Variable Text, Segoe UI">
 
   <ui:FluentWindow.Resources>
     <!-- ══════════ Startup intro: broom sweeps three "bits" away, wordmark pops,
@@ -176,9 +176,9 @@
           <ui:InfoBar Severity="Warning"
                       IsClosable="False"
                       IsOpen="True"
-                      Title="Running without administrator rights"
-                      Message="System categories (Windows Temp, Update cache, logs…) are locked."/>
-          <ui:Button Content="Restart as administrator" Command="{Binding RestartAsAdminCommand}"
+                      Title="当前未以管理员身份运行"
+                      Message="部分系统清理项目（Windows 临时文件、更新缓存、系统日志等）暂不可用。"/>
+          <ui:Button Content="以管理员身份重新启动" Command="{Binding RestartAsAdminCommand}"
                      HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
         </Grid>
 
@@ -187,13 +187,13 @@
           <ui:InfoBar Severity="Informational"
                       IsClosable="False"
                       IsOpen="True"
-                      Title="Update available"
+                      Title="发现可用更新"
                       Message="{Binding UpdateBannerText}"/>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0">
-            <ui:Button Content="What's new" Appearance="Transparent" Command="{Binding ViewUpdateCommand}" Margin="0,0,8,0"/>
-            <ui:Button Content="Install update" Appearance="Primary" Command="{Binding InstallUpdateCommand}" Margin="0,0,8,0"
+            <ui:Button Content="查看更新内容" Appearance="Transparent" Command="{Binding ViewUpdateCommand}" Margin="0,0,8,0"/>
+            <ui:Button Content="安装更新" Appearance="Primary" Command="{Binding InstallUpdateCommand}" Margin="0,0,8,0"
                        Visibility="{Binding UpdateCanAutoInstall, Converter={StaticResource BoolToVis}}"/>
-            <ui:Button Content="Later" Appearance="Transparent" Command="{Binding DismissUpdateCommand}"/>
+            <ui:Button Content="稍后" Appearance="Transparent" Command="{Binding DismissUpdateCommand}"/>
           </StackPanel>
         </Grid>
       </StackPanel>
@@ -206,44 +206,44 @@
                          IsPaneToggleVisible="False"
                          Transition="FadeInWithSlide">
         <ui:NavigationView.MenuItems>
-          <ui:NavigationViewItem Content="Dashboard" TargetPageType="{x:Type views:DashboardView}">
+          <ui:NavigationViewItem Content="仪表盘" TargetPageType="{x:Type views:DashboardView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="Home24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
-          <ui:NavigationViewItem Content="Clean" TargetPageType="{x:Type views:CleanView}">
+          <ui:NavigationViewItem Content="清理" TargetPageType="{x:Type views:CleanView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="Broom24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
-          <ui:NavigationViewItem Content="Duplicates" TargetPageType="{x:Type views:DupesView}">
+          <ui:NavigationViewItem Content="重复文件" TargetPageType="{x:Type views:DupesView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="DocumentMultiple24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
-          <ui:NavigationViewItem Content="Analyzer" TargetPageType="{x:Type views:AnalyzerView}">
+          <ui:NavigationViewItem Content="磁盘分析" TargetPageType="{x:Type views:AnalyzerView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="DataPie24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
-          <ui:NavigationViewItem Content="Space Hogs" TargetPageType="{x:Type views:HogsView}">
+          <ui:NavigationViewItem Content="空间占用" TargetPageType="{x:Type views:HogsView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="Warning24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
-          <ui:NavigationViewItem Content="Tools" TargetPageType="{x:Type views:ToolsView}">
+          <ui:NavigationViewItem Content="工具" TargetPageType="{x:Type views:ToolsView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="Wrench24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
         </ui:NavigationView.MenuItems>
         <ui:NavigationView.FooterMenuItems>
-          <ui:NavigationViewItem Content="Settings" TargetPageType="{x:Type views:SettingsView}">
+          <ui:NavigationViewItem Content="设置" TargetPageType="{x:Type views:SettingsView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="Settings24"/>
             </ui:NavigationViewItem.Icon>
           </ui:NavigationViewItem>
-          <ui:NavigationViewItem Content="About" TargetPageType="{x:Type views:AboutView}">
+          <ui:NavigationViewItem Content="关于" TargetPageType="{x:Type views:AboutView}">
             <ui:NavigationViewItem.Icon>
               <ui:SymbolIcon Symbol="Info24"/>
             </ui:NavigationViewItem.Icon>
@@ -259,7 +259,7 @@
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <Border Style="{StaticResource Badge}" Background="#26343F52" Margin="0,0,10,0"
                     Visibility="{Binding IsElevated, Converter={StaticResource BoolToVis}}">
-              <TextBlock Text="Administrator" FontSize="10.5" Foreground="{StaticResource Brush.Success}"/>
+              <TextBlock Text="管理员" FontSize="10.5" Foreground="{StaticResource Brush.Success}"/>
             </Border>
             <TextBlock Text="{Binding StatusText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -268,7 +268,7 @@
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
             <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" VerticalAlignment="Center">
               <Run Text="{Binding VersionText, Mode=OneWay}"/>
-              <Run Text="  ·  Lifetime freed:"/>
+              <Run Text="  ·  累计释放空间："/>
               <Run Text="{Binding LifetimeFreedText, Mode=OneWay}" Foreground="{StaticResource Brush.Success}"/>
             </TextBlock>
           </StackPanel>
@@ -321,7 +321,7 @@
             <ScaleTransform x:Name="TitleScale" ScaleX="0.92" ScaleY="0.92"/>
           </TextBlock.RenderTransform>
         </TextBlock>
-        <TextBlock x:Name="SplashTag" Text="Reclaim your disk. Safely." FontSize="13"
+        <TextBlock x:Name="SplashTag" Text="安全清理，释放磁盘空间。" FontSize="13"
                    Foreground="{StaticResource Brush.TextTertiary}" HorizontalAlignment="Center"
                    Opacity="0" Margin="0,6,0,0"/>
       </StackPanel>
