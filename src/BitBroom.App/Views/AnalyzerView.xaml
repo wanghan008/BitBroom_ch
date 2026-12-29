@@ -15,16 +15,16 @@
     <!-- Header -->
     <Grid Grid.Row="0">
       <StackPanel>
-        <TextBlock Text="Disk Analyzer" Style="{StaticResource Text.Title}"/>
+        <TextBlock Text="磁盘分析" Style="{StaticResource Text.Title}"/>
         <TextBlock Style="{StaticResource Text.Subtitle}" Margin="0,6,0,0"
-                   Text="Find out where your space actually went. Junctions are never followed; deletions from here go to the Recycle Bin."/>
+                   Text="查找磁盘空间的实际去向。不会跟随目录联接；从此页面删除的文件会先移入回收站。"/>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
         <ComboBox ItemsSource="{Binding DriveChoices}" IsEditable="False"
                   SelectedItem="{Binding TargetPath}" MinWidth="200" Margin="0,0,10,0"/>
-        <ui:Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0"
+        <ui:Button Content="取消" Command="{Binding CancelCommand}" Margin="0,0,8,0"
                    Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
-        <ui:Button Content="Analyze" Appearance="Primary" Command="{Binding AnalyzeCommand}" MinWidth="110">
+        <ui:Button Content="开始分析" Appearance="Primary" Command="{Binding AnalyzeCommand}" MinWidth="110">
           <ui:Button.Icon>
             <ui:SymbolIcon Symbol="DataPie24"/>
           </ui:Button.Icon>
@@ -60,7 +60,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
           </Grid.RowDefinitions>
-          <TextBlock Grid.Row="0" Text="FOLDERS BY SIZE" Style="{StaticResource Text.Section}" Margin="8,4,0,8"/>
+          <TextBlock Grid.Row="0" Text="文件夹占用排行" Style="{StaticResource Text.Section}" Margin="8,4,0,8"/>
           <TreeView Grid.Row="1" ItemsSource="{Binding RootNodes}">
             <TreeView.ItemTemplate>
               <HierarchicalDataTemplate ItemsSource="{Binding Children}">
@@ -82,7 +82,7 @@
                   <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="12.5" FontWeight="SemiBold"
                              Foreground="{DynamicResource TextFillColorPrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                   <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="10,0,16,0">
-                    <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="Open in Explorer"
+                    <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="在资源管理器中打开"
                                AutomationProperties.Name="Open in Explorer"
                                Command="{Binding DataContext.Analyzer.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                CommandParameter="{Binding}">
@@ -90,7 +90,7 @@
                         <ui:SymbolIcon Symbol="FolderOpen24" FontSize="14"/>
                       </ui:Button.Icon>
                     </ui:Button>
-                    <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="Send to Recycle Bin…"
+                    <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="移入回收站…"
                                AutomationProperties.Name="Send to Recycle Bin"
                                Visibility="{Binding CanRecycle, Converter={StaticResource BoolToVis}}"
                                Command="{Binding DataContext.Analyzer.RecycleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -116,8 +116,8 @@
             <RowDefinition Height="Auto"/>
           </Grid.RowDefinitions>
           <Grid Grid.Row="0">
-            <TextBlock Text="LARGEST FILES" Style="{StaticResource Text.Section}" Margin="8,4,0,8"/>
-            <ui:Button Content="Export CSV" Appearance="Transparent" Padding="6,2" FontSize="11"
+            <TextBlock Text="最大文件" Style="{StaticResource Text.Section}" Margin="8,4,0,8"/>
+            <ui:Button Content="导出 CSV" Appearance="Transparent" Padding="6,2" FontSize="11"
                        HorizontalAlignment="Right" VerticalAlignment="Top"
                        Command="{Binding ExportCsvCommand}"/>
           </Grid>
@@ -147,7 +147,7 @@
                     <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="12.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center" Margin="10,0"/>
                     <StackPanel Grid.Column="2" Orientation="Horizontal">
-                      <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="Open in Explorer"
+                      <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="在资源管理器中打开"
                                  AutomationProperties.Name="Open in Explorer"
                                  Command="{Binding DataContext.Analyzer.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                  CommandParameter="{Binding}">
@@ -155,7 +155,7 @@
                           <ui:SymbolIcon Symbol="FolderOpen24" FontSize="14"/>
                         </ui:Button.Icon>
                       </ui:Button>
-                      <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="Send to Recycle Bin…"
+                      <ui:Button Appearance="Transparent" Padding="6,4" ToolTip="移入回收站…"
                                  AutomationProperties.Name="Send to Recycle Bin"
                                  Visibility="{Binding CanRecycle, Converter={StaticResource BoolToVis}}"
                                  Command="{Binding DataContext.Analyzer.RecycleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -173,7 +173,7 @@
 
           <!-- File-type breakdown -->
           <StackPanel Grid.Row="2" Visibility="{Binding SummaryText, Converter={StaticResource NullToVis}}">
-            <TextBlock Text="BY FILE TYPE" Style="{StaticResource Text.Section}" Margin="8,10,0,6"/>
+            <TextBlock Text="按文件类型统计" Style="{StaticResource Text.Section}" Margin="8,10,0,6"/>
             <ItemsControl ItemsSource="{Binding FileTypes}" MaxHeight="190" Margin="8,0,8,4">
               <ItemsControl.Template>
                 <ControlTemplate TargetType="ItemsControl">
