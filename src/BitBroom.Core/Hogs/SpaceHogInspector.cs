@@ -145,7 +145,7 @@ public sealed class SpaceHogInspector
             "pagefile",
             "分页文件与交换文件",
             total,
-            $"Virtual-memory backing files ({string.Join(", ", paths)}). Windows manages their size automatically.",
+            $"虚拟内存支持文件（{string.Join(", ", paths)}）。Windows 会自动管理其大小。",
             "除非你明确了解影响，否则建议保持系统自动管理。缩小或禁用分页文件可能导致内存不足崩溃；如果磁盘空间非常紧张，可通过“系统 → 高级系统设置 → 性能 → 虚拟内存”将其移到其他磁盘。",
             HogSeverity.Info);
     }
@@ -291,7 +291,7 @@ public sealed class SpaceHogInspector
 
         return new HogItem(
             "msi-installer",
-            @"Windows Installer cache (C:\Windows\Installer)",
+            @"Windows Installer 缓存（C:\Windows\Installer）",
             size,
             "此处缓存 MSI/MSP 安装包，已安装的软件在修复、更新和卸载时都可能需要它们。",
             "绝对不要删除 — 否则应用程序可能无法卸载（BitBroom 从设计上就拒绝触碰此目录）。要减少此处占用，请卸载不再使用的软件。",
@@ -445,7 +445,7 @@ public sealed class SpaceHogInspector
                 "wsl-vhdx",
                 "WSL / Docker 虚拟磁盘（.vhdx）",
                 total,
-                $"Dynamically-growing virtual disks that never shrink on their own:\n{detail}",
+                $"动态扩展的虚拟磁盘不会自动缩小：\n{detail}",
                 "BitBroom 可以压缩这些磁盘：“工具 → 压缩 WSL / Docker 虚拟磁盘”会执行完整流程 " +
                 "（在各个发行版中运行 fstrim、执行 wsl --shutdown，再通过 diskpart compact 压缩 — 需要管理员权限，并请先退出 Docker Desktop）。 " +
                 "如需获得最大收益，建议先在虚拟磁盘内部清理（运行 docker system prune -a，或删除发行版中不需要的文件）。 " +
