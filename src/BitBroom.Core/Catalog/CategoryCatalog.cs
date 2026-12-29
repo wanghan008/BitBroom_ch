@@ -237,7 +237,7 @@ public static class CategoryCatalog
         AddElectronApp(categories, "discord-cache", "Discord 缓存", KnownBase.RoamingAppData, "discord",
             "Media, code and GPU caches. Routinely 1–10 GB for active users. Login and servers unaffected.");
         AddElectronApp(categories, "slack-cache", "Slack 缓存", KnownBase.RoamingAppData, "Slack",
-            "Slack's Electron caches. Workspaces and sign-in unaffected.");
+            "Slack 的 Electron 缓存。不会影响工作区和登录状态。");
 
         categories.Add(new CleanCategory
         {
@@ -574,7 +574,7 @@ public static class CategoryCatalog
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
-            Warning = "Rebuilding derived data can take a long time on large Unreal projects.",
+            Warning = "大型 Unreal 项目重新生成派生数据可能需要较长时间。",
             Rules =
             [
                 new CleanRule { Base = KnownBase.LocalAppData, RelativePattern = @"UnrealEngine\Common\DerivedDataCache" }.Validate(),
@@ -585,7 +585,7 @@ public static class CategoryCatalog
         {
             Id = "ea-cache",
             Name = "EA app 缓存",
-            Description = "EA Desktop app cache and logs.",
+            Description = "EA Desktop 应用程序缓存和日志。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -784,7 +784,7 @@ public static class CategoryCatalog
             Group = CategoryGroup.Advanced,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
-            Warning = "Some Store apps may sign you out or lose window layouts. App data and settings (LocalState) are not touched.",
+            Warning = "部分 Store 应用可能需要重新登录或丢失窗口布局。不会触碰应用数据和设置（LocalState）。",
             Rules =
             [
                 new CleanRule { Base = KnownBase.LocalAppData, RelativePattern = @"Packages\*\LocalCache", MinAgeHoursOverride = 168 }.Validate(),
@@ -800,7 +800,7 @@ public static class CategoryCatalog
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
             RequiresAdmin = true,
-            Warning = "Do not clean while a Windows feature update is downloading or pending a reboot.",
+            Warning = "Windows 功能更新正在下载或等待重启时，请勿清理此项目。",
             Rules =
             [
                 new CleanRule { Base = KnownBase.SystemDrive, RelativePattern = "$Windows.~BT" }.Validate(),
@@ -919,7 +919,7 @@ public static class CategoryCatalog
         {
             Id = id,
             Name = name,
-            Description = "Disk cache, compiled-code cache, GPU/shader caches and service-worker cache storage. Cookies, history, passwords, sessions and site data are never touched. Locked files (browser running) are skipped.",
+            Description = "磁盘缓存、编译代码缓存、GPU/着色器缓存和 Service Worker 缓存。不会触碰 Cookie、历史记录、密码、会话或网站数据。浏览器运行时被占用的文件会自动跳过。",
             Group = CategoryGroup.Browsers,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
