@@ -15,13 +15,13 @@ public sealed class EventLogsCategory : CleanCategory
     public static EventLogsCategory Create() => new()
     {
         Id = CategoryId,
-        Name = "Windows Event Logs",
-        Description = "Clears all Windows event logs (Application, System, Setup, and hundreds of service channels). Logs are diagnostic history, not junk — clear them only if you need the space or a fresh slate.",
+        Name = "Windows 事件日志",
+        Description = "清理所有 Windows 事件日志（应用程序、系统、安装程序以及数百个服务通道）。日志属于诊断历史记录，并非垃圾文件 — 只有在确实需要释放空间或清空历史记录时才清理。",
         Group = CategoryGroup.Advanced,
         Risk = RiskLevel.Advanced,
         EnabledByDefault = false,
         RequiresAdmin = true,
-        Warning = "Clearing event logs erases diagnostic history used to investigate crashes, BSODs and security incidents.",
+        Warning = "清理事件日志会删除用于排查程序崩溃、蓝屏和安全事件的诊断历史记录。",
     };
 
     private static string LogsDirectory =>
@@ -61,7 +61,7 @@ public sealed class EventLogsCategory : CleanCategory
             }
             catch (Exception ex)
             {
-                result.Errors.Add($"Could not measure event logs: {ex.Message}");
+                result.Errors.Add($"无法统计事件日志：{ex.Message}");
             }
 
             result.Duration = stopwatch.Elapsed;
@@ -86,7 +86,7 @@ public sealed class EventLogsCategory : CleanCategory
 
         if (context.Simulate)
         {
-            context.Logger.Deleted($"Event logs ({scan.Items.Count} channels)", scan.TotalBytes, simulated: true);
+            context.Logger.Deleted($"事件日志（{scan.Items.Count} 个通道）", scan.TotalBytes, simulated: true);
             result.Deleted = scan.Items.Count;
             result.BytesFreed = scan.TotalBytes;
             context.NoteGoalFreed(scan.TotalBytes);
@@ -142,7 +142,7 @@ public sealed class EventLogsCategory : CleanCategory
         }
 
         context.NoteGoalFreed(result.BytesFreed);
-        context.Logger.Info($"Cleared {result.Deleted} event log channels ({result.Locked} refused), freed {result.BytesFreed} bytes.");
+        context.Logger.Info($"已清理 {result.Deleted} 个事件日志通道（{result.Locked} 个被拒绝），释放 {result.BytesFreed} 字节。");
         result.Duration = stopwatch.Elapsed;
         return result;
     }
