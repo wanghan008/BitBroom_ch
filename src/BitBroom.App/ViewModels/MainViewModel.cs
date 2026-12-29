@@ -16,7 +16,7 @@ public sealed class DriveViewModel
 
     public long UsedBytes => TotalBytes - FreeBytes;
     public double UsedFraction => TotalBytes > 0 ? (double)UsedBytes / TotalBytes : 0;
-    public string UsageText => $"{ByteFormatter.Format(FreeBytes)} free of {ByteFormatter.Format(TotalBytes)}";
+    public string UsageText => $"剩余 {ByteFormatter.Format(FreeBytes)} / 共 {ByteFormatter.Format(TotalBytes)}";
     public bool IsLow => TotalBytes > 0 && FreeBytes < TotalBytes / 10;
 }
 
@@ -67,7 +67,7 @@ public sealed class MainViewModel : ObservableObject
 
         RestartAsAdminCommand = new RelayCommand(() =>
         {
-            string exe = Environment.ProcessPath ?? throw new InvalidOperationException("Cannot determine process path");
+            string exe = Environment.ProcessPath ?? throw new InvalidOperationException("无法确定当前程序路径。");
             if (ElevationInfo.RelaunchAsAdministrator(exe))
             {
                 System.Windows.Application.Current.Shutdown();
@@ -216,8 +216,8 @@ public sealed class MainViewModel : ObservableObject
     public string LifetimeItemsText => _settings.LifetimeItemsDeleted.ToString("N0");
 
     public string LastCleanText => _settings.LastCleanUtc is { } utc
-        ? utc.ToLocalTime().ToString("d MMM yyyy, HH:mm")
-        : "never";
+        ? utc.ToLocalTime().ToString("yyyy年M月d日 HH:mm")
+        : "从未清理";
 
     public string VersionText => $"v{typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}";
 
