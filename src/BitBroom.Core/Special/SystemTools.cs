@@ -502,7 +502,7 @@ public static class SystemTools
         }
 
         long after = SafeDirectorySize(repo);
-        onLine?.Invoke($"\n完成。已移除 {removed} 个旧版驱动程序{(refused > 0 ? $", skipped {refused} still in use" : string.Empty)}. " +
+        onLine?.Invoke($"\n完成。已移除 {removed} 个旧版驱动程序{(refused > 0 ? $"，另有 {refused} 个因仍在使用而跳过" : string.Empty)}。 " +
                        $"DriverStore：{ByteFormatter.Format(before)} → {ByteFormatter.Format(after)} " +
                        $"（回收 {ByteFormatter.Format(Math.Max(0, before - after))}）。");
         return new ProcessResult(removed > 0 || refused == 0 ? 0 : 2, string.Empty, string.Empty);
@@ -595,6 +595,6 @@ public static class SystemTools
             return (false, "已跳过创建还原点：此电脑未启用系统保护。");
         }
 
-        return (false, $"未能创建系统还原点：{(message.Length > 0 ? message : "unknown error")}");
+        return (false, $"未能创建系统还原点：{(message.Length > 0 ? message : "未知错误")}");
     }
 }
