@@ -269,7 +269,7 @@ public static class CategoryCatalog
         {
             Id = "spotify-cache",
             Name = "Spotify 缓存",
-            Description = "Spotify 的流媒体缓存（重度用户每隔几周可能增长约 10 GB）。不会触碰已下载/离线歌曲（LocalState\\\\Spotify\\\\Storage）或登录状态。",
+            Description = "Spotify 的流媒体缓存（重度用户每隔几周可能增长约 10 GB）。不会触碰已下载/离线歌曲（LocalState\\Spotify\\Storage）或登录状态。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -333,7 +333,7 @@ public static class CategoryCatalog
         {
             Id = "zoom-logs",
             Name = "Zoom 日志",
-            Description = "Zoom 诊断日志目录（%AppData%\\\\Zoom\\\\logs）。不会影响会议、聊天记录或登录状态。",
+            Description = "Zoom 诊断日志目录（%AppData%\\Zoom\\logs）。不会影响会议、聊天记录或登录状态。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -347,7 +347,7 @@ public static class CategoryCatalog
         {
             Id = "apple-device-updates",
             Name = "Apple 设备更新安装包（IPSW）",
-            Description = "iTunes 更新 iPhone/iPad 后保留的固件安装包（%AppData%\\\\Apple Computer\\\\iTunes\\\\* Software Updates），每个可能占用 5–10 GB。根据 Apple 的说明，这些文件可以安全删除，iTunes 需要时会重新下载。绝不会触碰设备备份（MobileSync）。",
+            Description = "iTunes 更新 iPhone/iPad 后保留的固件安装包（%AppData%\\Apple Computer\\iTunes\\* Software Updates），每个可能占用 5–10 GB。根据 Apple 的说明，这些文件可以安全删除，iTunes 需要时会重新下载。绝不会触碰设备备份（MobileSync）。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -363,7 +363,7 @@ public static class CategoryCatalog
         {
             Id = "onedrive-logs",
             Name = "OneDrive 日志",
-            Description = "OneDrive 诊断日志（%LocalAppData%\\\\Microsoft\\\\OneDrive\\\\logs）。只清理日志目录，不会触碰已同步文件或同步状态。",
+            Description = "OneDrive 诊断日志（%LocalAppData%\\Microsoft\\OneDrive\\logs）。只清理日志目录，不会触碰已同步文件或同步状态。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -377,7 +377,7 @@ public static class CategoryCatalog
         {
             Id = "obs-logs",
             Name = "OBS Studio 日志与崩溃转储",
-            Description = "OBS 的日志和崩溃报告目录（%AppData%\\\\obs-studio\\\\logs、crashes）。不会触碰场景、配置文件或录制内容。",
+            Description = "OBS 的日志和崩溃报告目录（%AppData%\\obs-studio\\logs、crashes）。不会触碰场景、配置文件或录制内容。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -392,7 +392,7 @@ public static class CategoryCatalog
         {
             Id = "docker-desktop-logs",
             Name = "Docker Desktop 日志",
-            Description = "Docker Desktop 日志目录（%LocalAppData%\\\\Docker\\\\log）。镜像、容器和卷存储在 WSL vhdx 中（参见“空间占用”），不会触碰这些数据。",
+            Description = "Docker Desktop 日志目录（%LocalAppData%\\Docker\\log）。镜像、容器和卷存储在 WSL vhdx 中（参见“空间占用”），不会触碰这些数据。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -406,7 +406,7 @@ public static class CategoryCatalog
         {
             Id = "java-deployment-cache",
             Name = "Java 部署缓存",
-            Description = "旧版 Java Web Start/小程序缓存（%LocalAppData%Low\\\\Sun\\\\Java\\\\Deployment\\\\cache）。该技术已过时；如果仍有程序使用，会在需要时重新获取。",
+            Description = "旧版 Java Web Start/小程序缓存（%LocalAppData%Low\\Sun\\Java\\Deployment\\cache）。该技术已过时；如果仍有程序使用，会在需要时重新获取。",
             Group = CategoryGroup.Applications,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -476,7 +476,7 @@ public static class CategoryCatalog
         {
             Id = "steam-caches",
             Name = "Steam 缓存",
-            Description = "Steam 各游戏的着色器缓存、中断下载的临时文件（steamapps\\\\downloading）、客户端临时文件和网页缓存。不会触碰已安装游戏、存档或创意工坊内容。",
+            Description = "Steam 各游戏的着色器缓存、中断下载的临时文件（steamapps\\downloading）、客户端临时文件和网页缓存。不会触碰已安装游戏、存档或创意工坊内容。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -525,7 +525,7 @@ public static class CategoryCatalog
         {
             Id = "battlenet-cache",
             Name = "Battle.net 缓存与日志",
-            Description = "Battle.net 启动器缓存和日志（%LocalAppData%\\\\Battle.net）。不会触碰已安装游戏、账户或设置；启动器会在下次运行时重建缓存。",
+            Description = "Battle.net 启动器缓存和日志（%LocalAppData%\\Battle.net）。不会触碰已安装游戏、账户或设置；启动器会在下次运行时重建缓存。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -541,7 +541,7 @@ public static class CategoryCatalog
         {
             Id = "ubisoft-cache",
             Name = "Ubisoft Connect 缓存与日志",
-            Description = "Ubisoft Connect 网页缓存、缩略图和日志（%LocalAppData%\\\\Ubisoft Game Launcher）。不会触碰游戏安装文件、存档或云同步数据。",
+            Description = "Ubisoft Connect 网页缓存、缩略图和日志（%LocalAppData%\\Ubisoft Game Launcher）。不会触碰游戏安装文件、存档或云同步数据。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -556,7 +556,7 @@ public static class CategoryCatalog
         {
             Id = "unity-caches",
             Name = "Unity 编辑器缓存",
-            Description = "Unity 全局 GI/着色器缓存（%LocalAppData%\\\\Unity\\\\cache）。会在项目需要时重新生成，不会触碰项目或资源文件。",
+            Description = "Unity 全局 GI/着色器缓存（%LocalAppData%\\Unity\\cache）。会在项目需要时重新生成，不会触碰项目或资源文件。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -570,7 +570,7 @@ public static class CategoryCatalog
         {
             Id = "unreal-ddc",
             Name = "Unreal Engine 派生数据缓存",
-            Description = "Unreal 共用的 DerivedDataCache（%LocalAppData%\\\\UnrealEngine\\\\Common\\\\DerivedDataCache），通常可能占用数十 GB。内容可完全重新生成，但每个项目首次打开编辑器时都要重新编译着色器，大型项目可能耗时较长。",
+            Description = "Unreal 共用的 DerivedDataCache（%LocalAppData%\\UnrealEngine\\Common\\DerivedDataCache），通常可能占用数十 GB。内容可完全重新生成，但每个项目首次打开编辑器时都要重新编译着色器，大型项目可能耗时较长。",
             Group = CategoryGroup.GamingAndGpu,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -604,7 +604,7 @@ public static class CategoryCatalog
         {
             Id = "npm-yarn-cache",
             Name = "npm / Yarn 缓存",
-            Description = "软件包下载缓存（%LocalAppData%\\\\npm-cache、Yarn\\\\Cache）。需要时会重新下载，不会触碰项目中的 node_modules 目录。",
+            Description = "软件包下载缓存（%LocalAppData%\\npm-cache、Yarn\\Cache）。需要时会重新下载，不会触碰项目中的 node_modules 目录。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -619,7 +619,7 @@ public static class CategoryCatalog
         {
             Id = "pip-uv-cache",
             Name = "pip / uv 缓存",
-            Description = "Python 软件包缓存（%LocalAppData%\\\\pip\\\\cache、%LocalAppData%\\\\uv\\\\cache）。不会触碰已安装的 Python 环境。",
+            Description = "Python 软件包缓存（%LocalAppData%\\pip\\cache、%LocalAppData%\\uv\\cache）。不会触碰已安装的 Python 环境。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -650,7 +650,7 @@ public static class CategoryCatalog
         {
             Id = "nuget-global-packages",
             Name = "NuGet 全局包缓存",
-            Description = "所有已还原的 NuGet 软件包（%UserProfile%\\\\.nuget\\\\packages）。清理通常安全，但占用较大；下次构建时项目需要重新还原依赖。需要释放大量空间时再启用。",
+            Description = "所有已还原的 NuGet 软件包（%UserProfile%\\.nuget\\packages）。清理通常安全，但占用较大；下次构建时项目需要重新还原依赖。需要释放大量空间时再启用。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -664,7 +664,7 @@ public static class CategoryCatalog
         {
             Id = "cargo-cache",
             Name = "Rust Cargo 注册表缓存",
-            Description = "下载的 .crate 压缩包和解压源码（%UserProfile%\\\\.cargo\\\\registry\\\\cache、src）。根据 Rust 项目说明，这些内容可以安全删除，并会在下次构建时重新下载。不会触碰已安装的二进制文件（.cargo\\\\bin）。",
+            Description = "下载的 .crate 压缩包和解压源码（%UserProfile%\\.cargo\\registry\\cache、src）。根据 Rust 项目说明，这些内容可以安全删除，并会在下次构建时重新下载。不会触碰已安装的二进制文件（.cargo\\bin）。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -679,7 +679,7 @@ public static class CategoryCatalog
         {
             Id = "go-build-cache",
             Name = "Go 编译缓存",
-            Description = "Go 编译对象缓存（%LocalAppData%\\\\go-build），相当于执行 go clean -cache。不会触碰模块下载缓存（~\\\\go\\\\pkg\\\\mod）。",
+            Description = "Go 编译对象缓存（%LocalAppData%\\go-build），相当于执行 go clean -cache。不会触碰模块下载缓存（~\\go\\pkg\\mod）。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -719,7 +719,7 @@ public static class CategoryCatalog
         {
             Id = "jetbrains-logs",
             Name = "JetBrains IDE 日志",
-            Description = "基于 IntelliJ 平台的 IDE 日志目录（%LocalAppData%\\\\JetBrains\\\\<product>\\\\log）。不会触碰 IDE 设置或当前版本的缓存。",
+            Description = "基于 IntelliJ 平台的 IDE 日志目录（%LocalAppData%\\JetBrains\\<product>\\log）。不会触碰 IDE 设置或当前版本的缓存。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Safe,
             EnabledByDefault = true,
@@ -733,7 +733,7 @@ public static class CategoryCatalog
         {
             Id = "gradle-cache",
             Name = "Gradle 缓存",
-            Description = "Gradle 依赖和构建缓存（%UserProfile%\\\\.gradle\\\\caches）。项目下次构建时会重新下载依赖。",
+            Description = "Gradle 依赖和构建缓存（%UserProfile%\\.gradle\\caches）。项目下次构建时会重新下载依赖。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
@@ -747,7 +747,7 @@ public static class CategoryCatalog
         {
             Id = "maven-repository",
             Name = "Maven 本地仓库",
-            Description = "Maven 本地仓库（%UserProfile%\\\\.m2\\\\repository）。需要时会重新下载；只有在需要释放大量空间时才建议启用。",
+            Description = "Maven 本地仓库（%UserProfile%\\.m2\\repository）。需要时会重新下载；只有在需要释放大量空间时才建议启用。",
             Group = CategoryGroup.Development,
             Risk = RiskLevel.Moderate,
             EnabledByDefault = false,
