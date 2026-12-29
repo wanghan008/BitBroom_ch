@@ -67,21 +67,21 @@
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
               <TextBlock Text="清理前尝试创建系统还原点" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Honest note: restore points protect system files and the registry — not caches — so this adds little for BitBroom's categories. Off by default. Requires admin and System Protection enabled; Windows also rate-limits creation to one per 24h."/>
+                         Text="说明：系统还原点保护的是系统文件和注册表，而不是缓存，因此对 BitBroom 的清理分类帮助有限。默认关闭。需要管理员权限并启用系统保护；Windows 还会限制每 24 小时创建一次。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding CreateRestorePointBeforeClean}"/>
           </Grid>
         </StackPanel>
       </ui:Card>
 
-      <TextBlock Text="SCHEDULED 清理设置" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
+      <TextBlock Text="计划清理" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <StackPanel>
           <Grid>
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
               <TextBlock Text="按计划自动清理" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Registers a Windows Task Scheduler task that runs the safe default set. BitBroom does NOT need to be open and adds no startup entry — Windows launches it at the scheduled time. Runs on battery and catches up if your PC was off; runs without admin (system categories are skipped) and writes an audit log."/>
+                         Text="在 Windows 任务计划程序中注册任务，按计划运行默认安全清理项目。无需保持 BitBroom 打开，也不会添加开机启动项。即使电脑关机错过计划时间，也会在下次合适时补执行。任务以普通权限运行（系统分类会跳过），并写入审计日志。"/>
               <TextBlock Text="{Binding ScheduleStatus}" Style="{StaticResource Text.Caption}" Margin="0,6,0,0"
                          Foreground="{StaticResource Brush.Accent}"/>
             </StackPanel>
@@ -98,7 +98,7 @@
               <ComboBoxItem Content="每月"/>
             </ComboBox>
             <ComboBox SelectedIndex="{Binding ScheduleDayIndex}" MinWidth="130" Margin="0,0,8,0"
-                      Visibility="{Binding Is每周, Converter={StaticResource BoolToVis}}">
+                      Visibility="{Binding IsWeekly, Converter={StaticResource BoolToVis}}">
               <ComboBoxItem Content="星期日"/>
               <ComboBoxItem Content="星期一"/>
               <ComboBoxItem Content="星期二"/>
@@ -121,7 +121,7 @@
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
               <TextBlock Text="添加要清理的文件夹" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Appear as the 'Custom folders' category in Clean (off by default, Moderate risk). Files older than 7 天 are targeted. The safety guard still refuses protected locations — adding Documents here does nothing."/>
+                         Text="这些文件夹会作为“自定义文件夹”分类出现在清理页面（默认关闭，中等风险）。目标是超过 7 天的文件。安全保护仍会拒绝受保护的位置，因此即使在此添加“文档”目录也不会被清理。"/>
             </StackPanel>
             <ui:Button Content="添加文件夹" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding AddCustomFolderCommand}"/>
@@ -151,7 +151,7 @@
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
               <TextBlock Text="BitBroom 永远不得触碰的文件夹" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Excluded paths (and everything under them) are skipped by every scan, clean and duplicate search — enforced in the engine and re-checked at delete time."/>
+                         Text="排除的路径及其所有子目录都会在扫描、清理和重复文件搜索时跳过。引擎会强制执行此规则，并在删除前再次检查。"/>
             </StackPanel>
             <ui:Button Content="添加文件夹" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding AddExclusionCommand}"/>
@@ -190,7 +190,7 @@
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
               <TextBlock Text="启动时检查更新" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Asks the GitHub releases API once per launch whether a newer version exists. Nothing else is sent — no identifiers, no telemetry. Updates install only when you click Install."/>
+                         Text="每次启动时向 GitHub Releases API 查询一次是否有新版本。不会发送其他信息、标识符或遥测数据。只有点击安装后才会执行更新。"/>
             </StackPanel>
             <ui:ToggleSwitch HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding CheckForUpdatesAtStartup}"/>
           </Grid>
@@ -216,7 +216,7 @@
             <StackPanel MaxWidth="560" HorizontalAlignment="Left">
               <TextBlock Text="审计日志" Style="{StaticResource Text.Body}" FontWeight="Medium"/>
               <TextBlock Style="{StaticResource Text.Caption}" Margin="0,3,0,0"
-                         Text="Every scan/clean writes a timestamped log with the full path and size of every file it deleted (or would delete)."/>
+                         Text="每次扫描或清理都会写入带时间戳的日志，记录每个已删除（或模拟删除）文件的完整路径和大小。"/>
             </StackPanel>
             <ui:Button Content="打开日志文件夹" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Command="{Binding OpenLogsCommand}"/>
@@ -231,7 +231,7 @@
                          Text="清除“已释放空间”和“已清理项目数”的累计统计。"/>
             </StackPanel>
             <ui:Button Content="重置" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Command="{Binding 重置CountersCommand}"/>
+                       Command="{Binding ResetCountersCommand}"/>
           </Grid>
         </StackPanel>
       </ui:Card>
@@ -239,7 +239,7 @@
       <TextBlock Text="隐私" Style="{StaticResource Text.Section}" Margin="0,22,0,10"/>
       <ui:Card>
         <TextBlock Style="{StaticResource Text.Body}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                   Text="No telemetry, no crash reporting, no accounts — crash logs stay on your disk. The only network request BitBroom can make is the optional GitHub version check above (plus the installer download if you click Install); disable the toggle and it makes zero network requests. What happens on your machine stays on your machine."/>
+                   Text="不收集遥测数据、不上传崩溃报告，也不需要账户；崩溃日志只保存在本机。BitBroom 唯一可能发起的网络请求是上方可选的 GitHub 版本检查，以及你主动点击安装后下载更新程序。关闭更新检查后，软件不会主动发起网络请求。你的数据始终留在自己的设备上。"/>
       </ui:Card>
     </StackPanel>
   </ScrollViewer>
